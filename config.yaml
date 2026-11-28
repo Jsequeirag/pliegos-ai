@@ -59,8 +59,20 @@ llm:
   modelo_revision: claude-opus-5-5
   lote_clasificador: 20
   umbral_confianza: 0.5     # por debajo, el dudoso se incluye igualmente (principio V)
+  max_tokens_clasificador: 4000   # incluye el razonamiento (thinking) del modelo
+  effort_clasificador: low
   max_tokens_extractor: 16000
   effort_extractor: medium
+  # Si el modelo rechaza la petición (stop_reason=refusal), la API la reintenta con otro modelo
+  # en la misma llamada (beta server-side-fallback). Solo modelos que lo admiten.
+  fallback_rechazo: true
+  modelos_con_fallback: [claude-sonnet-5-5, claude-opus-5-5]
+  # Precios en USD por millón de tokens (lectura de caché = 0,1×, escritura = 1,25× la entrada).
+  precios_usd_mtok:
+    claude-haiku-5-5: {entrada: 0.10, salida: 0.50}
+    claude-sonnet-5-5: {entrada: 2.00, salida: 10.00}
+    claude-opus-5-5: {entrada: 4.00, salida: 20.00}
+  eur_por_usd: 0.92   # aproximado; ajustar al tipo de cambio del día del informe
 
 documentos:
   fallback_ficha: true      # S10

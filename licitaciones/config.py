@@ -61,14 +61,38 @@ class Filtro(_Seccion):
     keywords_negativas: list[str] = Field(default_factory=list)
 
 
+class PrecioModelo(_Seccion):
+    """USD por millón de tokens."""
+
+    entrada: float = Field(ge=0)
+    salida: float = Field(ge=0)
+
+
+def _precios_por_defecto() -> dict[str, PrecioModelo]:
+    return {
+        "claude-haiku-5-5": PrecioModelo(entrada=0.10, salida=0.50),
+        "claude-sonnet-5-5": PrecioModelo(entrada=2.00, salida=10.00),
+        "claude-opus-5-5": PrecioModelo(entrada=4.00, salida=20.00),
+    }
+
+
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
+
 class Llm(_Seccion):
     modelo_clasificador: str = "claude-haiku-5-5"
     modelo_extractor: str = "claude-sonnet-5-5"
     modelo_revision: str = "claude-opus-5-5"
     lote_clasificador: int = Field(20, ge=1)
     umbral_confianza: float = Field(0.5, ge=0, le=1)
+    max_tokens_clasificador: int = Field(4_000, gt=0)
+    effort_clasificador: Effort = "low"
     max_tokens_extractor: int = Field(16_000, gt=0)
-    effort_extractor: Literal["low", "medium", "high"] = "medium"
+    effort_extractor: Effort = "medium"
+    fallback_rechazo: bool = True
+    modelos_con_fallback: list[str] = Field(default_factory=lambda: ["claude-sonnet-5-5", "claude-opus-5-5"])
+    precios_usd_mtok: dict[str, PrecioModelo] = Field(default_factory=_precios_por_defecto)
+    eur_por_usd: float = Field(0.92, gt=0)
 
 
 class Documentos(_Seccion):

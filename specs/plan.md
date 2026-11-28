@@ -268,3 +268,9 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
 - **2026-11-28 · Candidatas del día (T011).** `get_candidatas(fecha)` devuelve las licitaciones con anuncio de
   licitación ese día, cualquier publicación ese día (p. ej. rectificaciones) o `updated` ese día en Europe/Madrid.
   El filtro (T024) decide; así las rectificaciones del día llegan a Descartes con motivo en vez de perderse.
+- **2026-11-28 · Cliente LLM (T012).** Todas las llamadas van por `client.beta.messages.create` con
+  `output_config = {effort, format: json_schema}` y el system marcado como cacheable. Añadido respecto al plan:
+  **fallback ante rechazo** (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`) para Sonnet/Opus,
+  desactivable con `llm.fallback_rechazo`; Haiku no lo admite. Precios (USD/MTok) y tipo de cambio USD→EUR en
+  `config.yaml`; el coste se calcula con el modelo que respondió (puede ser el de fallback). `--sin-ia` sirve la caché
+  y devuelve `None` si falta. Rechazos, cortes por `max_tokens` y JSON inválido no se cachean, pero se cuentan.

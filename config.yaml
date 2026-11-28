@@ -1,0 +1,82 @@
+# Configuración del pipeline. Cada supuesto de spec §2 (S1–S11) tiene aquí su clave y se imprime en el informe.
+# Prioridad: CLI (--set clave.sub=valor) > este archivo > valores por defecto de licitaciones/config.py.
+# Los secretos (ANTHROPIC_API_KEY) van en .env, nunca aquí.
+
+zona_horaria: Europe/Madrid
+
+# S4 · Fuentes: PLACSP (643) + agregadas autonómicas (1044). Los menores (1143) solo se cuentan.
+# URLs a verificar contra PLACSP en T020.
+fuentes:
+  placsp:
+    url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom
+    activa: true
+    solo_conteo: false
+  agregadas:
+    url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom
+    activa: true
+    solo_conteo: false
+  menores:
+    url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom
+    activa: true
+    solo_conteo: true
+
+ingesta:
+  modo: auto              # feed | zip | auto (ZIP del mes + feed vivo)
+  margen_dias: 3          # seguir rel=next hasta updated < fecha − margen_dias
+  peticiones_por_segundo: 1.0
+  reintentos: 3
+  timeout_s: 60
+  user_agent: pliegos-ai/0.1
+
+filtro:
+  fecha_tipo: doc_cn_con_fallback   # S1 · doc_cn_con_fallback | solo_doc_cn
+  campo_importe: presupuesto_sin_iva  # S2/S11 · presupuesto_sin_iva | valor_estimado
+  importe_max: 70000                # S2 · euros, estrictamente menor
+  permitir_lotes: true              # S3
+  excluir_anuladas: true            # S6
+  tipos_contrato: []                # S9 · vacío = todos
+  cpv_prefijos: ["72", "48"]        # S5
+  # CPV de hardware/telecom: con keyword TI → dudoso (Haiku). Se afina en T023.
+  cpv_hardware: ["30", "32", "50312", "50324"]
+  # CPV ambiguos que pasan a dudoso si llevan keyword TI.
+  cpv_dudosos: ["7342", "79342200", "79822500"]
+  # S5 · Palabras clave TI por idioma (sin tildes, en minúsculas; se normaliza el texto antes). Se afinan en T023.
+  keywords:
+    es: [software, aplicacion, aplicaciones, "desarrollo web", "pagina web", "portal web", "sitio web", plataforma,
+         "inteligencia artificial", chatbot, "aprendizaje automatico", "sistema de informacion", "app movil",
+         programacion, licencias, "mantenimiento evolutivo", "administracion electronica", sede electronica, saas]
+    ca: [programari, aplicacio, "desenvolupament web", "pagina web", "portal web", "lloc web", plataforma,
+         "intel·ligencia artificial", "sistema d'informacio", llicencies]
+    eu: [software, aplikazio, "web orri", "web gune", ataria, plataforma, "adimen artifizial", lizentzia]
+    gl: [software, aplicacion, "desenvolvemento web", "paxina web", "portal web", plataforma,
+         "intelixencia artificial", "sistema de informacion", licenzas]
+  # Con keyword negativa y sin CPV TI → descarte con motivo (va a descartes_relevantes si hay señal TI).
+  keywords_negativas: ["plataforma elevadora", "plataforma logistica", "aplicacion de pintura", "aplicacion de fitosanitarios"]
+
+llm:
+  modelo_clasificador: claude-haiku-5-5
+  modelo_extractor: claude-sonnet-5-5
+  modelo_revision: claude-opus-5-5
+  lote_clasificador: 20
+  umbral_confianza: 0.5     # por debajo, el dudoso se incluye igualmente (principio V)
+  max_tokens_extractor: 16000
+  effort_extractor: medium
+
+documentos:
+  fallback_ficha: true      # S10
+  ocr_min_caracteres: 50
+  ocr_dpi: 300
+  ocr_idioma: spa
+  max_paginas_llm: 60
+  paginas_pliego_corto: 80  # por debajo se manda el pliego entero
+
+validador:
+  umbral_fuzzy: 90
+  margen_paginas: 1
+  tolerancia_importe_eur: 1.0
+
+rutas:
+  datos: data
+  salida: output
+  web_datos: public/data
+  base_datos: data/licitaciones.db

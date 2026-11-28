@@ -84,7 +84,7 @@ CLI flags: `--fecha`, `--paso ingest|filtrar|docs|extraer|informe|web`, `--sin-i
 
 - PLACSP blocks cloud IPs: real downloads only work on the user's local Windows machine. In the cloud, use fixtures.
 - OCR needs Tesseract with the `spa` language pack and Poppler installed.
-- This folder is untracked inside the parent git repo `F:/Cursos/RAG` (which also contains `../asistente-rag-document`). The public repo will be `pliegos-ai` (GitHub Pages basePath `/pliegos-ai`); ask before committing or creating it.
+- This folder is its own git repo (`main` → https://github.com/Jsequeirag/pliegos-ai, public; push works through Git Credential Manager, no `gh` CLI). It sits inside the parent repo `F:/Cursos/RAG`, so never `git add` it from the parent.
 
 ## Style
 

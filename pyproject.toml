@@ -39,3 +39,6 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["licitaciones*"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]

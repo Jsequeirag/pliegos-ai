@@ -56,7 +56,7 @@ def test_formato_plan_marca_pasos_sin_ia_e_incluye_supuestos() -> None:
 def test_main_modo_y_set_sobrescriben_config(capsys: pytest.CaptureFixture[str]) -> None:
     codigo = main(
         ["--fecha", "2026-11-24", "--paso", "ingest", "--modo", "feed", "--config", str(CONFIG),
-         "--set", "filtro.importe_max=50000"]
+         "--set", "filtro.importe_max=50000", "--solo-plan"]
     )  # fmt: skip
     salida = capsys.readouterr().out
     assert codigo == 0
@@ -66,6 +66,6 @@ def test_main_modo_y_set_sobrescriben_config(capsys: pytest.CaptureFixture[str])
 
 def test_main_config_invalida_sale_con_error(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as exc:
-        main(["--config", str(CONFIG), "--set", "filtro.no_existe=1"])
+        main(["--config", str(CONFIG), "--set", "filtro.no_existe=1", "--solo-plan"])
     assert exc.value.code == 2
     assert "configuración inválida" in capsys.readouterr().err

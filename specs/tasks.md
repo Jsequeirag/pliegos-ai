@@ -30,7 +30,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [ ] T030 [P] Fixtures: 3-4 pliegos reales (PCAP con fórmula, PCAP escaneado, PPT, anexo de criterios) en `tests/fixtures/pliegos/`.
 - [ ] T031 `documents/locate.py`: URLs de PCAP/PPT/anexos desde el XML (+ fallback a HTML de la ficha) → test con fixtures XML.
 - [ ] T032 `documents/extract_text.py`: pdfplumber por página + tablas en Markdown + OCR por página vacía + DOCX/HTML; caché en `doc_paginas` → test: el escaneado devuelve texto vía OCR; segunda llamada no re-extrae.
-- [ ] T033 Tests de `extract/validator.py`: cita exacta, cita con saltos de línea, cita en página vecina, cita inventada → "No verificado", contraste importe/fecha XML → rojo.
+- [x] T033 Tests de `extract/validator.py`: cita exacta, cita con saltos de línea, cita en página vecina, cita inventada → "No verificado", contraste importe/fecha XML → rojo.
 - [ ] T034 Implementar `extract/validator.py` (normalización + rapidfuzz) → T033 en verde.
 - [ ] T035 `extract/pages.py`: selección de páginas por bloque (regex de plan.md), pliego corto entero → test: en el fixture la página de la fórmula está entre las seleccionadas.
 - [ ] T036 `extract/llm_extractor.py`: Sonnet (`claude-sonnet-5-5`) con `output_config.format` = `contracts/extraccion.schema.json`, páginas marcadas `[DOC=… pág=N]`, system prompt cacheable, manejo de `refusal`/`max_tokens` → test con respuesta grabada valida contra el schema.

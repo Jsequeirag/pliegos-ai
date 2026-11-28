@@ -225,3 +225,18 @@ def _buscar(texto: str, patrones: list[tuple[str, re.Pattern[str]]]) -> list[str
         if patron.search(normal) and valor not in vistos:
             vistos.append(valor)
     return vistos
+
+
+# ── Contratos menores (S4: solo se cuentan) ──────────────────────────────────
+
+
+def es_menor_ti_del_dia(lic: Licitacion, fecha: date, filtro: Filtro, dia_updated: date | None = None) -> bool:
+    """Contrato menor con alguna publicación el día `fecha`, importe < máximo y señal TI (CPV o palabra clave)."""
+    del_dia = any(p.fecha == fecha for p in lic.publicaciones) or (not lic.publicaciones and dia_updated == fecha)
+    if not del_dia:
+        return False
+    importe = lic.importe_sin_iva if lic.importe_sin_iva is not None else lic.valor_estimado
+    if importe is not None and importe >= filtro.importe_max:
+        return False
+    t = _analizar_tematica(lic, filtro)
+    return bool(t.cpv_ti or (t.keywords and not t.negativas))

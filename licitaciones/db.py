@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from licitaciones.models import Licitacion, Run
+from licitaciones.models import Decision, Licitacion, Run
 
 ZONA_POR_DEFECTO = "Europe/Madrid"
 
@@ -135,6 +135,9 @@ def conectar(ruta: Path | str) -> sqlite3.Connection:
     con = sqlite3.connect(str(ruta))
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
+    if str(ruta) != ":memory:":
+        con.execute("PRAGMA journal_mode = WAL")  # miles de upserts por ejecución: WAL evita un fsync por fila
+        con.execute("PRAGMA synchronous = NORMAL")
     con.executescript(ESQUEMA)
     return con
 
@@ -267,6 +270,60 @@ def get_candidatas(con: sqlite3.Connection, fecha: date) -> list[Licitacion]:
         {"dia": dia},
     ).fetchall()
     return [_desde_fila(f) for f in filas]
+
+
+# ── Decisiones ───────────────────────────────────────────────────────────────
+
+
+def guardar_decision(con: sqlite3.Connection, decision: Decision) -> None:
+    """Upsert por (licitacion_id, fecha_objetivo): repetir la fecha no duplica filas."""
+    if decision.licitacion_id is None:
+        raise ValueError("la decisión necesita licitacion_id")
+    with con:
+        con.execute(
+            """
+            INSERT INTO decisiones (licitacion_id, fecha_objetivo, estado, motivos, llm_confianza, llm_motivo,
+                                    por_lote, lotes_incluidos, senal_ti)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (licitacion_id, fecha_objetivo) DO UPDATE SET
+                estado = excluded.estado, motivos = excluded.motivos, llm_confianza = excluded.llm_confianza,
+                llm_motivo = excluded.llm_motivo, por_lote = excluded.por_lote,
+                lotes_incluidos = excluded.lotes_incluidos, senal_ti = excluded.senal_ti
+            """,
+            (
+                decision.licitacion_id,
+                decision.fecha_objetivo.isoformat(),
+                decision.estado,
+                json.dumps(decision.motivos, ensure_ascii=False),
+                decision.llm_confianza,
+                decision.llm_motivo,
+                int(decision.por_lote),
+                json.dumps(decision.lotes_incluidos),
+                int(decision.senal_ti),
+            ),
+        )
+
+
+def obtener_decisiones(con: sqlite3.Connection, fecha: date) -> list[Decision]:
+    filas = con.execute(
+        "SELECT * FROM decisiones WHERE fecha_objetivo = ? ORDER BY licitacion_id", (fecha.isoformat(),)
+    ).fetchall()
+    return [
+        Decision.model_validate(
+            {
+                "licitacion_id": f["licitacion_id"],
+                "fecha_objetivo": f["fecha_objetivo"],
+                "estado": f["estado"],
+                "motivos": json.loads(f["motivos"]),
+                "llm_confianza": f["llm_confianza"],
+                "llm_motivo": f["llm_motivo"],
+                "por_lote": bool(f["por_lote"]),
+                "lotes_incluidos": json.loads(f["lotes_incluidos"]),
+                "senal_ti": bool(f["senal_ti"]),
+            }
+        )
+        for f in filas
+    ]
 
 
 # ── Runs ─────────────────────────────────────────────────────────────────────

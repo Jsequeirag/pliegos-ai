@@ -75,6 +75,7 @@ def crear_parser() -> argparse.ArgumentParser:
         metavar="CLAVE=VALOR",
         help="sobrescribir una clave de la config, p. ej. --set filtro.importe_max=50000 (repetible)",
     )
+    parser.add_argument("--solo-plan", action="store_true", help="mostrar el plan sin ejecutar nada")
     parser.add_argument("-v", "--verbose", action="store_true", help="log en nivel DEBUG")
     return parser
 
@@ -124,5 +125,26 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"configuración inválida: {exc}")
     plan = construir_plan(args, config)
     print(formatear_plan(plan, config))
-    log.info("Etapas aún no implementadas: solo se muestra el plan.")
-    return 0
+    if args.solo_plan:
+        return 0
+    return ejecutar(plan, config)
+
+
+def ejecutar(plan: Plan, config: Config) -> int:
+    """Ejecuta los pasos del plan en orden. Devuelve 1 si algún paso registró errores."""
+    from licitaciones import orquestador  # import diferido: --solo-plan no abre la base de datos
+
+    ctx = orquestador.Contexto(config, plan.fecha, sin_ia=plan.sin_ia, forzar=plan.forzar)
+    try:
+        for paso in plan.pasos:
+            log.info("Paso %s", paso)
+            if paso == "ingest":
+                orquestador.paso_ingest(ctx)
+            elif paso == "filtrar":
+                print(orquestador.formatear_filtro(orquestador.paso_filtrar(ctx), plan.fecha))
+            else:
+                log.warning("Paso %s todavía no implementado: se omite", paso)
+    finally:
+        run = ctx.cerrar()
+    log.info("Run %s terminado: %d errores, coste %.4f €", run.id, len(run.errores), run.coste_eur)
+    return 1 if run.errores else 0

@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 from lxml import etree
 from pydantic import ValidationError
 
-from licitaciones.models import CriterioXml, Licitacion, Lote, Publicacion
+from licitaciones.models import CriterioXml, Licitacion, Lote, Publicacion, RefDocumento
 
 log = logging.getLogger(__name__)
 
@@ -225,7 +225,38 @@ def parsear_entrada(entrada: etree._Element, fuente: str, tz: ZoneInfo) -> Licit
         fecha_fuente=fecha_fuente,
         criterios_xml=_criterios(estado),
         lotes=lotes,
+        documentos=_documentos(estado),
     )
+
+
+_TIPOS_REFERENCIA = {
+    "LegalDocumentReference": "PCAP",
+    "TechnicalDocumentReference": "PPT",
+    "AdditionalDocumentReference": "ANEXO",
+}
+
+
+def _documentos(estado: etree._Element) -> list[RefDocumento]:
+    """PCAP, PPT y anexos enlazados; y los `GeneralDocument` (modificaciones, informes) como OTRO."""
+    documentos: list[RefDocumento] = []
+    for nodo in estado:
+        nombre_nodo = _nombre(nodo)
+        if nombre_nodo in _TIPOS_REFERENCIA:
+            url = _texto(nodo, "Attachment", "ExternalReference", "URI")
+            if url:
+                documentos.append(
+                    RefDocumento.model_validate(
+                        {"tipo": _TIPOS_REFERENCIA[nombre_nodo], "nombre": _texto(nodo, "ID") or url, "url": url}
+                    )
+                )
+        elif nombre_nodo == "GeneralDocument":
+            referencia = _hijo(nodo, "GeneralDocumentDocumentReference")
+            externa = _hijo(referencia, "Attachment", "ExternalReference")
+            url = _texto(externa, "URI")
+            if url:
+                nombre = _texto(externa, "FileName") or _texto(referencia, "ID") or url
+                documentos.append(RefDocumento(tipo="OTRO", nombre=nombre, url=url))
+    return documentos
 
 
 def _nif(parte: etree._Element | None) -> str | None:

@@ -42,6 +42,14 @@ class CriterioXml(Modelo):
     lote: str | None = None
 
 
+class RefDocumento(Modelo):
+    """Documento enlazado en el XML (`LegalDocumentReference`, `TechnicalDocumentReference`…)."""
+
+    tipo: TipoDocumento
+    nombre: str
+    url: str
+
+
 class Lote(Modelo):
     licitacion_id: int | None = None
     lote_id: str
@@ -80,6 +88,7 @@ class Licitacion(Modelo):
     fecha_fuente: Literal["doc_cn", "aproximada"] | None = None
     criterios_xml: list[CriterioXml] = Field(default_factory=list)
     lotes: list[Lote] = Field(default_factory=list)
+    documentos: list[RefDocumento] = Field(default_factory=list)
 
 
 # ── Filtro ───────────────────────────────────────────────────────────────────

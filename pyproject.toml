@@ -37,6 +37,7 @@ dev = [
     "types-PyYAML",
     "lxml-stubs",
     "responses>=0.25",
+    "types-openpyxl",
 ]
 
 [tool.setuptools.packages.find]

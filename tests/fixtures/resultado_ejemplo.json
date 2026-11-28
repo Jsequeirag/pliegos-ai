@@ -1,0 +1,279 @@
+{
+  "fecha": "2026-11-19",
+  "generado": "2026-11-28T12:00:00+01:00",
+  "es_ejemplo": true,
+  "supuestos": {
+    "S1": "Fecha de publicación: doc_cn_con_fallback (Europe/Madrid)",
+    "S2": "Importe: presupuesto_sin_iva < 70.000 €",
+    "S3": "Lotes: total o lote que cumpla",
+    "S4": "Fuentes: placsp, agregadas; solo conteo: menores",
+    "S5": "Temática: CPV 72, 48 o palabras clave; dudosos con claude-haiku-5-5",
+    "S6": "Excluir anuladas: sí",
+    "S7": "Dedupe por expediente normalizado + NIF del órgano",
+    "S8": "Cierre: el del XML; si el pliego da otro, se muestran ambos",
+    "S9": "Tipos de contrato: todos",
+    "S10": "Documentos desde la ficha oficial: sí",
+    "S11": "Importe con/sin IVA: presupuesto_sin_iva; lo dudoso por importe va a Descartes"
+  },
+  "resumen": {
+    "candidatas": 3,
+    "incluidas": 2,
+    "con_pliegos_leidos": 1,
+    "descartes_relevantes": 1,
+    "menores_ti_del_dia": 0,
+    "campos_no_verificados": 1,
+    "coste_eur": 0.0,
+    "tokens_haiku": 0,
+    "tokens_sonnet": 0
+  },
+  "licitaciones": [
+    {
+      "id": 1,
+      "expediente": "EJEMPLO-Aplicativo Registro Horario",
+      "organo": "Dirección General de Enajenación de Materiales Ferroviarios, S.A., SME, MP.",
+      "organo_nif": "A78041332",
+      "titulo": "Este contrato tiene por objeto establecer las condiciones técnicas que regirán la contratación de un servicio de control horario y registro de jornada del personal de Enajenación de Materiales Ferroviarios S.A, S.M.E, M.P (Emfesa), mediante una solución tecnológica que permita registrar, gestionar, consultar y obtener información relativa a la jornada laboral del personal.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=JC4gYB7LCFuLAncw3qdZkA%3D%3D",
+      "fuentes": [
+        "643"
+      ],
+      "tipo_contrato": "2",
+      "fecha_publicacion": "2026-11-19",
+      "fecha_fuente": "doc_cn",
+      "importe_sin_iva": 4889.25,
+      "importe_con_iva": 7099.19,
+      "valor_estimado": 11411.1,
+      "importe_fuente": "presupuesto_sin_iva",
+      "cpv": [
+        "72416000",
+        "35125200",
+        "72212450"
+      ],
+      "fin_plazo_xml": "2026-12-21T18:00:00+01:00",
+      "duracion_xml": "90 DAY",
+      "prorroga_xml": "La duración inicial del contrato será de 12 meses con posibilidad de prórroga de 12 meses.",
+      "por_lote": false,
+      "lotes_incluidos": [],
+      "motivo_inclusion": [
+        "anuncio de licitación (DOC_CN) del 19/11/2026",
+        "CPV TI: 72416000"
+      ],
+      "criterios_xml": [
+        {
+          "descripcion": "Funcionalidad del aplicativo e integración.",
+          "tipo": "SUBJ",
+          "puntos": 0.15,
+          "lote": null
+        },
+        {
+          "descripcion": "PRECIO",
+          "tipo": "OBJ",
+          "puntos": 0.85,
+          "lote": null
+        }
+      ],
+      "documentos": [
+        {
+          "tipo": "PCAP",
+          "nombre": "PCAP_Registro Horario_Modificado.pdf",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ArZLwTY/NQ69IWLdnuAnpu13cj1AeuIJ7fXWNLAsB9mmY%2BH56VEZqiwJY%2BRBMDFEBpXZ0tyYKzkTpJ0xoMdgSD5Jwcnn45PDE3sYAKuiHviCx2e6p7hqtlp2aFupgHMr"
+        },
+        {
+          "tipo": "PPT",
+          "nombre": "PPT_Registro Horario_PDF.pdf",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=5n5QZwxMZkm6qS/PmYCTL%2BiwDQfNQMr7imorvXWcUi8n8nAusSt42sPXF8lCf1ehWWUknp1xr3ZHGEnbe1DS%2BjcZDOqzJTTsKWWeutGHW9p45ClyWkoJ44mKM70IFcOu"
+        },
+        {
+          "tipo": "ANEXO",
+          "nombre": "AXI.pdf",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=Z3OfEY6PKAiyE3PdSn5gKkwR%2Bukzn%2BimadH3NE7nEfT6iaclivLU7OOY6Lu/T9vt1n9od74U5XXMWp8bYKwNifU66UZcdV3jaGv5zkvff3fVTD3T98KC0nSgQFM0q%2B5s"
+        },
+        {
+          "tipo": "OTRO",
+          "nombre": "Acuerdo modificación pliegos",
+          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-efdc5903-c98a-4e7c-b429-5d2ef957629c"
+        },
+        {
+          "tipo": "OTRO",
+          "nombre": "Informe jurídico modificación pliegos",
+          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-f87b699d-b9b4-4695-a52e-e6a59aff64f0"
+        }
+      ],
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Servicio de control horario y registro de jornada del personal de Emfesa mediante una solución tecnológica que permita registrar, gestionar, consultar y obtener información de la jornada laboral.",
+          "objeto": {
+            "valor": "Servicio de control horario y registro de jornada mediante una solución tecnológica",
+            "cita": "la contratación de un servicio de control horario y registro de jornada del personal",
+            "documento": "PCAP",
+            "pagina": 4
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "importe_con_iva": {
+            "valor": 7099.19,
+            "cita": "El presupuesto base de la licitación asciende a la cantidad de 7.099,19 €, IVA incluido.",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "valor_estimado": {
+            "valor": 11411.1,
+            "cita": "asciende a la cantidad de 11.411,10 € sin incluir impuestos",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "duracion": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "prorrogas": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "forma_pago": {
+            "valor": "No verificado",
+            "cita": "Pago mensual a 30 días",
+            "documento": "PCAP",
+            "pagina": 10
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Mejor precio de licitación anual",
+              "tipo": "automatico",
+              "puntos": 85.0,
+              "como_se_calcula": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
+              "cita": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
+              "documento": "PCAP",
+              "pagina": 8
+            },
+            {
+              "lote": null,
+              "criterio": "Funcionalidad del aplicativo e integración",
+              "tipo": "juicio_valor",
+              "puntos": 15.0,
+              "como_se_calcula": "Integración, portal del empleado, firma electrónica y gestión documental, hasta 3,75 puntos cada uno.",
+              "cita": "Se valorará con un máximo de 15 puntos a los licitadores que acrediten disponer de un",
+              "documento": "PCAP",
+              "pagina": 8
+            }
+          ],
+          "formula_precio": {
+            "valor": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación.",
+            "cita": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación.",
+            "documento": "PCAP",
+            "pagina": 8
+          },
+          "baja_temeraria": {
+            "valor": "Cuando, concurriendo un solo licitador, sea inferior al presupuesto máximo de licitación en más de 30",
+            "cita": "Se considerarán desproporcionadas o temerarias las ofertas que se encuentren en los",
+            "documento": "PCAP",
+            "pagina": 9
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Solución tecnológica de control horario (aplicativo)"
+        },
+        "observaciones": "El presupuesto del pliego (7.099,19 € IVA incluido) no cuadra con el importe sin IVA del XML (4.889,25 €)."
+      },
+      "modelo_extraccion": "claude-sonnet-5-5",
+      "no_verificado": [
+        "cuanto_pagan.forma_pago"
+      ],
+      "discrepancias": [],
+      "excluida_por_pliego": false
+    },
+    {
+      "id": 2,
+      "expediente": "EJEMPLO-A/SUM-041805/2026",
+      "organo": "Organismo Autónomo Mercantil Boletín Oficial de la Comunidad de Madrid",
+      "organo_nif": null,
+      "titulo": "La adquisición de 9 licencias del programa de software Adobe Creative Cloud Pro o equivalentes y 1 licencia de Adobe Stock o equivalentes, para su uso por las unidades que integran el Organismo Autónomo Boletín Oficial de la Comunidad de Madrid. Asimismo, se incluye tanto el soporte técnico como el software de las actualizaciones a las nuevas versiones.",
+      "enlace": "https://contratos-publicos.comunidad.madrid/contrato-publico/adquisicion-licencias-programa-software-adobe-o-equivalentes",
+      "fuentes": [
+        "1044"
+      ],
+      "tipo_contrato": "1",
+      "fecha_publicacion": "2026-11-19",
+      "fecha_fuente": "doc_cn",
+      "importe_sin_iva": 32432.7,
+      "importe_con_iva": null,
+      "valor_estimado": 32432.7,
+      "importe_fuente": "presupuesto_sin_iva",
+      "cpv": [
+        "72268000"
+      ],
+      "fin_plazo_xml": "2026-11-27T23:59:00+01:00",
+      "duracion_xml": "36 MON",
+      "prorroga_xml": null,
+      "por_lote": false,
+      "lotes_incluidos": [],
+      "motivo_inclusion": [
+        "anuncio de licitación (DOC_CN) del 19/11/2026",
+        "CPV TI: 72268000"
+      ],
+      "criterios_xml": [],
+      "documentos": [
+        {
+          "tipo": "PCAP",
+          "nombre": "pcap_adobe_fdo.pdf",
+          "url": "https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2026-11/pcap_adobe_fdo.pdf"
+        },
+        {
+          "tipo": "PPT",
+          "nombre": "ppt_adobe_fdo.pdf",
+          "url": "https://contratos-publicos.comunidad.madrid/sites/default/files/PCON/2026-11/ppt_adobe_fdo.pdf"
+        }
+      ],
+      "extraccion": null,
+      "modelo_extraccion": null,
+      "no_verificado": [],
+      "discrepancias": [],
+      "excluida_por_pliego": false
+    }
+  ],
+  "descartes": [
+    {
+      "id": 3,
+      "expediente": "EJEMPLO-C152/26G7283/2026",
+      "organo": "Junta de Gobierno del Ayuntamiento de Borriana",
+      "titulo": "Constituye el objeto de este Pliego la contratación de una Plataforma de Administración Electrónica para el Ayuntamiento de Burriana, su puesta en servicio, mantenimiento y servicio técnico.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aZuTt15mjih%2FR5QFTlaM4A%3D%3D",
+      "importe_sin_iva": 752000.0,
+      "cpv": [
+        "72000000"
+      ],
+      "motivo_descarte": [
+        "importe: presupuesto base sin IVA 752.000,00 € ≥ 70.000,00 €"
+      ]
+    }
+  ]
+}

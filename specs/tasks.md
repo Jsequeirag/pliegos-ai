@@ -38,13 +38,13 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [ ] T038 **Checkpoint HU2**: medir SC-03 y SC-04 en las candidatas del 24/11; anotar en `docs/validacion-2026-11-24.md`.
 
 ## Fase 4 · HU3 Entregables (P1)
-- [ ] T040 [P] `report/excel.py`: hojas Resumen, Baremos, Descartes, Supuestos con columnas de plan.md, filtros y anchos → test abre el xlsx y comprueba hojas/columnas.
-- [ ] T041 [P] `report/markdown.py` + `templates/informe.md.j2`: cabecera (supuestos, totales, coste) + sección por licitación con los 4 bloques y tabla de baremo → test de snapshot.
-- [ ] T042 `output/resultado_<fecha>.json` → valida contra modelos pydantic.
-- [ ] T043 Ejecución completa `python pipeline.py --fecha 2026-11-24` → Excel + MD + JSON en `output/`.
+- [x] T040 [P] `report/excel.py`: hojas Resumen, Baremos, Descartes, Supuestos con columnas de plan.md, filtros y anchos → test abre el xlsx y comprueba hojas/columnas.
+- [x] T041 [P] `report/markdown.py` + `templates/informe.md.j2`: cabecera (supuestos, totales, coste) + sección por licitación con los 4 bloques y tabla de baremo → test de snapshot.
+- [x] T042 `output/resultado_<fecha>.json` → valida contra modelos pydantic.
+- [x] T043 Ejecución completa `python pipeline.py --fecha 2026-11-24` → Excel + MD + JSON en `output/`.
 
 ## Fase 4b · HU3b Web pública de resultados (P1)
-- [ ] T044 [P] Fixture `tests/fixtures/resultado_ejemplo.json` (2 licitaciones ficticias marcadas como ejemplo, solo para tests) → valida contra los modelos.
+- [x] T044 [P] Fixture `tests/fixtures/resultado_ejemplo.json` (2 licitaciones ficticias marcadas como ejemplo, solo para tests) → valida contra los modelos.
 - [ ] T045 Crear la app Next.js en la raíz del repo con `create-next-app` (App Router, TypeScript, Tailwind, ESLint, sin `src/`); `next.config.ts` con `output: 'export'`, `basePath` por env, `trailingSlash`, `images.unoptimized` → `npm run build` genera `out/`.
 - [ ] T046 [P] `lib/types.ts` generado desde `contracts/extraccion.schema.json` + `lib/data.ts` (lectura de `public/data/` en build) → `tsc --noEmit` en verde con el fixture.
 - [ ] T047 Rutas `/`, `/[fecha]`, `/[fecha]/[expediente]`, `/[fecha]/descartes`, `/metodologia` con `generateStaticParams`; botón **Ver en GitHub**; aviso "Resultados pendientes de ejecución" si `index.json` está vacío → build con fixture genera todas las páginas; build sin datos genera portada con aviso.

@@ -313,3 +313,23 @@ def paso_extraer(ctx: Contexto) -> dict[str, int]:
     resultado_pasos = dict(total)
     ctx.contar("extraer", resultado_pasos)
     return resultado_pasos
+
+
+# ── Paso informe (HU3) ───────────────────────────────────────────────────────
+
+
+def paso_informe(ctx: Contexto) -> dict[str, str]:
+    """JSON + Excel + Markdown del día en `rutas.salida`."""
+    from licitaciones.report import excel, markdown
+    from licitaciones.report.resultado import construir, guardar_json
+
+    resultado = construir(ctx.con, ctx.config, ctx.fecha)
+    salida = ctx.config.rutas.salida
+    dia = ctx.fecha.isoformat()
+    rutas = {
+        "json": str(guardar_json(resultado, salida)),
+        "excel": str(excel.escribir(resultado, salida / f"resultado_{dia}.xlsx")),
+        "markdown": str(markdown.escribir(resultado, salida / f"informe_{dia}.md")),
+    }
+    ctx.contar("informe", {"incluidas": resultado.resumen.incluidas, "descartes": len(resultado.descartes)})
+    return rutas

@@ -1,0 +1,65 @@
+# Licitaciones TI publicadas el {{ fecha }}
+
+{% if resultado.es_ejemplo %}> **Datos de ejemplo** (solo para tests): no son resultados reales.
+
+{% endif %}Generado el {{ generado }} con datos abiertos de PLACSP (sindicación 643 + 1044).
+
+## Resumen
+
+| | |
+|---|---|
+| Candidatas revisadas | {{ r.candidatas }} |
+| **Licitaciones incluidas** | **{{ r.incluidas }}** |
+| Con pliegos leídos | {{ r.con_pliegos_leidos }} |
+| Descartes con señal TI | {{ r.descartes_relevantes }} |
+| Contratos menores TI del día (S4, solo conteo) | {{ r.menores_ti_del_dia if r.menores_ti_del_dia is not none else "—" }} |
+| Campos "No verificado" | {{ r.campos_no_verificados }} |
+| Coste IA | {{ "%.4f"|format(r.coste_eur) }} € |
+
+## Supuestos aplicados
+
+{% for clave, texto in resultado.supuestos.items() %}- **{{ clave }}**: {{ texto }}
+{% endfor %}
+## Licitaciones
+
+| Expediente | Importe sin IVA | Órgano | Cierre |
+|---|---|---|---|
+{% for f in resultado.licitaciones %}| [{{ f.expediente }}]({{ f.enlace }}) | {{ euros(f.importe_sin_iva) }} | {{ f.organo }} | {{ cierre(f) }} |
+{% endfor %}
+{% for f in resultado.licitaciones %}
+### {{ f.expediente }} — {{ f.titulo }}
+
+- **Órgano**: {{ f.organo }}{% if f.organo_nif %} (NIF {{ f.organo_nif }}){% endif %}
+- **Publicada**: {{ f.fecha_publicacion or "—" }}{% if f.fecha_fuente == "aproximada" %} (fecha aproximada){% endif %} · **Ficha oficial**: {{ f.enlace }}
+- **CPV**: {{ f.cpv | join(", ") }}{% if f.por_lote %} · **Entra por lote**: {{ f.lotes_incluidos | join(", ") }}{% endif %}
+- **Motivo de inclusión**: {{ f.motivo_inclusion | join(" · ") }}
+{% if f.extraccion %}{% set e = f.extraccion %}
+**Qué piden.** {{ e.que_piden.resumen }}
+
+**Cuánto pagan.** Sin IVA: {{ euros(e.cuanto_pagan.importe_sin_iva.valor) }} · Con IVA: {{ euros(e.cuanto_pagan.importe_con_iva.valor) }} · Valor estimado: {{ euros(e.cuanto_pagan.valor_estimado.valor) }} · Duración: {{ e.cuanto_pagan.duracion.valor or "—" }} · Prórrogas: {{ e.cuanto_pagan.prorrogas.valor or "—" }} · Pago: {{ e.cuanto_pagan.forma_pago.valor or "—" }}
+
+**Baremo** ({{ e.baremo.total_puntos or "—" }} puntos):
+
+| Criterio | Tipo | Puntos | Cómo se calcula | Cita |
+|---|---|---|---|---|
+{% for c in e.baremo.criterios %}| {{ c.criterio }}{% if c.lote %} (lote {{ c.lote }}){% endif %} | {{ c.tipo }} | {{ c.puntos if c.puntos is not none else "—" }} | {{ c.como_se_calcula }} | {{ c.documento or "" }} p. {{ c.pagina or "—" }} |
+{% endfor %}
+- **Fórmula de precio** (literal): {{ e.baremo.formula_precio.valor or "—" }}{% if e.baremo.formula_precio.pagina %} — {{ e.baremo.formula_precio.documento }} p. {{ e.baremo.formula_precio.pagina }}{% endif %}
+- **Baja temeraria** (literal): {{ e.baremo.baja_temeraria.valor or "—" }}{% if e.baremo.baja_temeraria.pagina %} — {{ e.baremo.baja_temeraria.documento }} p. {{ e.baremo.baja_temeraria.pagina }}{% endif %}
+
+**Cierre.** {{ e.cierre.fecha_hora.valor or cierre(f) }} · Dónde: {{ e.cierre.donde_presentar.valor or "—" }}
+{% if f.no_verificado %}
+> ⚠ No verificado: {{ f.no_verificado | join(", ") }}
+{% endif %}{% for d in f.discrepancias %}
+> ⚠ Discrepancia {{ d.campo }}: XML {{ d.valor_xml }} / pliego {{ d.valor_pliego }}
+{% endfor %}{% if e.observaciones %}
+_Observaciones_: {{ e.observaciones }}
+{% endif %}{% else %}
+_Pliegos pendientes de lectura._ Datos del XML: presupuesto sin IVA {{ euros(f.importe_sin_iva) }}, duración {{ f.duracion_xml or "—" }}, cierre {{ cierre(f) }}.
+{% endif %}{% endfor %}
+## Descartes con señal TI
+
+| Expediente | Título | Motivo |
+|---|---|---|
+{% for d in resultado.descartes %}| [{{ d.expediente }}]({{ d.enlace }}) | {{ d.titulo[:90] }} | {{ d.motivo_descarte[0] if d.motivo_descarte else "" }} |
+{% endfor %}

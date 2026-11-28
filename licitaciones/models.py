@@ -258,3 +258,72 @@ class LlmCache(Modelo):
     tokens_in: int = Field(0, ge=0)
     tokens_out: int = Field(0, ge=0)
     creado: AwareDatetime
+
+
+# ── Resultado del día (JSON de salida, Excel, Markdown y web) ────────────────
+
+
+class FichaResultado(Modelo):
+    """Una licitación incluida, con su decisión y (si se leyeron los pliegos) los 4 bloques."""
+
+    id: int
+    expediente: str
+    organo: str
+    organo_nif: str | None = None
+    titulo: str
+    enlace: str
+    fuentes: list[str] = Field(default_factory=list)
+    tipo_contrato: str | None = None
+    fecha_publicacion: date | None = None
+    fecha_fuente: Literal["doc_cn", "aproximada"] | None = None
+    importe_sin_iva: float | None = None
+    importe_con_iva: float | None = None
+    valor_estimado: float | None = None
+    importe_fuente: Literal["presupuesto_sin_iva", "valor_estimado"] | None = None
+    cpv: list[str] = Field(default_factory=list)
+    fin_plazo_xml: AwareDatetime | None = None
+    duracion_xml: str | None = None
+    prorroga_xml: str | None = None
+    por_lote: bool = False
+    lotes_incluidos: list[str] = Field(default_factory=list)
+    motivo_inclusion: list[str] = Field(default_factory=list)
+    criterios_xml: list[CriterioXml] = Field(default_factory=list)
+    documentos: list[RefDocumento] = Field(default_factory=list)
+    extraccion: ExtraccionPliegos | None = None
+    modelo_extraccion: str | None = None
+    no_verificado: list[str] = Field(default_factory=list)
+    discrepancias: list[Discrepancia] = Field(default_factory=list)
+    excluida_por_pliego: bool = False
+
+
+class DescarteResultado(Modelo):
+    id: int
+    expediente: str
+    organo: str
+    titulo: str
+    enlace: str
+    importe_sin_iva: float | None = None
+    cpv: list[str] = Field(default_factory=list)
+    motivo_descarte: list[str] = Field(default_factory=list)
+
+
+class ResumenResultado(Modelo):
+    candidatas: int = 0
+    incluidas: int = 0
+    con_pliegos_leidos: int = 0
+    descartes_relevantes: int = 0
+    menores_ti_del_dia: int | None = None
+    campos_no_verificados: int = 0
+    coste_eur: float = 0.0
+    tokens_haiku: int = 0
+    tokens_sonnet: int = 0
+
+
+class ResultadoDia(Modelo):
+    fecha: date
+    generado: AwareDatetime
+    es_ejemplo: bool = False  # True solo en fixtures de test; la web lo muestra como aviso
+    supuestos: dict[str, str] = Field(default_factory=dict)
+    resumen: ResumenResultado = Field(default_factory=ResumenResultado)
+    licitaciones: list[FichaResultado] = Field(default_factory=list)
+    descartes: list[DescarteResultado] = Field(default_factory=list)

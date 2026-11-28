@@ -146,6 +146,9 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 print(f"Documentos: {orquestador.paso_docs(ctx)}")
             elif paso == "extraer":
                 print(f"Extracción: {orquestador.paso_extraer(ctx)}")
+            elif paso == "informe":
+                for tipo, ruta in orquestador.paso_informe(ctx).items():
+                    print(f"Informe {tipo}: {ruta}")
             else:
                 log.warning("Paso %s todavía no implementado: se omite", paso)
     finally:

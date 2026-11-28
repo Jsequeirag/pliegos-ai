@@ -86,4 +86,9 @@ Del análisis de ~1.600 entradas reales de los feeds 643 y 1044 (ver `tests/fixt
    `ANUL_CN`, `DESISTIMIENTO`. El 1044 incluye `at:deleted-entry` (tombstones).
 5. **"Licencia" es ambigua:** "licencia de uso/ocupación del dominio público" (CPV 55) no es TI. Afinar keywords en T023.
 6. La URL del feed de menores (1143) responde: verificada. Los `rel=next` apuntan a `contrataciondelestado.es`.
+7. **Prueba de humo del parser (T022)** sobre ~1.900 entradas reales (643 págs. 1, 2, 4, 5; 1044; 1143): 0 errores de
+   lectura, la página truncada da `FeedInvalido`. El **643 trae NIF en el 100 %** de entradas y el **1044 en ninguna**
+   (solo `ID_OC_PLAT`): un duplicado entre ambos feeds solo se detecta por nombre de órgano normalizado. Un 9–19 % de
+   entradas queda sin fecha de anuncio: todas son solo adjudicación/formalización (RES/ADJ), anuncio previo (PRE) o
+   desistimiento, es decir, no son licitaciones anunciadas.
 

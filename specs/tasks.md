@@ -18,7 +18,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 ## Fase 2 · HU1 Listado completo del día (P1)
 - [x] T020 [P] Descargar y guardar en `tests/fixtures/codice/` 5-10 entradas reales (643 y 1044): con lotes, sin NIF, anulada, con rectificación, autonómica → archivos presentes.
 - [x] T021 Tests de `normalize/codice.py` sobre los fixtures (expediente, órgano, importes, CPV de lotes, plazo, publicaciones DOC_CN) → tests en rojo.
-- [ ] T022 Implementar `normalize/codice.py` (escrito desde cero según CODICE + `ValidNoticeInfo`; no hay prototipo) → T021 en verde.
+- [x] T022 Implementar `normalize/codice.py` (escrito desde cero según CODICE + `ValidNoticeInfo`; no hay prototipo) → T021 en verde.
 - [ ] T023 Tests de `filter/rules.py`: fecha DOC_CN (incl. caso rectificación del 24 con anuncio del 23), importe sin IVA / valor estimado / lotes, CPV 72/48, hardware, keywords es/ca/eu/gl, negativas → rojo.
 - [ ] T024 Implementar `filter/rules.py` → T023 en verde; cada decisión con motivos.
 - [ ] T025 `ingest/placsp.py`: feed ATOM paginado con parada por fecha, modo ZIP mensual, modo `auto`, caché por hash, reintentos y 1 req/s → test con servidor HTTP falso (`responses`); prueba manual real en la máquina local.

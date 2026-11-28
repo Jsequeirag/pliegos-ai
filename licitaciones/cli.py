@@ -27,7 +27,10 @@ DESCRIPCION_PASOS: dict[str, str] = {
     "extraer": "Sonnet lee los pliegos (4 bloques) y el validador comprueba las citas",
     "informe": "Generar Excel, Markdown y JSON del día",
     "web": "Copiar resultados a public/data/ y actualizar index.json",
+    "informe-runs": "Mostrar tiempos, tokens y coste de las ejecuciones de la fecha",
 }
+# Pasos que no forman parte de la ejecución completa (solo con --paso).
+PASOS_SUELTOS: tuple[str, ...] = ("informe-runs",)
 
 # Pasos que llaman a la API de Claude (se omiten las llamadas con --sin-ia).
 PASOS_CON_IA = frozenset({"filtrar", "extraer"})
@@ -62,7 +65,9 @@ def crear_parser() -> argparse.ArgumentParser:
         description="Licitaciones TI de PLACSP: filtra, lee pliegos y genera Excel, Markdown, JSON y web.",
     )
     parser.add_argument("--fecha", type=_fecha, help="día de publicación AAAA-MM-DD (por defecto, ayer en Madrid)")
-    parser.add_argument("--paso", choices=PASOS, help="ejecutar solo esta etapa (por defecto, todas en orden)")
+    parser.add_argument(
+        "--paso", choices=PASOS + PASOS_SUELTOS, help="ejecutar solo esta etapa (por defecto, todas en orden)"
+    )
     parser.add_argument("--sin-ia", action="store_true", help="no llamar a la API de Claude (solo reglas y caché)")
     parser.add_argument("--forzar", action="store_true", help="ignorar la caché de la etapa y rehacerla")
     parser.add_argument("--modo", choices=("feed", "zip", "auto"), help="origen de la ingesta (por defecto, config)")
@@ -146,6 +151,10 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 print(f"Documentos: {orquestador.paso_docs(ctx)}")
             elif paso == "extraer":
                 print(f"Extracción: {orquestador.paso_extraer(ctx)}")
+            elif paso == "informe-runs":
+                from licitaciones.report.runs import formatear_runs
+
+                print(formatear_runs(ctx.con, plan.fecha, excluir=ctx.run.id))
             elif paso == "web":
                 from licitaciones.publish.web_data import publicar
 

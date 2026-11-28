@@ -54,13 +54,13 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T049c `.github/workflows/pages.yml` (build Next.js + deploy) y activar Pages (Source: GitHub Actions), publicando ya la web "pendiente" → la URL pública carga y el botón a GitHub funciona. (Opcional: proyecto en Vercel con la raíz por defecto.)
 
 ## Fase 5 · HU4 Ejecución diaria (P2)
-- [ ] T050 Sin `--fecha` = ayer en Europe/Madrid → test.
-- [ ] T051 Idempotencia: segunda ejecución → 0 llamadas LLM nuevas y mismas filas (SC-05) → test de integración con cliente falso.
+- [x] T050 Sin `--fecha` = ayer en Europe/Madrid → test.
+- [x] T051 Idempotencia: segunda ejecución → 0 llamadas LLM nuevas y mismas filas (SC-05) → test de integración con cliente falso.
 - [x] T052 [P] Errores parciales: un PDF corrupto no para el lote; contador en `runs` → test.
-- [ ] T053 [P] `docs/ejecucion-diaria.md` con cron, Programador de tareas de Windows y `.github/workflows/diario.yml` (`runs-on: self-hosted`); el job termina con `git commit && git push` de `output/` y `public/data/` para que la web se actualice sola.
+- [x] T053 [P] `docs/ejecucion-diaria.md` con cron, Programador de tareas de Windows y `.github/workflows/diario.yml` (`runs-on: self-hosted`); el job termina con `git commit && git push` de `output/` y `public/data/` para que la web se actualice sola.
 
 ## Fase 6 · HU5 Auditoría (P3)
-- [ ] T060 Comando `python pipeline.py --fecha X --paso informe-runs` que muestra tiempos, tokens y coste por run.
+- [x] T060 Comando `python pipeline.py --fecha X --paso informe-runs` que muestra tiempos, tokens y coste por run.
 - [ ] T061 Revisión de la hoja Descartes y ajuste final de filtros; documentar cambios en `docs/validacion-2026-11-24.md`.
 
 ## Fase 7 · Entrega del reto

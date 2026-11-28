@@ -1,0 +1,45 @@
+name: Ejecución diaria (runner local)
+
+# PLACSP bloquea las IPs de la nube: este workflow necesita un runner self-hosted en la máquina local.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha AAAA-MM-DD (vacío = ayer en Europe/Madrid)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  pipeline:
+    runs-on: self-hosted
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Entorno Python
+        shell: pwsh
+        run: |
+          if (-not (Test-Path .venv)) { python -m venv .venv }
+          .venv/Scripts/python.exe -m pip install -q -e .
+      - name: Pipeline
+        shell: pwsh
+        run: |
+          $fecha = "${{ github.event.inputs.fecha }}"
+          if ($fecha) { .venv/Scripts/python.exe pipeline.py --fecha $fecha } else { .venv/Scripts/python.exe pipeline.py }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: output
+          path: output/
+      - name: Publicar resultados en la web
+        shell: pwsh
+        run: |
+          git config user.name "pliegos-ai bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) { git commit -m "Resultados diarios"; git push }

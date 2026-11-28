@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "licitaciones"
+version = "0.1.0"
+description = "Pipeline diario de licitaciones TI de PLACSP: filtra, lee pliegos y genera Excel, Markdown, JSON y web."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32",
+    "tenacity>=8.2",
+    "lxml>=5.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "tzdata>=2024.1",
+    "pdfplumber>=0.11",
+    "pytesseract>=0.3.10",
+    "pdf2image>=1.17",
+    "python-docx>=1.1",
+    "rapidfuzz>=3.9",
+    "anthropic>=0.70",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-requests",
+    "types-PyYAML",
+]
+
+[tool.setuptools.packages.find]
+include = ["licitaciones*"]

@@ -1,0 +1,92 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Project status
+
+Daily pipeline that finds Spanish public tenders (licitaciones) for web development, software and AI below an amount, reads their pliegos (PCAP/PPT) and produces Excel + Markdown + JSON, plus a static results website. First goal: the Impulsax challenge for tenders published on **24/11/2026, < 70.000 € sin IVA**, due **Friday 5/12/2026 23:59 (peninsular time)**.
+
+Right now there is no Python code yet. The repo root is the untouched `create-next-app` scaffold (Next 16.4, React 19.3, Tailwind 4, no `src/`, `@/*` → root), and `specs/` holds the design (Spanish).
+
+The Next.js app lives at the repo root (standard Next layout), next to the Python pipeline. Don't create a `web/` folder.
+
+`specs/` is flattened compared with the original spec-kit package (`specs/licitaciones-ti-sdd.zip`, kept as the original): `constitution.md`, `spec.md`, `plan.md`, `tasks.md`, `data-model.md`, `contracts/extraccion.schema.json`, and `entregables.md` (deliverables form, video script). Paths in the zip's original files written as `specs/001-licitaciones-diarias/...`, `.specify/memory/constitution.md` or `docs/entregables.md` refer to these files.
+
+Known gaps between the specs and the disk:
+- There is no reference prototype (`../licitaciones-ti/pipeline.py` in the original specs does not exist): feed URLs, the CODICE parser and keywords are written from scratch and checked against real PLACSP fixtures.
+- The scaffold's `next.config.ts` enables `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`. The plan requires `output: 'export'`, `basePath` from `NEXT_PUBLIC_BASE_PATH`, `trailingSlash: true` and `images.unoptimized`. Check the Next 16 docs in `node_modules/next/dist/docs/` for compatibility before combining them.
+
+## Sources of truth (read before touching code)
+
+1. `specs/constitution.md`: principles; they override spec, plan and tasks. Conflicts get recorded in `plan.md` → "Desviaciones".
+2. `specs/spec.md`: assumptions S1–S11, user stories, FR-xxx, success criteria SC-01..06, edge cases.
+3. `specs/plan.md`: architecture, modules, tech choices, the "Constitution Check".
+4. `specs/data-model.md` and `specs/contracts/extraccion.schema.json`: entities, integrity rules, and the Sonnet structured-output contract.
+   `specs/enunciado.md`: the literal challenge statement; what gets graded is the 24/11 list and the 4 blocks.
+   `specs/analisis-requisitos.md`: requirements review with open questions and spec gaps; check which are still open before the affected tasks.
+5. `specs/tasks.md`: work **one task at a time, in order** unless told otherwise. Before starting, state the task and its "Hecho cuando". When finished: lint + tests, mark `[x]`, propose a commit.
+
+If the spec is ambiguous or impossible, stop and ask. If you decide something, record it in `plan.md` → "Desviaciones" or as a new assumption in `spec.md` §2. Don't add dependencies that aren't in `plan.md` without saying so.
+
+## Non-negotiable domain rules
+
+- Data comes only from the official PLACSP open-data ATOM/CODICE feeds (sindicación 643 + 1044 autonómicas agregadas). No scraping of third-party search engines. Structured data comes from the XML; the LLM is used **only** to classify doubtful cases (Haiku) and to read pliegos (Sonnet).
+- "Publicada el día X" = date of the DOC_CN notice in `ValidNoticeInfo`, Europe/Madrid (not feed `updated`, not rectifications). Amount = presupuesto base **sin IVA** (`TaxExclusiveAmount`), falling back to valor estimado, marked as such. Lots rule: S3.
+- Recall over precision: when the thematic filter is unsure, **include** and record the reason (`motivo_inclusion` / `motivo_descarte`). Discards with any IT signal go to `descartes_relevantes`.
+- Every field extracted from a pliego carries a literal `cita` + `documento` + `pagina`. A deterministic validator (normalize, substring on page ±1, rapidfuzz ≥ 90) checks it; if it fails, the value becomes **"No verificado"** and is listed in `no_verificado`. Price formulas and baja temeraria thresholds are copied literally, never paraphrased.
+- Fixed order: rules (date, CPV, amount) → Haiku for doubtful → Sonnet only for the final candidates.
+- Idempotent: rerunning a date duplicates no rows and repays no download or LLM call (cache at every stage, upsert by `expediente_norm` + `organo_nif`).
+- Test-first (red, then green) for the CODICE parser, date/amount filters, dedupe and citation validator, using real fixtures in `tests/fixtures/`. LLM calls are tested with recorded responses, never network.
+
+## Planned architecture
+
+Python ≥ 3.11 package (the local venv uses the installed 3.12) `licitaciones/` with clean stage boundaries (to migrate later to Postgres + queue + FastAPI without rewriting domain logic):
+
+`ingest/placsp.py` (paginated ATOM following `rel=next` until before `fecha − 3 días`, or monthly ZIP; `auto` = ZIP + live feed; raw pages cached by sha1 in `data/raw/`; 1 req/s, retries) → `normalize/codice.py` (parse by XML local-name → pydantic `Licitacion` → SQLite upsert/dedupe) → `filter/rules.py` (date → anulada → amount → topic; returns `incluir | descartar | dudoso` + reasons; CPV 72*/48* minus hardware, multilingual keywords es/ca/eu/gl) + `filter/llm_classifier.py` → `documents/` (locate PCAP → PPT → criteria annexes; pdfplumber per page, tables as Markdown, OCR with Tesseract `spa` when a page has < 50 chars; cached in `doc_paginas`) → `extract/` (regex page selection per block, Sonnet structured output, validator, XML vs pliego cross-check → `discrepancias`) → `report/` (Excel sheets Resumen, Baremos, Descartes, Supuestos; Markdown via jinja2; `output/resultado_<fecha>.json`) → `publish/web_data.py` (copies JSON/Excel to `public/data/<fecha>/`, rewrites `index.json`).
+
+Config lives in `config.yaml` + `.env`; no magic values in code. Every assumption S1–S11 is configurable and printed in the report.
+
+### Claude API
+
+- Official Python `anthropic` SDK, `ANTHROPIC_API_KEY` from `.env`. Every call goes through `licitaciones/llm/client.py` (cache by hash of model + prompt + pages in `llm_cache`, token/cost counter written to `runs`, `--sin-ia` mode).
+- Classifier: `claude-haiku-5-5`, output `{relevante, confianza, motivo}`, prompt says "ante la duda, relevante=true".
+- Extractor: `claude-sonnet-5-5` with structured outputs (`output_config.format` = `contracts/extraccion.schema.json`; `tool_choice` can't be forced on this model). Pages sent as text tagged `[DOC=PCAP pág=12]`, stable cacheable system prompt first, variable pages last. Handle `stop_reason` `refusal` and `max_tokens` (≈16000).
+
+### Results website
+
+- Next.js App Router + TypeScript + Tailwind at the repo root, static export (`output: 'export'`) to `out/`, published to GitHub Pages via `.github/workflows/pages.yml` (triggered by changes to the web's paths: `app/**`, `lib/**`, `public/**`, `package*.json`, `next.config.ts`; alternative: Vercel with no root directory). When the Python code arrives, add `.venv/`, `data/` and `output/` to ESLint's `globalIgnores`. No API routes, middleware/proxy, or anything else that breaks static export.
+- It only reads `public/data/` at build time (`lib/data.ts`). Routes: `/`, `/[fecha]`, `/[fecha]/[expediente]`, `/[fecha]/descartes`, `/metodologia`, all via `generateStaticParams` + `dynamicParams = false`. Server Components by default; `"use client"` only for the TanStack Table and other interactive bits.
+- TS types in `lib/types.ts` are generated from `specs/contracts/extraccion.schema.json`; regenerate them when the schema changes.
+- Never put example data in `public/data/` as if it were real. With no data, the home page shows "Resultados pendientes de ejecución". Example fixtures live in `tests/fixtures/`. `public/data/` is committed; `out/`, `.next/`, `data/` are not.
+
+## Commands
+
+Available now (from the repo root):
+- `npm run dev`: dev server at http://localhost:3000
+- `npm run build`: production build (also type-checks)
+- `npm run lint`: ESLint (flat config, core-web-vitals + typescript)
+
+Planned once T001–T004 exist (no make/just on this Windows machine; `tasks.py` replaces them):
+```bash
+python -m venv .venv && .venv\Scripts\activate
+pip install -e ".[dev]"
+python tasks.py test   # pytest (use `pytest tests/test_x.py::test_y` for a single test)
+python tasks.py lint   # ruff + mypy --strict on core modules
+python pipeline.py --fecha 2026-11-24                     # full run
+python pipeline.py --fecha 2026-11-24 --paso filtrar --sin-ia
+python pipeline.py --paso web                            # copy results into public/data/
+```
+CLI flags: `--fecha`, `--paso ingest|filtrar|docs|extraer|informe|web`, `--sin-ia`, `--forzar`, `--modo`. No `--fecha` means yesterday in Europe/Madrid.
+
+## Environment
+
+- PLACSP blocks cloud IPs: real downloads only work on the user's local Windows machine. In the cloud, use fixtures.
+- OCR needs Tesseract with the `spa` language pack and Poppler installed.
+- This folder is untracked inside the parent git repo `F:/Cursos/RAG` (which also contains `../asistente-rag-document`). The public repo will be `pliegos-ai` (GitHub Pages basePath `/pliegos-ai`); ask before committing or creating it.
+
+## Style
+
+- Domain names, log messages and UI text in Spanish.
+- Python: typed, small pure functions in `filter/`, `normalize/`, `extract/validator.py`; `logging`, no `print` outside the CLI.

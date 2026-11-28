@@ -1,0 +1,1 @@
+"""Etapa extract del pipeline."""

@@ -1,0 +1,1 @@
+"""Etapa normalize del pipeline."""

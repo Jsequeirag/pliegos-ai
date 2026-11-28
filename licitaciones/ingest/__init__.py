@@ -1,0 +1,1 @@
+"""Etapa ingest del pipeline."""

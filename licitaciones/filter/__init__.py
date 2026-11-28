@@ -1,0 +1,1 @@
+"""Etapa filter del pipeline."""

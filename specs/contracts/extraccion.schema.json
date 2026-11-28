@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExtraccionPliegos",
+  "description": "Salida estructurada que Claude Sonnet debe devolver por licitación. Cada dato lleva cita literal y página. null si el dato no aparece en los pliegos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["que_piden", "cuanto_pagan", "baremo", "cierre", "es_ti", "observaciones"],
+  "$defs": {
+    "campo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "cita", "documento", "pagina"],
+      "properties": {
+        "valor": { "type": ["string", "null"], "description": "Dato normalizado o resumido. null si no aparece." },
+        "cita": { "type": ["string", "null"], "description": "Fragmento LITERAL del pliego (máx. 300 caracteres) que respalda el valor." },
+        "documento": { "type": ["string", "null"], "enum": ["PCAP", "PPT", "ANEXO", "OTRO", null] },
+        "pagina": { "type": ["integer", "null"], "description": "Número de página según los marcadores [pág=N]." }
+      }
+    },
+    "importe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "cita", "documento", "pagina"],
+      "properties": {
+        "valor": { "type": ["number", "null"], "description": "Euros, sin separador de miles." },
+        "cita": { "type": ["string", "null"] },
+        "documento": { "type": ["string", "null"], "enum": ["PCAP", "PPT", "ANEXO", "OTRO", null] },
+        "pagina": { "type": ["integer", "null"] }
+      }
+    }
+  },
+  "properties": {
+    "es_ti": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "motivo"],
+      "properties": {
+        "valor": { "type": "boolean", "description": "false si, leído el pliego, el objeto no es desarrollo web, software ni IA." },
+        "motivo": { "type": "string" }
+      }
+    },
+    "que_piden": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resumen", "objeto"],
+      "properties": {
+        "resumen": { "type": "string", "description": "3-4 líneas: objeto y trabajos concretos (desarrollo, mantenimiento, horas, entregables)." },
+        "objeto": { "$ref": "#/$defs/campo" }
+      }
+    },
+    "cuanto_pagan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importe_sin_iva", "importe_con_iva", "valor_estimado", "duracion", "prorrogas", "forma_pago"],
+      "properties": {
+        "importe_sin_iva": { "$ref": "#/$defs/importe" },
+        "importe_con_iva": { "$ref": "#/$defs/importe" },
+        "valor_estimado": { "$ref": "#/$defs/importe" },
+        "duracion": { "$ref": "#/$defs/campo" },
+        "prorrogas": { "$ref": "#/$defs/campo" },
+        "forma_pago": { "$ref": "#/$defs/campo" }
+      }
+    },
+    "baremo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterios", "formula_precio", "baja_temeraria", "total_puntos"],
+      "properties": {
+        "criterios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lote", "criterio", "tipo", "puntos", "como_se_calcula", "cita", "documento", "pagina"],
+            "properties": {
+              "lote": { "type": ["string", "null"] },
+              "criterio": { "type": "string" },
+              "tipo": { "type": "string", "enum": ["automatico", "juicio_valor"] },
+              "puntos": { "type": ["number", "null"] },
+              "como_se_calcula": { "type": "string", "description": "Fórmula o método literal; para el precio, la fórmula exacta." },
+              "cita": { "type": ["string", "null"] },
+              "documento": { "type": ["string", "null"], "enum": ["PCAP", "PPT", "ANEXO", "OTRO", null] },
+              "pagina": { "type": ["integer", "null"] }
+            }
+          }
+        },
+        "formula_precio": { "$ref": "#/$defs/campo" },
+        "baja_temeraria": { "$ref": "#/$defs/campo" },
+        "total_puntos": { "type": ["number", "null"] }
+      }
+    },
+    "cierre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fecha_hora", "donde_presentar"],
+      "properties": {
+        "fecha_hora": { "$ref": "#/$defs/campo" },
+        "donde_presentar": { "$ref": "#/$defs/campo" }
+      }
+    },
+    "observaciones": { "type": "string", "description": "Avisos: fórmula en imagen, anexos que faltan, discrepancias detectadas." }
+  }
+}

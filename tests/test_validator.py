@@ -29,6 +29,7 @@ def _leer_paginas() -> dict[tuple[str, int], str]:
 
 PAGINAS = _leer_paginas()
 FORMULA = "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación."
+PUNTOS = "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado."
 TEMERARIA = "Cuando, concurriendo un solo licitador, sea inferior al presupuesto máximo de licitación en más de 30"
 
 
@@ -72,8 +73,8 @@ def extraccion(**cambios: Any) -> dict[str, Any]:
                     "criterio": "Mejor precio de licitación anual",
                     "tipo": "automatico",
                     "puntos": 85,
-                    "como_se_calcula": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
-                    "cita": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
+                    "como_se_calcula": PUNTOS,
+                    "cita": PUNTOS,
                     "documento": "PCAP",
                     "pagina": 8,
                 }
@@ -124,7 +125,9 @@ def test_cita_dos_paginas_mas_alla_no_vale() -> None:
 
 
 def test_cita_con_pequenas_diferencias_pasa_por_fuzzy() -> None:
-    v = verificar_cita("Se consideraran desproporcionadas o temerarias las oferta", "PCAP", 9, PAGINAS, CFG)
+    v = verificar_cita(
+        "Se considerarán desproporcionadsa o temerairas las ofertas", "PCAP", 9, PAGINAS, CFG
+    )  # erratas de OCR
     assert v.ok and v.metodo == "fuzzy" and v.puntuacion >= 90
 
 

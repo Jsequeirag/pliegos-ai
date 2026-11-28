@@ -55,7 +55,7 @@ Todo es idempotente: repetir una fecha no duplica filas ni vuelve a pagar descar
 Requisitos: Python ≥ 3.11 y Node 22. Opcional: Tesseract con idioma `spa` para pliegos escaneados.
 
 ```bash
-python -m venv .venv && .venv\Scriptsctivate      # Windows (en Linux/macOS: source .venv/bin/activate)
+python -m venv .venv && .venv\Scripts\activate      # Windows (en Linux/macOS: source .venv/bin/activate)
 pip install -e ".[dev]"
 copy .env.example .env                                # y rellenar ANTHROPIC_API_KEY
 python pipeline.py --fecha 2026-11-24                 # todos los pasos: ingest → … → web

@@ -1,12 +1,227 @@
-"""Filtro por reglas (fecha → anulada → importe → temática). Esqueleto de T023; se implementa en T024."""
+"""Filtro por reglas: fecha → anulada → tipo → importe → temática (constitución III).
+
+Devuelve una `Decision` con estado `incluir | descartar | dudoso` y los motivos en español.
+`senal_ti` marca cualquier indicio TI (CPV TI o de hardware, o palabra clave no anulada por una
+negativa): si la licitación se descarta, va a "Descartes relevantes" (principio V).
+"""
 
 from __future__ import annotations
 
+import re
+from dataclasses import dataclass, field
 from datetime import date
+from functools import lru_cache
 
 from licitaciones.config import Filtro
-from licitaciones.models import Decision, Licitacion
+from licitaciones.models import Decision, Licitacion, Lote
+from licitaciones.normalize.codice import AVISO_LICITACION, AVISOS_POSTERIORES, PREFIJO_ANUNCIO_PREVIO
+from licitaciones.texto import euros, fecha_es, normalizar
+
+AVISOS_ANULACION = frozenset({"ANUL_CN", "DESISTIMIENTO"})
+ESTADO_ANULADA = "ANUL"
+
+
+class _Descarte(Exception):
+    def __init__(self, motivo: str) -> None:
+        super().__init__(motivo)
+        self.motivo = motivo
+
+
+@dataclass
+class _Tematica:
+    cpv_ti: list[str] = field(default_factory=list)
+    cpv_hardware: list[str] = field(default_factory=list)
+    cpv_ambiguos: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)  # "idioma: palabra"
+    negativas: list[str] = field(default_factory=list)
+
+    @property
+    def senal_ti(self) -> bool:
+        return bool(self.cpv_ti or self.cpv_hardware or (self.keywords and not self.negativas))
+
+    def resumen(self) -> str:
+        partes = []
+        if self.cpv_ti:
+            partes.append(f"CPV {', '.join(self.cpv_ti)}")
+        if self.cpv_hardware:
+            partes.append(f"CPV de hardware {', '.join(self.cpv_hardware)}")
+        if self.keywords and not self.negativas:
+            partes.append(f"palabras clave {', '.join(self.keywords)}")
+        return "; ".join(partes)
 
 
 def evaluar(lic: Licitacion, fecha: date, filtro: Filtro) -> Decision:
-    raise NotImplementedError("T024")
+    tematica = _analizar_tematica(lic, filtro)
+    motivos: list[str] = []
+    por_lote = False
+    lotes_incluidos: list[str] = []
+    try:
+        motivos.append(_comprobar_fecha(lic, fecha, filtro))
+        _comprobar_anulada(lic, filtro)
+        _comprobar_tipo(lic, filtro)
+        motivo_importe, lotes_incluidos = _comprobar_importe(lic, filtro)
+        motivos.append(motivo_importe)
+        por_lote = bool(lotes_incluidos)
+    except _Descarte as descarte:
+        motivos.append(descarte.motivo)
+        if tematica.senal_ti:
+            motivos.append(f"señal TI: {tematica.resumen()}")
+        return _decision(lic, fecha, "descartar", motivos, tematica)
+
+    estado, motivo_tematica = _decidir_tematica(tematica)
+    motivos.append(motivo_tematica)
+    return _decision(lic, fecha, estado, motivos, tematica, por_lote, lotes_incluidos)
+
+
+def _decision(
+    lic: Licitacion,
+    fecha: date,
+    estado: str,
+    motivos: list[str],
+    tematica: _Tematica,
+    por_lote: bool = False,
+    lotes_incluidos: list[str] | None = None,
+) -> Decision:
+    return Decision.model_validate(
+        {
+            "licitacion_id": lic.id,
+            "fecha_objetivo": fecha,
+            "estado": estado,
+            "motivos": motivos,
+            "por_lote": por_lote,
+            "lotes_incluidos": lotes_incluidos or [],
+            "senal_ti": tematica.senal_ti,
+        }
+    )
+
+
+# ── Fecha (S1) ───────────────────────────────────────────────────────────────
+
+
+def _comprobar_fecha(lic: Licitacion, fecha: date, filtro: Filtro) -> str:
+    if lic.fecha_anuncio_licitacion == fecha:
+        if lic.fecha_fuente == "aproximada":
+            if filtro.fecha_tipo == "solo_doc_cn":
+                raise _Descarte("fecha aproximada (sin anuncio DOC_CN) y el filtro exige DOC_CN")
+            return f"fecha aproximada {fecha_es(fecha)} (sin anuncio DOC_CN): revisar"
+        return f"anuncio de licitación (DOC_CN) del {fecha_es(fecha)}"
+
+    del_dia = {p.tipo for p in lic.publicaciones if p.fecha == fecha}
+    if AVISO_LICITACION in del_dia and lic.fecha_anuncio_licitacion is not None:
+        raise _Descarte(
+            f"el {fecha_es(fecha)} solo hay una rectificación; el anuncio de licitación es del "
+            f"{fecha_es(lic.fecha_anuncio_licitacion)}"
+        )
+    if del_dia and all(t.startswith(PREFIJO_ANUNCIO_PREVIO) for t in del_dia):
+        raise _Descarte(f"el {fecha_es(fecha)} solo hay anuncio previo ({', '.join(sorted(del_dia))})")
+    if del_dia & (AVISOS_POSTERIORES | AVISOS_ANULACION):
+        raise _Descarte(
+            f"el {fecha_es(fecha)} solo hay avisos posteriores a la licitación ({', '.join(sorted(del_dia))})"
+        )
+    if lic.fecha_anuncio_licitacion is None:
+        raise _Descarte("sin fecha de anuncio de licitación")
+    raise _Descarte(f"fecha de anuncio {fecha_es(lic.fecha_anuncio_licitacion)} distinta del {fecha_es(fecha)}")
+
+
+# ── Anulada (S6) y tipo (S9) ─────────────────────────────────────────────────
+
+
+def _comprobar_anulada(lic: Licitacion, filtro: Filtro) -> None:
+    if not filtro.excluir_anuladas:
+        return
+    if lic.estado == ESTADO_ANULADA or any(p.tipo in AVISOS_ANULACION for p in lic.publicaciones):
+        raise _Descarte("licitación anulada o desistida")
+
+
+def _comprobar_tipo(lic: Licitacion, filtro: Filtro) -> None:
+    if filtro.tipos_contrato and lic.tipo_contrato not in filtro.tipos_contrato:
+        raise _Descarte(f"tipo de contrato {lic.tipo_contrato} fuera de {', '.join(filtro.tipos_contrato)}")
+
+
+# ── Importe (S2, S3, S11) ────────────────────────────────────────────────────
+
+
+def _comprobar_importe(lic: Licitacion, filtro: Filtro) -> tuple[str, list[str]]:
+    maximo = filtro.importe_max
+    candidatos = [(lic.importe_sin_iva, "presupuesto base sin IVA"), (lic.valor_estimado, "valor estimado")]
+    if filtro.campo_importe == "valor_estimado":
+        candidatos.reverse()
+    importe, campo = next(((v, c) for v, c in candidatos if v is not None), (None, ""))
+
+    if importe is None:
+        return "sin importe en el XML: se incluye para revisar", []
+    aviso = "" if campo == candidatos[0][1] else f" (sin {candidatos[0][1]} en el XML)"
+    if importe < maximo:
+        return f"{campo} {euros(importe)} < {euros(maximo)}{aviso}", []
+
+    if filtro.permitir_lotes and lic.lotes:
+        lotes = [lt for lt in lic.lotes if lt.importe_sin_iva is not None and lt.importe_sin_iva < maximo]
+        lotes_ti = [lt for lt in lotes if _lote_es_ti(lt, filtro)]
+        if lotes_ti:
+            detalle = ", ".join(f"lote {lt.lote_id} ({euros(lt.importe_sin_iva or 0)})" for lt in lotes_ti)
+            return f"total {euros(importe)} ≥ {euros(maximo)}, pero entra por lote: {detalle}", [
+                lt.lote_id for lt in lotes_ti
+            ]
+
+    motivo = f"importe: {campo} {euros(importe)} ≥ {euros(maximo)}"
+    if lic.valor_estimado is not None and lic.valor_estimado < maximo and campo != "valor estimado":
+        motivo += f"; el valor estimado ({euros(lic.valor_estimado)}) sí es menor: revisar"
+    raise _Descarte(motivo)
+
+
+def _lote_es_ti(lote: Lote, filtro: Filtro) -> bool:
+    if any(c.startswith(tuple(filtro.cpv_prefijos)) for c in lote.cpv):
+        return True
+    return bool(_buscar(lote.nombre or "", _patron_keywords(_keywords(filtro))))
+
+
+# ── Temática (S5) ────────────────────────────────────────────────────────────
+
+
+def _analizar_tematica(lic: Licitacion, filtro: Filtro) -> _Tematica:
+    texto = " | ".join([lic.titulo, *(lt.nombre or "" for lt in lic.lotes)])
+    return _Tematica(
+        cpv_ti=[c for c in lic.cpv if c.startswith(tuple(filtro.cpv_prefijos))],
+        cpv_hardware=[c for c in lic.cpv if filtro.cpv_hardware and c.startswith(tuple(filtro.cpv_hardware))],
+        cpv_ambiguos=[c for c in lic.cpv if filtro.cpv_dudosos and c.startswith(tuple(filtro.cpv_dudosos))],
+        keywords=_buscar(texto, _patron_keywords(_keywords(filtro))),
+        negativas=_buscar(texto, _patron_keywords(tuple(("neg", k) for k in filtro.keywords_negativas))),
+    )
+
+
+def _decidir_tematica(t: _Tematica) -> tuple[str, str]:
+    if t.cpv_ti:
+        return "incluir", f"CPV TI: {', '.join(t.cpv_ti)}"
+    if t.keywords and t.negativas:
+        return "descartar", (
+            f"palabra clave negativa ({', '.join(t.negativas)}) junto a palabra clave TI ({', '.join(t.keywords)})"
+        )
+    if t.keywords and t.cpv_hardware:
+        return "dudoso", f"CPV de hardware ({', '.join(t.cpv_hardware)}) con palabra clave TI ({', '.join(t.keywords)})"
+    if t.keywords and t.cpv_ambiguos:
+        return "dudoso", f"CPV ambiguo ({', '.join(t.cpv_ambiguos)}) con palabra clave TI ({', '.join(t.keywords)})"
+    if t.keywords:
+        return "dudoso", f"palabra clave TI sin CPV TI ({', '.join(t.keywords)})"
+    if t.cpv_hardware:
+        return "descartar", f"CPV de hardware ({', '.join(t.cpv_hardware)}) sin palabra clave TI"
+    return "descartar", "sin CPV TI ni palabra clave TI"
+
+
+def _keywords(filtro: Filtro) -> tuple[tuple[str, str], ...]:
+    return tuple((idioma, k) for idioma, lista in sorted(filtro.keywords.items()) for k in lista)
+
+
+@lru_cache(maxsize=32)
+def _patron_keywords(keywords: tuple[tuple[str, str], ...]) -> list[tuple[str, re.Pattern[str]]]:
+    """Coincidencia al inicio de palabra (admite plurales y flexiones: «aplicaciones», «aplikazioa»)."""
+    return [(f"{idioma}: {k}", re.compile(r"(?<![a-z0-9])" + re.escape(normalizar(k)))) for idioma, k in keywords]
+
+
+def _buscar(texto: str, patrones: list[tuple[str, re.Pattern[str]]]) -> list[str]:
+    normal = normalizar(texto)
+    vistos: list[str] = []
+    for etiqueta, patron in patrones:
+        valor = etiqueta.removeprefix("neg: ")
+        if patron.search(normal) and valor not in vistos:
+            vistos.append(valor)
+    return vistos

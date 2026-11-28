@@ -61,11 +61,11 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 
 ## Fase 6 · HU5 Auditoría (P3)
 - [x] T060 Comando `python pipeline.py --fecha X --paso informe-runs` que muestra tiempos, tokens y coste por run.
-- [ ] T061 Revisión de la hoja Descartes y ajuste final de filtros; documentar cambios en `docs/validacion-2026-11-24.md`.
+- [x] T061 Revisión de la hoja Descartes y ajuste final de filtros; documentar cambios en `docs/validacion-2026-11-24.md`.
 
 ## Fase 7 · Entrega del reto
-- [ ] T070 README final: qué hace, cómo se ejecuta, supuestos, resultados del 24/11 y limitaciones conocidas.
-- [ ] T071 Repo público en GitHub con `output/` y `public/data/` del 24/11 (ver `specs/entregables.md`).
+- [x] T070 README final: qué hace, cómo se ejecuta, supuestos, resultados del 24/11 y limitaciones conocidas.
+- [x] T071 Repo público en GitHub con `output/` y `public/data/` del 24/11 (ver `specs/entregables.md`).
 - [ ] T071b Tras la ejecución real en local: revisar la web con `npm run dev`, `git push`, comprobar que la URL de GitHub Pages muestra los datos del 24/11 y que todo enlace (repo, Excel, JSON, fichas oficiales) funciona.
 - [ ] T072 Exportar la conversación con Claude Code (`/export`) a `docs/conversacion-ia.md`.
 - [ ] T073 Grabar vídeo de 2-4 min siguiendo el guion de `specs/entregables.md`.

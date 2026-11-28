@@ -21,7 +21,7 @@ Cómo se llena (los datos reales solo pueden generarse en tu máquina, porque PL
 ### El repo (enlazado desde la web)
 Repo público `pliegos-ai` con:
 - `README.md`: qué hace, cómo ejecutarlo, supuestos (copiar tabla S1–S11), resultados y limitaciones.
-- `output/licitaciones_2026-11-24.xlsx`, `output/informe_2026-11-24.md`, `output/resultado_2026-11-24.json`.
+- `output/resultado_2026-11-24.xlsx`, `output/informe_2026-11-24.md`, `output/resultado_2026-11-24.json`.
 - `specs/` (demuestra el método SDD) y `CLAUDE.md`.
 - `docs/validacion-2026-11-24.md`: cómo se contrastó con PLACSP y diferencias encontradas.
 - `docs/conversacion-ia.md`: conversación exportada.

@@ -53,5 +53,9 @@ __pycache__/
 # pipeline (datos y caché locales; public/data/ sí se commitea)
 /data/
 /logs/
+# output/: el Excel, Markdown y JSON del día SÍ se suben (entregables); nada más
 /output/*
 !/output/.gitkeep
+!/output/resultado_*.json
+!/output/resultado_*.xlsx
+!/output/informe_*.md

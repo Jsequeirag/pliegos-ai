@@ -22,7 +22,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T023 Tests de `filter/rules.py`: fecha DOC_CN (incl. caso rectificación del 24 con anuncio del 23), importe sin IVA / valor estimado / lotes, CPV 72/48, hardware, keywords es/ca/eu/gl, negativas → rojo.
 - [x] T024 Implementar `filter/rules.py` → T023 en verde; cada decisión con motivos.
 - [x] T025 `ingest/placsp.py`: feed ATOM paginado con parada por fecha, modo ZIP mensual, modo `auto`, caché por hash, reintentos y 1 req/s → test con servidor HTTP falso (`responses`); prueba manual real en la máquina local.
-- [ ] T026 `filter/llm_classifier.py` con Haiku (`claude-haiku-5-5`) y salida estructurada `{relevante, confianza, motivo}`; prompt "ante la duda, true" → test con respuestas grabadas; umbral configurable.
+- [x] T026 `filter/llm_classifier.py` con Haiku (`claude-haiku-5-5`) y salida estructurada `{relevante, confianza, motivo}`; prompt "ante la duda, true" → test con respuestas grabadas; umbral configurable.
 - [ ] T027 Orquestar pasos ingest → normalize → filter en `pipeline.py`; guardar descartes con señal TI → ejecución real con `--fecha 2026-11-24 --paso filtrar --sin-ia` lista candidatas en consola.
 - [ ] T028 **Checkpoint HU1**: revisar a mano la lista del 24/11 contra una búsqueda en PLACSP (fecha de publicación 24/11/2026, cualquier tipo de contrato (S9), CPV 72/48) y anotar diferencias en `docs/validacion-2026-11-24.md`; ajustar keywords/CPV.
 

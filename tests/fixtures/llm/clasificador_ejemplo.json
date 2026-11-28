@@ -1,0 +1,13 @@
+{
+  "_nota": "Respuesta de EJEMPLO con la forma exacta de la API (content con bloque thinking + text JSON, usage). No es una grabación real: no había ANTHROPIC_API_KEY al escribir T026. Sustituir por una grabada cuando se ejecute con clave.",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "usage": {"input_tokens": 1200, "output_tokens": 180, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0},
+  "content": [
+    {"type": "thinking", "thinking": ""},
+    {
+      "type": "text",
+      "text": "{\"resultados\": [{\"id\": 0, \"relevante\": true, \"confianza\": 0.9, \"motivo\": \"Desarrollo de la web municipal\"}, {\"id\": 1, \"relevante\": false, \"confianza\": 0.95, \"motivo\": \"Alquiler de maquinaria sin componente informático\"}, {\"id\": 2, \"relevante\": false, \"confianza\": 0.3, \"motivo\": \"Puede incluir una aplicación de gestión\"}]}"
+    }
+  ]
+}

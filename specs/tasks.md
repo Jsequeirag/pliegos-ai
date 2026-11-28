@@ -8,7 +8,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T001 Crear estructura de carpetas de `plan.md`, `pyproject.toml` (Python ≥ 3.11, deps), `.gitignore` (`data/`, `.env`, `output/*.xlsx` opcional), `.env.example` → `pip install -e .[dev]` funciona.
 - [x] T002 [P] `config.yaml` con todos los supuestos de spec §2 + `licitaciones/config.py` (pydantic-settings) → test carga valores por defecto y override por CLI.
 - [x] T003 [P] Configurar `ruff`, `mypy`, `pytest` y `tasks.py` (`python tasks.py test`, `python tasks.py lint`, `python tasks.py run --fecha ...`).
-- [ ] T004 [P] `pipeline.py` esqueleto con argparse (`--fecha`, `--paso`, `--sin-ia`, `--forzar`, `--modo`) que solo imprime el plan → `python pipeline.py --fecha 2026-11-24 --paso ingest` no falla.
+- [x] T004 [P] `pipeline.py` esqueleto con argparse (`--fecha`, `--paso`, `--sin-ia`, `--forzar`, `--modo`) que solo imprime el plan → `python pipeline.py --fecha 2026-11-24 --paso ingest` no falla.
 
 ## Fase 1 · Fundamentos (bloquea todo lo demás)
 - [ ] T010 `models.py`: Licitacion, Lote, Decision, Documento, DocPagina, Extraccion, Run (data-model.md) → test de serialización ida/vuelta.

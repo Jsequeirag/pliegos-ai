@@ -65,7 +65,7 @@ def test_supuestos_reflejan_valores_activos() -> None:
     config = cargar_config(None, ["filtro.importe_max=50000", "filtro.tipos_contrato=[servicios]"])
     supuestos = config.supuestos()
     assert list(supuestos) == [f"S{i}" for i in range(1, 12)]
-    assert "50,000" in supuestos["S2"]
+    assert "50.000" in supuestos["S2"]
     assert "servicios" in supuestos["S9"]
 
 

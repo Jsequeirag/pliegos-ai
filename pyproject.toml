@@ -54,7 +54,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["licitaciones", "tasks.py"]
+files = ["licitaciones", "tasks.py", "pipeline.py"]
 
 [[tool.mypy.overrides]]
 # Librerías sin tipos publicados.

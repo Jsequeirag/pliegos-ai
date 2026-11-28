@@ -115,7 +115,7 @@ class Config(BaseSettings):
         conteo = [n for n, s in self.fuentes.items() if s.activa and s.solo_conteo]
         return {
             "S1": f"Fecha de publicación: {f.fecha_tipo} ({self.zona_horaria})",
-            "S2": f"Importe: {f.campo_importe} < {f.importe_max:,.0f} €",
+            "S2": f"Importe: {f.campo_importe} < {f.importe_max:,.0f} €".replace(",", "."),
             "S3": f"Lotes: {'total o lote que cumpla' if f.permitir_lotes else 'solo total'}",
             "S4": f"Fuentes: {', '.join(fuentes)}; solo conteo: {', '.join(conteo) or 'ninguna'}",
             "S5": (

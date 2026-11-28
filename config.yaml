@@ -42,16 +42,18 @@ filtro:
   cpv_dudosos: ["7342", "79342200", "79822500"]
   # S5 · Palabras clave TI por idioma (sin tildes, en minúsculas; se normaliza el texto antes). Se afinan en T023.
   keywords:
-    es: [software, aplicacion, aplicaciones, "desarrollo web", "pagina web", "portal web", "sitio web", plataforma,
-         "inteligencia artificial", chatbot, "aprendizaje automatico", "sistema de informacion", "app movil",
-         programacion, licencias, "mantenimiento evolutivo", "administracion electronica", sede electronica, saas]
+    es: [software, aplicacion, aplicaciones, aplicativo, "desarrollo web", "pagina web", "portal web", "sitio web",
+         plataforma, "inteligencia artificial", chatbot, "aprendizaje automatico", "sistema de informacion",
+         "app movil", programacion, "licencias de software", "mantenimiento evolutivo", "administracion electronica",
+         "sede electronica", saas, informatic]
     ca: [programari, aplicacio, "desenvolupament web", "pagina web", "portal web", "lloc web", plataforma,
          "intel·ligencia artificial", "sistema d'informacio", llicencies]
     eu: [software, aplikazio, "web orri", "web gune", ataria, plataforma, "adimen artifizial", lizentzia]
     gl: [software, aplicacion, "desenvolvemento web", "paxina web", "portal web", plataforma,
          "intelixencia artificial", "sistema de informacion", licenzas]
   # Con keyword negativa y sin CPV TI → descarte con motivo (va a descartes_relevantes si hay señal TI).
-  keywords_negativas: ["plataforma elevadora", "plataforma logistica", "aplicacion de pintura", "aplicacion de fitosanitarios"]
+  keywords_negativas: ["plataforma elevadora", "plataforma logistica", "aplicacion de pintura",
+                       "aplicacion de fitosanitarios", "dominio publico", "licencia de uso", "licencia de ocupacion"]
 
 llm:
   modelo_clasificador: claude-haiku-5-5

@@ -94,6 +94,7 @@ class Decision(Modelo):
     llm_motivo: str | None = None
     por_lote: bool = False
     lotes_incluidos: list[str] = Field(default_factory=list)
+    senal_ti: bool = False  # algún indicio TI (CPV o palabra clave): si se descarta, va a Descartes relevantes
 
 
 # ── Documentos ───────────────────────────────────────────────────────────────

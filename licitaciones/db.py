@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS decisiones (
     llm_motivo TEXT,
     por_lote INTEGER NOT NULL DEFAULT 0,
     lotes_incluidos TEXT NOT NULL,
+    senal_ti INTEGER NOT NULL DEFAULT 0,
     UNIQUE (licitacion_id, fecha_objetivo)
 );
 

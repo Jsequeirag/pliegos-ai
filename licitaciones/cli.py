@@ -142,6 +142,10 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 orquestador.paso_ingest(ctx)
             elif paso == "filtrar":
                 print(orquestador.formatear_filtro(orquestador.paso_filtrar(ctx), plan.fecha))
+            elif paso == "docs":
+                print(f"Documentos: {orquestador.paso_docs(ctx)}")
+            elif paso == "extraer":
+                print(f"Extracción: {orquestador.paso_extraer(ctx)}")
             else:
                 log.warning("Paso %s todavía no implementado: se omite", paso)
     finally:

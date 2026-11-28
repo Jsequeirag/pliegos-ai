@@ -34,7 +34,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T034 Implementar `extract/validator.py` (normalización + rapidfuzz) → T033 en verde.
 - [x] T035 `extract/pages.py`: selección de páginas por bloque (regex de plan.md), pliego corto entero → test: en el fixture la página de la fórmula está entre las seleccionadas.
 - [x] T036 `extract/llm_extractor.py`: Sonnet (`claude-sonnet-5-5`) con `output_config.format` = `contracts/extraccion.schema.json`, páginas marcadas `[DOC=… pág=N]`, system prompt cacheable, manejo de `refusal`/`max_tokens` → test con respuesta grabada valida contra el schema.
-- [ ] T037 Integrar: docs → extraer → validar → guardar `Extraccion`; `es_ti=false` → `excluida_por_pliego` → ejecución real sobre 3 candidatas del 24/11, revisar a mano cada cita.
+- [x] T037 Integrar: docs → extraer → validar → guardar `Extraccion`; `es_ti=false` → `excluida_por_pliego` → ejecución real sobre 3 candidatas del 24/11, revisar a mano cada cita.
 - [ ] T038 **Checkpoint HU2**: medir SC-03 y SC-04 en las candidatas del 24/11; anotar en `docs/validacion-2026-11-24.md`.
 
 ## Fase 4 · HU3 Entregables (P1)
@@ -56,7 +56,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 ## Fase 5 · HU4 Ejecución diaria (P2)
 - [ ] T050 Sin `--fecha` = ayer en Europe/Madrid → test.
 - [ ] T051 Idempotencia: segunda ejecución → 0 llamadas LLM nuevas y mismas filas (SC-05) → test de integración con cliente falso.
-- [ ] T052 [P] Errores parciales: un PDF corrupto no para el lote; contador en `runs` → test.
+- [x] T052 [P] Errores parciales: un PDF corrupto no para el lote; contador en `runs` → test.
 - [ ] T053 [P] `docs/ejecucion-diaria.md` con cron, Programador de tareas de Windows y `.github/workflows/diario.yml` (`runs-on: self-hosted`); el job termina con `git commit && git push` de `output/` y `public/data/` para que la web se actualice sola.
 
 ## Fase 6 · HU5 Auditoría (P3)

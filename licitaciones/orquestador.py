@@ -14,12 +14,31 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from licitaciones.config import Config
-from licitaciones.db import conectar, get_candidatas, guardar_decision, guardar_run, upsert_licitacion
+from licitaciones.db import (
+    conectar,
+    get_candidatas,
+    guardar_decision,
+    guardar_extraccion,
+    guardar_run,
+    obtener_decisiones,
+    obtener_licitacion,
+    upsert_licitacion,
+)
+from licitaciones.documents.extract_text import (
+    DescargadorDocumentos,
+    DocumentoNoDescargable,
+    guardar_documento,
+    obtener_paginas,
+)
+from licitaciones.documents.locate import documentos_a_leer, documentos_en_ficha, necesita_ficha
+from licitaciones.extract.llm_extractor import extraer
+from licitaciones.extract.pages import Clave, seleccionar
+from licitaciones.extract.validator import contrastar, validar
 from licitaciones.filter.llm_classifier import clasificar
 from licitaciones.filter.rules import es_menor_ti_del_dia, evaluar
 from licitaciones.ingest.placsp import Descargador, ErrorDescarga, ingerir_fuente
-from licitaciones.llm.client import ClienteLlm
-from licitaciones.models import Decision, ErrorEtapa, Licitacion, Run
+from licitaciones.llm.client import ClienteLlm, LlmError
+from licitaciones.models import Decision, Documento, ErrorEtapa, Extraccion, Licitacion, RefDocumento, Run
 from licitaciones.texto import euros, fecha_es
 
 log = logging.getLogger(__name__)
@@ -165,3 +184,132 @@ def formatear_filtro(resultado: ResultadoFiltro, fecha: date) -> str:
             motivo = next((m for m in d.motivos if not m.startswith("señal TI")), d.motivos[-1])
             lineas.append(f"  - {lic.expediente} · {lic.titulo[:70]} → {motivo[:110]}")
     return "\n".join(lineas)
+
+
+# ── Pasos docs y extraer (HU2) ───────────────────────────────────────────────
+
+
+def incluidas_del_dia(ctx: Contexto) -> list[tuple[Licitacion, Decision]]:
+    pares = []
+    for decision in obtener_decisiones(ctx.con, ctx.fecha):
+        if decision.estado == "incluir" and decision.licitacion_id is not None:
+            lic = obtener_licitacion(ctx.con, decision.licitacion_id)
+            if lic is not None:
+                pares.append((lic, decision))
+    return pares
+
+
+def _descargador_docs(ctx: Contexto) -> DescargadorDocumentos:
+    cfg = ctx.config
+    return DescargadorDocumentos(
+        cfg.rutas.datos / "docs",
+        user_agent=cfg.ingesta.user_agent,
+        timeout_s=cfg.ingesta.timeout_s,
+        intervalo_s=1.0 / cfg.ingesta.peticiones_por_segundo,
+    )
+
+
+def _refs(ctx: Contexto, lic: Licitacion, descargador: DescargadorDocumentos) -> list[RefDocumento]:
+    refs = documentos_a_leer(lic)
+    if refs or not necesita_ficha(lic) or not ctx.config.documentos.fallback_ficha:
+        return refs
+    ficha = RefDocumento(tipo="OTRO", nombre="ficha oficial", url=lic.enlace)
+    ruta, _ = descargador.descargar(ficha, lic.expediente_norm)
+    if ruta.suffix != ".html":
+        return []
+    return documentos_en_ficha(ruta.read_bytes(), lic.enlace)
+
+
+def paso_docs(ctx: Contexto) -> dict[str, int]:
+    """Descarga y extrae el texto por página de los pliegos de cada incluida. Un fallo no para el lote."""
+    total: Counter[str] = Counter()
+    descargador = _descargador_docs(ctx)
+    for lic, _ in incluidas_del_dia(ctx):
+        try:
+            refs = _refs(ctx, lic, descargador)
+        except DocumentoNoDescargable as exc:
+            ctx.error("docs", f"ficha oficial: {exc}", lic.expediente)
+            refs = []
+        if not refs:
+            total["sin_documentos"] += 1
+        for ref in refs:
+            doc = Documento(licitacion_id=lic.id, tipo=ref.tipo, nombre=ref.nombre, url=ref.url)
+            try:
+                ruta, sha1 = descargador.descargar(ref, lic.expediente_norm)
+                doc = doc.model_copy(update={"ruta_local": ruta, "sha1": sha1, "mime": ruta.suffix.lstrip(".")})
+                doc_id = guardar_documento(ctx.con, doc)
+                paginas = obtener_paginas(ctx.con, doc_id, ruta, ctx.config.documentos)
+                guardar_documento(ctx.con, doc.model_copy(update={"paginas": len(paginas)}))
+                total["documentos_ok"] += 1
+                ocr = sum(1 for p in paginas if p.metodo == "ocr")
+                if ocr:
+                    total["paginas_ocr"] += ocr
+            except Exception as exc:
+                guardar_documento(ctx.con, doc.model_copy(update={"estado": "error", "error": str(exc)[:500]}))
+                ctx.error("docs", f"{ref.nombre}: {exc}", lic.expediente)
+                total["documentos_error"] += 1
+    resultado = dict(total)
+    ctx.contar("docs", resultado)
+    return resultado
+
+
+def paginas_de(ctx: Contexto, licitacion_id: int) -> dict[Clave, str]:
+    """Texto por (tipo, página). Un documento por tipo (el primero en prioridad); el resto como OTRO."""
+    filas = ctx.con.execute(
+        "SELECT id, tipo FROM documentos WHERE licitacion_id = ? AND estado = 'ok' ORDER BY id", (licitacion_id,)
+    ).fetchall()
+    paginas: dict[Clave, str] = {}
+    usados: set[str] = set()
+    for fila in filas:
+        tipo = fila["tipo"] if fila["tipo"] not in usados else "OTRO"
+        if tipo in usados:
+            continue
+        usados.add(tipo)
+        for p in ctx.con.execute("SELECT pagina, texto FROM doc_paginas WHERE documento_id = ?", (fila["id"],)):
+            paginas[(tipo, p["pagina"])] = p["texto"]
+    return paginas
+
+
+def paso_extraer(ctx: Contexto) -> dict[str, int]:
+    """Sonnet lee los pliegos, el validador comprueba cada cita y se contrasta con el XML."""
+    total: Counter[str] = Counter()
+    tz = ZoneInfo(ctx.config.zona_horaria)
+    for lic, _ in incluidas_del_dia(ctx):
+        assert lic.id is not None
+        paginas = paginas_de(ctx, lic.id)
+        if not paginas:
+            total["sin_paginas"] += 1
+            continue
+        seleccion = seleccionar(paginas, ctx.config.documentos)
+        try:
+            resultado = extraer(lic, paginas, seleccion, ctx.cliente, ctx.config.llm)
+        except LlmError as exc:
+            ctx.error("extraer", str(exc), lic.expediente)
+            total["errores_llm"] += 1
+            continue
+        if resultado is None:
+            total["omitidas_sin_ia"] += 1
+            continue
+        datos, respuesta = resultado
+        validada, no_verificado = validar(datos, paginas, ctx.config.validador)
+        extraccion = Extraccion(
+            licitacion_id=lic.id,
+            datos=validada,
+            modelo=respuesta.modelo,
+            tokens_in=respuesta.tokens_in,
+            tokens_out=respuesta.tokens_out,
+            coste_eur=respuesta.coste_eur,
+            no_verificado=no_verificado,
+            discrepancias=contrastar(validada, lic, ctx.config.validador),
+            excluida_por_pliego=not validada.es_ti.valor,
+            creado=datetime.now(tz),
+        )
+        guardar_extraccion(ctx.con, extraccion)
+        total["extraidas"] += 1
+        if no_verificado:
+            total["campos_no_verificados"] += len(no_verificado)
+        if extraccion.excluida_por_pliego:
+            total["excluidas_por_pliego"] += 1
+    resultado_pasos = dict(total)
+    ctx.contar("extraer", resultado_pasos)
+    return resultado_pasos

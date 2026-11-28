@@ -75,3 +75,84 @@ def test_repetir_la_fecha_no_duplica_ni_descarga_paginas_historicas(tmp_path: Pa
     assert len(decisiones) == 1
     assert decisiones[0].estado == "descartar" and decisiones[0].senal_ti is False
     assert resultado.incluidas == [] and resultado.descartes_relevantes == []
+
+
+# ── docs → extraer → validar (T037) y errores parciales (T052) ───────────────
+
+import json as _json  # noqa: E402
+import re as _re  # noqa: E402
+from types import SimpleNamespace as _NS  # noqa: E402
+
+from licitaciones.db import obtener_extraccion  # noqa: E402
+from licitaciones.llm.client import ClienteLlm  # noqa: E402
+from licitaciones.orquestador import paso_docs, paso_extraer  # noqa: E402
+
+PLIEGOS = RAIZ / "fixtures" / "pliegos"
+GRABADA = _json.loads((RAIZ / "fixtures" / "llm" / "extractor_registro_horario.json").read_text(encoding="utf-8"))
+
+
+class _SdkSonnet:
+    def __init__(self) -> None:
+        self.llamadas = 0
+        self.beta = _NS(messages=_NS(create=self._create))
+
+    def _create(self, **_: object) -> _NS:
+        self.llamadas += 1
+        texto = _json.dumps(GRABADA["datos"], ensure_ascii=False)
+        return _NS(
+            content=[_NS(type="text", text=texto)],
+            stop_reason="end_turn",
+            stop_details=None,
+            model="claude-sonnet-5-5",
+            usage=_NS(**GRABADA["usage"]),
+        )
+
+
+def _preparar(tmp_path: Path, ppt: bytes) -> Contexto:
+    responses.add(responses.GET, URL, body=feed("643_ti_menor70k_con_nif.xml"))
+    responses.add(
+        responses.GET,
+        _re.compile(r".*DocumentIdParam=ArZL.*"),
+        body=(PLIEGOS / "registro_horario_PCAP.pdf").read_bytes(),
+    )
+    responses.add(responses.GET, _re.compile(r".*DocumentIdParam=5n5Q.*"), body=ppt)
+    cfg = config(tmp_path)
+    paso_ingest(Contexto(cfg, date(2026, 11, 26), sin_ia=True))
+    ctx = Contexto(cfg, date(2026, 11, 19), sin_ia=True)
+    paso_filtrar(ctx)
+    return ctx
+
+
+@responses.activate
+def test_docs_extraer_validar_y_guardar(tmp_path: Path) -> None:
+    ctx = _preparar(tmp_path, (PLIEGOS / "registro_horario_PPT.pdf").read_bytes())
+    assert paso_docs(ctx) == {"documentos_ok": 2}
+    sdk = _SdkSonnet()
+    ctx.sin_ia = False
+    ctx._cliente = ClienteLlm(ctx.con, ctx.config.llm, sdk=sdk)
+    assert paso_extraer(ctx) == {"extraidas": 1}
+    extraccion = obtener_extraccion(ctx.con, 1)
+    assert extraccion is not None
+    assert extraccion.no_verificado == [] and extraccion.discrepancias == []
+    assert extraccion.excluida_por_pliego is False
+    assert extraccion.datos.baremo.formula_precio.valor is not None
+    # Repetir: misma extracción, 0 llamadas nuevas al LLM (SC-05)
+    paso_extraer(ctx)
+    assert sdk.llamadas == 1
+
+
+@responses.activate
+def test_pdf_corrupto_no_para_el_lote(tmp_path: Path) -> None:
+    ctx = _preparar(tmp_path, b"%PDF-1.6 esto no es un PDF completo")
+    contadores = paso_docs(ctx)
+    assert contadores == {"documentos_ok": 1, "documentos_error": 1}
+    assert any(e.etapa == "docs" for e in ctx.run.errores)
+    estado = ctx.con.execute("SELECT estado FROM documentos WHERE tipo = 'PPT'").fetchone()["estado"]
+    assert estado == "error"
+
+
+@responses.activate
+def test_extraer_sin_ia_no_llama(tmp_path: Path) -> None:
+    ctx = _preparar(tmp_path, (PLIEGOS / "registro_horario_PPT.pdf").read_bytes())
+    paso_docs(ctx)
+    assert paso_extraer(ctx) == {"omitidas_sin_ia": 1}

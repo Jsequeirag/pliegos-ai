@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from licitaciones.models import Decision, Licitacion, Run
+from licitaciones.models import Decision, Extraccion, Licitacion, Run
 
 ZONA_POR_DEFECTO = "Europe/Madrid"
 
@@ -324,6 +324,49 @@ def obtener_decisiones(con: sqlite3.Connection, fecha: date) -> list[Decision]:
         )
         for f in filas
     ]
+
+
+# ── Extracciones ─────────────────────────────────────────────────────────────
+
+
+def guardar_extraccion(con: sqlite3.Connection, ext: Extraccion) -> None:
+    """Una extracción por licitación (upsert)."""
+    datos = ext.model_dump(mode="json")
+    with con:
+        con.execute(
+            """
+            INSERT OR REPLACE INTO extracciones (licitacion_id, datos, modelo, tokens_in, tokens_out, coste_eur,
+                                                 no_verificado, discrepancias, excluida_por_pliego, creado)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                ext.licitacion_id,
+                json.dumps(datos["datos"], ensure_ascii=False),
+                ext.modelo,
+                ext.tokens_in,
+                ext.tokens_out,
+                ext.coste_eur,
+                json.dumps(datos["no_verificado"], ensure_ascii=False),
+                json.dumps(datos["discrepancias"], ensure_ascii=False),
+                int(ext.excluida_por_pliego),
+                datos["creado"],
+            ),
+        )
+
+
+def obtener_extraccion(con: sqlite3.Connection, licitacion_id: int) -> Extraccion | None:
+    fila = con.execute("SELECT * FROM extracciones WHERE licitacion_id = ?", (licitacion_id,)).fetchone()
+    if fila is None:
+        return None
+    return Extraccion.model_validate(
+        {
+            **dict(fila),
+            "datos": json.loads(fila["datos"]),
+            "no_verificado": json.loads(fila["no_verificado"]),
+            "discrepancias": json.loads(fila["discrepancias"]),
+            "excluida_por_pliego": bool(fila["excluida_por_pliego"]),
+        }
+    )
 
 
 # ── Runs ─────────────────────────────────────────────────────────────────────

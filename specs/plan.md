@@ -261,3 +261,10 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
 - **2026-11-28 · `mypy --strict` en todo el paquete** `licitaciones/` (y `tasks.py`), no solo en los módulos núcleo:
   con el proyecto recién empezado es más simple ser estricto desde el principio. Librerías sin tipos
   (`pdfplumber`, `pytesseract`, `pdf2image`, `docx`, `rapidfuzz`) con `ignore_missing_imports`.
+- **2026-11-28 · Dedupe y versión que se conserva (T011).** SQLite trata dos `NULL` como distintos, así que la clave
+  única es (`expediente_norm`, `clave_organo`), con `clave_organo` = NIF normalizado o, si falta, nombre del órgano
+  normalizado (mayúsculas, sin tildes, espacios colapsados). Se conserva la versión con `updated` más reciente y las
+  `fuentes` se unen siempre. El desempate "la de más documentos" de S7 se añadirá cuando existan documentos (T030+).
+- **2026-11-28 · Candidatas del día (T011).** `get_candidatas(fecha)` devuelve las licitaciones con anuncio de
+  licitación ese día, cualquier publicación ese día (p. ej. rectificaciones) o `updated` ese día en Europe/Madrid.
+  El filtro (T024) decide; así las rectificaciones del día llegan a Descartes con motivo en vez de perderse.

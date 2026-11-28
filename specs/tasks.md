@@ -12,7 +12,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 
 ## Fase 1 · Fundamentos (bloquea todo lo demás)
 - [x] T010 `models.py`: Licitacion, Lote, Decision, Documento, DocPagina, Extraccion, Run (data-model.md) → test de serialización ida/vuelta.
-- [ ] T011 `db.py`: crear esquema SQLite, `upsert_licitacion`, `get_candidatas(fecha)`, registro de `runs` → test de upsert idempotente y dedupe por (expediente_norm, organo_nif).
+- [x] T011 `db.py`: crear esquema SQLite, `upsert_licitacion`, `get_candidatas(fecha)`, registro de `runs` → test de upsert idempotente y dedupe por (expediente_norm, organo_nif).
 - [ ] T012 `llm/client.py`: wrapper del SDK `anthropic` con caché por hash en `llm_cache`, contador de tokens/coste, modo `--sin-ia` → test con cliente falso (sin red).
 
 ## Fase 2 · HU1 Listado completo del día (P1)

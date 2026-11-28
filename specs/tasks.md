@@ -23,7 +23,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T024 Implementar `filter/rules.py` → T023 en verde; cada decisión con motivos.
 - [x] T025 `ingest/placsp.py`: feed ATOM paginado con parada por fecha, modo ZIP mensual, modo `auto`, caché por hash, reintentos y 1 req/s → test con servidor HTTP falso (`responses`); prueba manual real en la máquina local.
 - [x] T026 `filter/llm_classifier.py` con Haiku (`claude-haiku-5-5`) y salida estructurada `{relevante, confianza, motivo}`; prompt "ante la duda, true" → test con respuestas grabadas; umbral configurable.
-- [ ] T027 Orquestar pasos ingest → normalize → filter en `pipeline.py`; guardar descartes con señal TI → ejecución real con `--fecha 2026-11-24 --paso filtrar --sin-ia` lista candidatas en consola.
+- [x] T027 Orquestar pasos ingest → normalize → filter en `pipeline.py`; guardar descartes con señal TI → ejecución real con `--fecha 2026-11-24 --paso filtrar --sin-ia` lista candidatas en consola.
 - [ ] T028 **Checkpoint HU1**: revisar a mano la lista del 24/11 contra una búsqueda en PLACSP (fecha de publicación 24/11/2026, cualquier tipo de contrato (S9), CPV 72/48) y anotar diferencias en `docs/validacion-2026-11-24.md`; ajustar keywords/CPV.
 
 ## Fase 3 · HU2 Ficha con los 4 bloques (P1)
@@ -33,7 +33,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T033 Tests de `extract/validator.py`: cita exacta, cita con saltos de línea, cita en página vecina, cita inventada → "No verificado", contraste importe/fecha XML → rojo.
 - [x] T034 Implementar `extract/validator.py` (normalización + rapidfuzz) → T033 en verde.
 - [x] T035 `extract/pages.py`: selección de páginas por bloque (regex de plan.md), pliego corto entero → test: en el fixture la página de la fórmula está entre las seleccionadas.
-- [ ] T036 `extract/llm_extractor.py`: Sonnet (`claude-sonnet-5-5`) con `output_config.format` = `contracts/extraccion.schema.json`, páginas marcadas `[DOC=… pág=N]`, system prompt cacheable, manejo de `refusal`/`max_tokens` → test con respuesta grabada valida contra el schema.
+- [x] T036 `extract/llm_extractor.py`: Sonnet (`claude-sonnet-5-5`) con `output_config.format` = `contracts/extraccion.schema.json`, páginas marcadas `[DOC=… pág=N]`, system prompt cacheable, manejo de `refusal`/`max_tokens` → test con respuesta grabada valida contra el schema.
 - [ ] T037 Integrar: docs → extraer → validar → guardar `Extraccion`; `es_ti=false` → `excluida_por_pliego` → ejecución real sobre 3 candidatas del 24/11, revisar a mano cada cita.
 - [ ] T038 **Checkpoint HU2**: medir SC-03 y SC-04 en las candidatas del 24/11; anotar en `docs/validacion-2026-11-24.md`.
 

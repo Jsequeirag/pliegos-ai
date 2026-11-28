@@ -38,6 +38,9 @@ filtro:
   cpv_prefijos: ["72", "48"]        # S5
   # CPV de hardware/telecom: con keyword TI → dudoso (Haiku). Se afina en T023.
   cpv_hardware: ["30", "32", "50312", "50324"]
+  # Códigos dentro de 72/48 que no son software: megafonía (48952), proveedores de acceso a internet (72411).
+  # Con palabra clave TI → dudoso (Haiku); sin ella → descarte con señal TI. Ajustado con la revisión del 24/11 (T028).
+  cpv_no_ti: ["48952", "72411"]
   # CPV ambiguos que pasan a dudoso si llevan keyword TI.
   cpv_dudosos: ["7342", "79342200", "79822500"]
   # S5 · Palabras clave TI por idioma (sin tildes, en minúsculas; se normaliza el texto antes). Se afinan en T023.

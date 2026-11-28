@@ -253,3 +253,34 @@ def test_tipos_contrato_filtra_si_se_configura() -> None:
     filtro = FILTRO.model_copy(update={"tipos_contrato": ["2"]})
     assert evaluar_ideal(filtro=filtro, tipo_contrato="1").estado == "descartar"
     assert evaluar_ideal(filtro=filtro, tipo_contrato="2").estado == "incluir"
+
+
+# ── Ajustes de la revisión del 24/11 (T028) ──────────────────────────────────
+
+
+def test_negativa_en_plural() -> None:
+    d = _sin_cpv_ti("Alquiler de plataformas elevadoras en régimen de alquiler sin conductor")
+    assert d.estado == "descartar" and any("negativa" in m for m in d.motivos)
+
+
+def test_keyword_multipalabra_en_plural() -> None:
+    assert _sin_cpv_ti("Mantenimiento de las páginas webs municipales").estado == "dudoso"
+
+
+def test_cpv_no_ti_megafonia_no_cuenta_como_software() -> None:
+    d = _sin_cpv_ti("Suministro e instalación del sistema de megafonía", cpv=["48952000"])
+    assert d.estado == "descartar" and d.senal_ti is True
+    assert any("hardware" in m for m in d.motivos)
+
+
+def test_cpv_no_ti_con_keyword_es_dudoso() -> None:
+    assert _sin_cpv_ti("Línea de internet y firewall con software de gestión", cpv=["72411000"]).estado == "dudoso"
+
+
+def test_descarte_por_otro_dia_no_es_relevante() -> None:
+    d = evaluar(fixture(IDEAL), date(2026, 11, 24), FILTRO)
+    assert d.estado == "descartar" and d.senal_ti is False
+
+
+def test_descarte_por_importe_si_es_relevante() -> None:
+    assert evaluar_ideal(importe_sin_iva=90000.0).senal_ti is True

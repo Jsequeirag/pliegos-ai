@@ -56,6 +56,7 @@ class Filtro(_Seccion):
     tipos_contrato: list[str] = Field(default_factory=list)
     cpv_prefijos: list[str] = Field(default_factory=lambda: ["72", "48"])
     cpv_hardware: list[str] = Field(default_factory=list)
+    cpv_no_ti: list[str] = Field(default_factory=list)  # códigos 72/48 que son hardware o telecomunicaciones
     cpv_dudosos: list[str] = Field(default_factory=list)
     keywords: dict[Literal["es", "ca", "eu", "gl"], list[str]] = Field(default_factory=dict)
     keywords_negativas: list[str] = Field(default_factory=list)

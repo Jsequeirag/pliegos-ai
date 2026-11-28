@@ -22,9 +22,10 @@ ESTADO_ANULADA = "ANUL"
 
 
 class _Descarte(Exception):
-    def __init__(self, motivo: str) -> None:
+    def __init__(self, motivo: str, relevante: bool = True) -> None:
         super().__init__(motivo)
         self.motivo = motivo
+        self.relevante = relevante  # False: no se publicó como licitación ese día → no va a Descartes relevantes
 
 
 @dataclass
@@ -64,9 +65,10 @@ def evaluar(lic: Licitacion, fecha: date, filtro: Filtro) -> Decision:
         por_lote = bool(lotes_incluidos)
     except _Descarte as descarte:
         motivos.append(descarte.motivo)
-        if tematica.senal_ti:
+        if tematica.senal_ti and descarte.relevante:
             motivos.append(f"señal TI: {tematica.resumen()}")
-        return _decision(lic, fecha, "descartar", motivos, tematica)
+        senal = tematica.senal_ti and descarte.relevante
+        return _decision(lic, fecha, "descartar", motivos, tematica, senal_ti=senal)
 
     estado, motivo_tematica = _decidir_tematica(tematica)
     motivos.append(motivo_tematica)
@@ -81,6 +83,7 @@ def _decision(
     tematica: _Tematica,
     por_lote: bool = False,
     lotes_incluidos: list[str] | None = None,
+    senal_ti: bool | None = None,
 ) -> Decision:
     return Decision.model_validate(
         {
@@ -90,7 +93,7 @@ def _decision(
             "motivos": motivos,
             "por_lote": por_lote,
             "lotes_incluidos": lotes_incluidos or [],
-            "senal_ti": tematica.senal_ti,
+            "senal_ti": tematica.senal_ti if senal_ti is None else senal_ti,
         }
     )
 
@@ -116,11 +119,14 @@ def _comprobar_fecha(lic: Licitacion, fecha: date, filtro: Filtro) -> str:
         raise _Descarte(f"el {fecha_es(fecha)} solo hay anuncio previo ({', '.join(sorted(del_dia))})")
     if del_dia & (AVISOS_POSTERIORES | AVISOS_ANULACION):
         raise _Descarte(
-            f"el {fecha_es(fecha)} solo hay avisos posteriores a la licitación ({', '.join(sorted(del_dia))})"
+            f"el {fecha_es(fecha)} solo hay avisos posteriores a la licitación ({', '.join(sorted(del_dia))})",
+            relevante=False,
         )
     if lic.fecha_anuncio_licitacion is None:
-        raise _Descarte("sin fecha de anuncio de licitación")
-    raise _Descarte(f"fecha de anuncio {fecha_es(lic.fecha_anuncio_licitacion)} distinta del {fecha_es(fecha)}")
+        raise _Descarte("sin fecha de anuncio de licitación", relevante=False)
+    raise _Descarte(
+        f"fecha de anuncio {fecha_es(lic.fecha_anuncio_licitacion)} distinta del {fecha_es(fecha)}", relevante=False
+    )
 
 
 # ── Anulada (S6) y tipo (S9) ─────────────────────────────────────────────────
@@ -180,9 +186,14 @@ def _lote_es_ti(lote: Lote, filtro: Filtro) -> bool:
 
 def _analizar_tematica(lic: Licitacion, filtro: Filtro) -> _Tematica:
     texto = " | ".join([lic.titulo, *(lt.nombre or "" for lt in lic.lotes)])
+    no_ti = tuple(filtro.cpv_no_ti)
     return _Tematica(
-        cpv_ti=[c for c in lic.cpv if c.startswith(tuple(filtro.cpv_prefijos))],
-        cpv_hardware=[c for c in lic.cpv if filtro.cpv_hardware and c.startswith(tuple(filtro.cpv_hardware))],
+        cpv_ti=[c for c in lic.cpv if c.startswith(tuple(filtro.cpv_prefijos)) and not (no_ti and c.startswith(no_ti))],
+        cpv_hardware=[
+            c
+            for c in lic.cpv
+            if (filtro.cpv_hardware and c.startswith(tuple(filtro.cpv_hardware))) or (no_ti and c.startswith(no_ti))
+        ],
         cpv_ambiguos=[c for c in lic.cpv if filtro.cpv_dudosos and c.startswith(tuple(filtro.cpv_dudosos))],
         keywords=_buscar(texto, _patron_keywords(_keywords(filtro))),
         negativas=_buscar(texto, _patron_keywords(tuple(("neg", k) for k in filtro.keywords_negativas))),
@@ -214,7 +225,13 @@ def _keywords(filtro: Filtro) -> tuple[tuple[str, str], ...]:
 @lru_cache(maxsize=32)
 def _patron_keywords(keywords: tuple[tuple[str, str], ...]) -> list[tuple[str, re.Pattern[str]]]:
     """Coincidencia al inicio de palabra (admite plurales y flexiones: «aplicaciones», «aplikazioa»)."""
-    return [(f"{idioma}: {k}", re.compile(r"(?<![a-z0-9])" + re.escape(normalizar(k)))) for idioma, k in keywords]
+    return [(f"{idioma}: {k}", re.compile(r"(?<![a-z0-9])" + _con_plurales(normalizar(k)))) for idioma, k in keywords]
+
+
+def _con_plurales(frase: str) -> str:
+    """'plataforma elevadora' casa también con 'plataformas elevadoras' (-s/-es tras cada palabra intermedia)."""
+    palabras = [re.escape(p) for p in frase.split(" ")]
+    return r"(?:s|es)?\s+".join(palabras)
 
 
 def _buscar(texto: str, patrones: list[tuple[str, re.Pattern[str]]]) -> list[str]:

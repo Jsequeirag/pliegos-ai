@@ -1,0 +1,35 @@
+{
+  "_nota": "Respuesta de EJEMPLO con la forma exacta de la API para el PCAP real de Registro Horario (citas copiadas del PDF). No es una grabación real: no había ANTHROPIC_API_KEY al escribir T036. Sustituir por una grabada cuando se ejecute con clave.",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "end_turn",
+  "usage": {"input_tokens": 21000, "output_tokens": 2400, "cache_creation_input_tokens": 1500, "cache_read_input_tokens": 0},
+  "datos": {
+    "es_ti": {"valor": true, "motivo": "Solución tecnológica de control horario (aplicativo)"},
+    "que_piden": {
+      "resumen": "Servicio de control horario y registro de jornada del personal de Emfesa mediante una solución tecnológica que permita registrar, gestionar, consultar y obtener información de la jornada laboral.",
+      "objeto": {"valor": "Servicio de control horario y registro de jornada mediante una solución tecnológica", "cita": "la contratación de un servicio de control horario y registro de jornada del personal", "documento": "PCAP", "pagina": 4}
+    },
+    "cuanto_pagan": {
+      "importe_sin_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
+      "importe_con_iva": {"valor": 7099.19, "cita": "El presupuesto base de la licitación asciende a la cantidad de 7.099,19 €, IVA incluido.", "documento": "PCAP", "pagina": 4},
+      "valor_estimado": {"valor": 11411.1, "cita": "asciende a la cantidad de 11.411,10 € sin incluir impuestos", "documento": "PCAP", "pagina": 4},
+      "duracion": {"valor": null, "cita": null, "documento": null, "pagina": null},
+      "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
+      "forma_pago": {"valor": null, "cita": null, "documento": null, "pagina": null}
+    },
+    "baremo": {
+      "criterios": [
+        {"lote": null, "criterio": "Mejor precio de licitación anual", "tipo": "automatico", "puntos": 85, "como_se_calcula": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.", "cita": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.", "documento": "PCAP", "pagina": 8},
+        {"lote": null, "criterio": "Funcionalidad del aplicativo e integración", "tipo": "juicio_valor", "puntos": 15, "como_se_calcula": "Integración, portal del empleado, firma electrónica y gestión documental, hasta 3,75 puntos cada uno.", "cita": "Se valorará con un máximo de 15 puntos a los licitadores que acrediten disponer de un", "documento": "PCAP", "pagina": 8}
+      ],
+      "formula_precio": {"valor": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación.", "cita": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación.", "documento": "PCAP", "pagina": 8},
+      "baja_temeraria": {"valor": "Cuando, concurriendo un solo licitador, sea inferior al presupuesto máximo de licitación en más de 30", "cita": "Se considerarán desproporcionadas o temerarias las ofertas que se encuentren en los", "documento": "PCAP", "pagina": 9},
+      "total_puntos": 100
+    },
+    "cierre": {
+      "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+      "donde_presentar": {"valor": null, "cita": null, "documento": null, "pagina": null}
+    },
+    "observaciones": "El presupuesto del pliego (7.099,19 € IVA incluido) no cuadra con el importe sin IVA del XML (4.889,25 €)."
+  }
+}

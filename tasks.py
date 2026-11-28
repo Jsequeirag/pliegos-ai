@@ -5,6 +5,7 @@ Uso:
     python tasks.py lint                      # ruff check + ruff format --check + mypy --strict
     python tasks.py format                    # ruff format + ruff check --fix
     python tasks.py run [args de pipeline]    # p. ej. --fecha 2026-11-24 --paso filtrar --sin-ia
+    python tasks.py tipos                     # regenera lib/types.ts y specs/contracts/resultado.schema.json
 
 Usa el mismo intérprete con el que se lanza, así que ejecútalo con el .venv activado
 (o con .venv\\Scripts\\python.exe tasks.py ...).
@@ -58,7 +59,51 @@ def run(args: list[str]) -> int:
     return _ejecutar([PY, "pipeline.py", *args])
 
 
-TAREAS: dict[str, Callable[[list[str]], int]] = {"test": test, "lint": lint, "format": format_, "run": run}
+def tipos(args: list[str]) -> int:
+    from licitaciones.publish.tipos_ts import escribir
+
+    for ruta in escribir():
+        print(f"generado {ruta.relative_to(RAIZ)}")
+    return 0
+
+
+def web_ejemplo(args: list[str]) -> int:
+    """Build de la web con el fixture de ejemplo en una carpeta temporal (nunca en public/data/)."""
+    import json
+    import os
+    import shutil
+    import tempfile
+
+    fixture = RAIZ / "tests" / "fixtures" / "resultado_ejemplo.json"
+    datos = json.loads(fixture.read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory(prefix="pliegos-web-") as tmp:
+        carpeta = Path(tmp) / datos["fecha"]
+        carpeta.mkdir()
+        shutil.copyfile(fixture, carpeta / "resultado.json")
+        indice = [
+            {
+                "fecha": datos["fecha"],
+                "generado": datos["generado"],
+                "incluidas": datos["resumen"]["incluidas"],
+                "descartes": len(datos["descartes"]),
+                "con_pliegos_leidos": datos["resumen"]["con_pliegos_leidos"],
+                "es_ejemplo": True,
+            }
+        ]
+        (Path(tmp) / "index.json").write_text(json.dumps(indice), encoding="utf-8")
+        entorno = {**os.environ, "PLIEGOS_DATOS_DIR": tmp}
+        print(f"$ PLIEGOS_DATOS_DIR={tmp} npm run build", flush=True)
+        return subprocess.call("npm run build", cwd=RAIZ, env=entorno, shell=True)
+
+
+TAREAS: dict[str, Callable[[list[str]], int]] = {
+    "test": test,
+    "lint": lint,
+    "format": format_,
+    "run": run,
+    "tipos": tipos,
+    "web-ejemplo": web_ejemplo,
+}
 
 
 def main(argv: list[str]) -> int:

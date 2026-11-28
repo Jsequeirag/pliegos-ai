@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Daily pipeline that finds Spanish public tenders (licitaciones) for web development, software and AI below an amount, reads their pliegos (PCAP/PPT) and produces Excel + Markdown + JSON, plus a static results website. First goal: the Impulsax challenge for tenders published on **24/11/2026, < 70.000 € sin IVA**, due **Friday 5/12/2026 23:59 (peninsular time)**.
 
-Right now there is no Python code yet. The repo root is the untouched `create-next-app` scaffold (Next 16.4, React 19.3, Tailwind 4, no `src/`, `@/*` → root), and `specs/` holds the design (Spanish).
+The Python pipeline (`licitaciones/`, `pipeline.py`) and the static web (Next 16.4, React 19.3, Tailwind 4, no `src/`, `@/*` → root) are implemented; `specs/` holds the design (Spanish) and `specs/tasks.md` the progress.
 
 The Next.js app lives at the repo root (standard Next layout), next to the Python pipeline. Don't create a `web/` folder.
 
@@ -16,7 +16,7 @@ The Next.js app lives at the repo root (standard Next layout), next to the Pytho
 
 Known gaps between the specs and the disk:
 - There is no reference prototype (`../licitaciones-ti/pipeline.py` in the original specs does not exist): feed URLs, the CODICE parser and keywords are written from scratch and checked against real PLACSP fixtures.
-- The scaffold's `next.config.ts` enables `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`. The plan requires `output: 'export'`, `basePath` from `NEXT_PUBLIC_BASE_PATH`, `trailingSlash: true` and `images.unoptimized`. Check the Next 16 docs in `node_modules/next/dist/docs/` for compatibility before combining them.
+- `next.config.ts` uses `output: 'export'`, `basePath` from `NEXT_PUBLIC_BASE_PATH`, `trailingSlash` and `images.unoptimized`; `cacheComponents`/`partialPrefetching` were removed because `dynamicParams` is unavailable with Cache Components (see plan.md → Desviaciones).
 
 ## Sources of truth (read before touching code)
 

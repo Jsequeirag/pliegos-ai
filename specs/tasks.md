@@ -45,13 +45,13 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 
 ## Fase 4b · HU3b Web pública de resultados (P1)
 - [x] T044 [P] Fixture `tests/fixtures/resultado_ejemplo.json` (2 licitaciones ficticias marcadas como ejemplo, solo para tests) → valida contra los modelos.
-- [ ] T045 Crear la app Next.js en la raíz del repo con `create-next-app` (App Router, TypeScript, Tailwind, ESLint, sin `src/`); `next.config.ts` con `output: 'export'`, `basePath` por env, `trailingSlash`, `images.unoptimized` → `npm run build` genera `out/`.
-- [ ] T046 [P] `lib/types.ts` generado desde `contracts/extraccion.schema.json` + `lib/data.ts` (lectura de `public/data/` en build) → `tsc --noEmit` en verde con el fixture.
-- [ ] T047 Rutas `/`, `/[fecha]`, `/[fecha]/[expediente]`, `/[fecha]/descartes`, `/metodologia` con `generateStaticParams`; botón **Ver en GitHub**; aviso "Resultados pendientes de ejecución" si `index.json` está vacío → build con fixture genera todas las páginas; build sin datos genera portada con aviso.
-- [ ] T048 [P] Tabla con TanStack Table (búsqueda y orden), ficha con citas y estados ("No verificado" ámbar, discrepancias rojo), diseño móvil → prueba manual en móvil y escritorio.
-- [ ] T049 `licitaciones/publish/web_data.py` + `--paso web` (copia JSON/Excel a `public/data/`, genera `index.json`) → test en Python con el fixture.
-- [ ] T049b [P] Comprobación de enlaces sobre `out/` (p. ej. `linkinator` o script propio) en `npm run check` → sin enlaces rotos (SC-06).
-- [ ] T049c `.github/workflows/pages.yml` (build Next.js + deploy) y activar Pages (Source: GitHub Actions), publicando ya la web "pendiente" → la URL pública carga y el botón a GitHub funciona. (Opcional: proyecto en Vercel con la raíz por defecto.)
+- [x] T045 Crear la app Next.js en la raíz del repo con `create-next-app` (App Router, TypeScript, Tailwind, ESLint, sin `src/`); `next.config.ts` con `output: 'export'`, `basePath` por env, `trailingSlash`, `images.unoptimized` → `npm run build` genera `out/`.
+- [x] T046 [P] `lib/types.ts` generado desde `contracts/extraccion.schema.json` + `lib/data.ts` (lectura de `public/data/` en build) → `tsc --noEmit` en verde con el fixture.
+- [x] T047 Rutas `/`, `/[fecha]`, `/[fecha]/[expediente]`, `/[fecha]/descartes`, `/metodologia` con `generateStaticParams`; botón **Ver en GitHub**; aviso "Resultados pendientes de ejecución" si `index.json` está vacío → build con fixture genera todas las páginas; build sin datos genera portada con aviso.
+- [x] T048 [P] Tabla con TanStack Table (búsqueda y orden), ficha con citas y estados ("No verificado" ámbar, discrepancias rojo), diseño móvil → prueba manual en móvil y escritorio.
+- [x] T049 `licitaciones/publish/web_data.py` + `--paso web` (copia JSON/Excel a `public/data/`, genera `index.json`) → test en Python con el fixture.
+- [x] T049b [P] Comprobación de enlaces sobre `out/` (p. ej. `linkinator` o script propio) en `npm run check` → sin enlaces rotos (SC-06).
+- [x] T049c `.github/workflows/pages.yml` (build Next.js + deploy) y activar Pages (Source: GitHub Actions), publicando ya la web "pendiente" → la URL pública carga y el botón a GitHub funciona. (Opcional: proyecto en Vercel con la raíz por defecto.)
 
 ## Fase 5 · HU4 Ejecución diaria (P2)
 - [ ] T050 Sin `--fecha` = ayer en Europe/Madrid → test.

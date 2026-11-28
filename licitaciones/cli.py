@@ -146,6 +146,10 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 print(f"Documentos: {orquestador.paso_docs(ctx)}")
             elif paso == "extraer":
                 print(f"Extracción: {orquestador.paso_extraer(ctx)}")
+            elif paso == "web":
+                from licitaciones.publish.web_data import publicar
+
+                print(f"Web: {publicar(plan.fecha, config.rutas.salida, config.rutas.web_datos)}")
             elif paso == "informe":
                 for tipo, ruta in orquestador.paso_informe(ctx).items():
                     print(f"Informe {tipo}: {ruta}")

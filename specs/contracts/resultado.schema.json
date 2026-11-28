@@ -1,0 +1,982 @@
+{
+  "$defs": {
+    "Baremo": {
+      "additionalProperties": false,
+      "properties": {
+        "criterios": {
+          "items": {
+            "$ref": "#/$defs/CriterioBaremo"
+          },
+          "title": "Criterios",
+          "type": "array"
+        },
+        "formula_precio": {
+          "$ref": "#/$defs/Campo"
+        },
+        "baja_temeraria": {
+          "$ref": "#/$defs/Campo"
+        },
+        "total_puntos": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Puntos"
+        }
+      },
+      "required": [
+        "criterios",
+        "formula_precio",
+        "baja_temeraria",
+        "total_puntos"
+      ],
+      "title": "Baremo",
+      "type": "object"
+    },
+    "Campo": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "cita": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cita"
+        },
+        "documento": {
+          "anyOf": [
+            {
+              "enum": [
+                "PCAP",
+                "PPT",
+                "ANEXO",
+                "OTRO"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Documento"
+        },
+        "pagina": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pagina"
+        }
+      },
+      "required": [
+        "valor",
+        "cita",
+        "documento",
+        "pagina"
+      ],
+      "title": "Campo",
+      "type": "object"
+    },
+    "Cierre": {
+      "additionalProperties": false,
+      "properties": {
+        "fecha_hora": {
+          "$ref": "#/$defs/Campo"
+        },
+        "donde_presentar": {
+          "$ref": "#/$defs/Campo"
+        }
+      },
+      "required": [
+        "fecha_hora",
+        "donde_presentar"
+      ],
+      "title": "Cierre",
+      "type": "object"
+    },
+    "CriterioBaremo": {
+      "additionalProperties": false,
+      "properties": {
+        "lote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lote"
+        },
+        "criterio": {
+          "title": "Criterio",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "automatico",
+            "juicio_valor"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "puntos": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Puntos"
+        },
+        "como_se_calcula": {
+          "title": "Como Se Calcula",
+          "type": "string"
+        },
+        "cita": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cita"
+        },
+        "documento": {
+          "anyOf": [
+            {
+              "enum": [
+                "PCAP",
+                "PPT",
+                "ANEXO",
+                "OTRO"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Documento"
+        },
+        "pagina": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pagina"
+        }
+      },
+      "required": [
+        "lote",
+        "criterio",
+        "tipo",
+        "puntos",
+        "como_se_calcula",
+        "cita",
+        "documento",
+        "pagina"
+      ],
+      "title": "CriterioBaremo",
+      "type": "object"
+    },
+    "CriterioXml": {
+      "additionalProperties": false,
+      "description": "Criterio de adjudicación declarado en el XML (`AwardingCriteria`); apoyo al baremo.",
+      "properties": {
+        "descripcion": {
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "tipo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo"
+        },
+        "puntos": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Puntos"
+        },
+        "lote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lote"
+        }
+      },
+      "required": [
+        "descripcion",
+        "tipo",
+        "puntos",
+        "lote"
+      ],
+      "title": "CriterioXml",
+      "type": "object"
+    },
+    "CuantoPagan": {
+      "additionalProperties": false,
+      "properties": {
+        "importe_sin_iva": {
+          "$ref": "#/$defs/Importe"
+        },
+        "importe_con_iva": {
+          "$ref": "#/$defs/Importe"
+        },
+        "valor_estimado": {
+          "$ref": "#/$defs/Importe"
+        },
+        "duracion": {
+          "$ref": "#/$defs/Campo"
+        },
+        "prorrogas": {
+          "$ref": "#/$defs/Campo"
+        },
+        "forma_pago": {
+          "$ref": "#/$defs/Campo"
+        }
+      },
+      "required": [
+        "importe_sin_iva",
+        "importe_con_iva",
+        "valor_estimado",
+        "duracion",
+        "prorrogas",
+        "forma_pago"
+      ],
+      "title": "CuantoPagan",
+      "type": "object"
+    },
+    "DescarteResultado": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "expediente": {
+          "title": "Expediente",
+          "type": "string"
+        },
+        "organo": {
+          "title": "Organo",
+          "type": "string"
+        },
+        "titulo": {
+          "title": "Titulo",
+          "type": "string"
+        },
+        "enlace": {
+          "title": "Enlace",
+          "type": "string"
+        },
+        "importe_sin_iva": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importe Sin Iva"
+        },
+        "cpv": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cpv",
+          "type": "array"
+        },
+        "motivo_descarte": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Motivo Descarte",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "expediente",
+        "organo",
+        "titulo",
+        "enlace",
+        "importe_sin_iva",
+        "cpv",
+        "motivo_descarte"
+      ],
+      "title": "DescarteResultado",
+      "type": "object"
+    },
+    "Discrepancia": {
+      "additionalProperties": false,
+      "description": "Diferencia entre el dato del XML y el del pliego (p. ej. importe o fecha de cierre).",
+      "properties": {
+        "campo": {
+          "title": "Campo",
+          "type": "string"
+        },
+        "valor_xml": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor Xml"
+        },
+        "valor_pliego": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor Pliego"
+        }
+      },
+      "required": [
+        "campo",
+        "valor_xml",
+        "valor_pliego"
+      ],
+      "title": "Discrepancia",
+      "type": "object"
+    },
+    "EsTi": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "title": "Valor",
+          "type": "boolean"
+        },
+        "motivo": {
+          "title": "Motivo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "valor",
+        "motivo"
+      ],
+      "title": "EsTi",
+      "type": "object"
+    },
+    "ExtraccionPliegos": {
+      "additionalProperties": false,
+      "description": "Salida estructurada de Sonnet por licitación.",
+      "properties": {
+        "que_piden": {
+          "$ref": "#/$defs/QuePiden"
+        },
+        "cuanto_pagan": {
+          "$ref": "#/$defs/CuantoPagan"
+        },
+        "baremo": {
+          "$ref": "#/$defs/Baremo"
+        },
+        "cierre": {
+          "$ref": "#/$defs/Cierre"
+        },
+        "es_ti": {
+          "$ref": "#/$defs/EsTi"
+        },
+        "observaciones": {
+          "title": "Observaciones",
+          "type": "string"
+        }
+      },
+      "required": [
+        "que_piden",
+        "cuanto_pagan",
+        "baremo",
+        "cierre",
+        "es_ti",
+        "observaciones"
+      ],
+      "title": "ExtraccionPliegos",
+      "type": "object"
+    },
+    "FichaResultado": {
+      "additionalProperties": false,
+      "description": "Una licitación incluida, con su decisión y (si se leyeron los pliegos) los 4 bloques.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "expediente": {
+          "title": "Expediente",
+          "type": "string"
+        },
+        "organo": {
+          "title": "Organo",
+          "type": "string"
+        },
+        "organo_nif": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organo Nif"
+        },
+        "titulo": {
+          "title": "Titulo",
+          "type": "string"
+        },
+        "enlace": {
+          "title": "Enlace",
+          "type": "string"
+        },
+        "fuentes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fuentes",
+          "type": "array"
+        },
+        "tipo_contrato": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tipo Contrato"
+        },
+        "fecha_publicacion": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fecha Publicacion"
+        },
+        "fecha_fuente": {
+          "anyOf": [
+            {
+              "enum": [
+                "doc_cn",
+                "aproximada"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fecha Fuente"
+        },
+        "importe_sin_iva": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importe Sin Iva"
+        },
+        "importe_con_iva": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importe Con Iva"
+        },
+        "valor_estimado": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valor Estimado"
+        },
+        "importe_fuente": {
+          "anyOf": [
+            {
+              "enum": [
+                "presupuesto_sin_iva",
+                "valor_estimado"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importe Fuente"
+        },
+        "cpv": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cpv",
+          "type": "array"
+        },
+        "fin_plazo_xml": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fin Plazo Xml"
+        },
+        "duracion_xml": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duracion Xml"
+        },
+        "prorroga_xml": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prorroga Xml"
+        },
+        "por_lote": {
+          "default": false,
+          "title": "Por Lote",
+          "type": "boolean"
+        },
+        "lotes_incluidos": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lotes Incluidos",
+          "type": "array"
+        },
+        "motivo_inclusion": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Motivo Inclusion",
+          "type": "array"
+        },
+        "criterios_xml": {
+          "items": {
+            "$ref": "#/$defs/CriterioXml"
+          },
+          "title": "Criterios Xml",
+          "type": "array"
+        },
+        "documentos": {
+          "items": {
+            "$ref": "#/$defs/RefDocumento"
+          },
+          "title": "Documentos",
+          "type": "array"
+        },
+        "extraccion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtraccionPliegos"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "modelo_extraccion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modelo Extraccion"
+        },
+        "no_verificado": {
+          "items": {
+            "type": "string"
+          },
+          "title": "No Verificado",
+          "type": "array"
+        },
+        "discrepancias": {
+          "items": {
+            "$ref": "#/$defs/Discrepancia"
+          },
+          "title": "Discrepancias",
+          "type": "array"
+        },
+        "excluida_por_pliego": {
+          "default": false,
+          "title": "Excluida Por Pliego",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "expediente",
+        "organo",
+        "organo_nif",
+        "titulo",
+        "enlace",
+        "fuentes",
+        "tipo_contrato",
+        "fecha_publicacion",
+        "fecha_fuente",
+        "importe_sin_iva",
+        "importe_con_iva",
+        "valor_estimado",
+        "importe_fuente",
+        "cpv",
+        "fin_plazo_xml",
+        "duracion_xml",
+        "prorroga_xml",
+        "por_lote",
+        "lotes_incluidos",
+        "motivo_inclusion",
+        "criterios_xml",
+        "documentos",
+        "extraccion",
+        "modelo_extraccion",
+        "no_verificado",
+        "discrepancias",
+        "excluida_por_pliego"
+      ],
+      "title": "FichaResultado",
+      "type": "object"
+    },
+    "Importe": {
+      "additionalProperties": false,
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valor"
+        },
+        "cita": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cita"
+        },
+        "documento": {
+          "anyOf": [
+            {
+              "enum": [
+                "PCAP",
+                "PPT",
+                "ANEXO",
+                "OTRO"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Documento"
+        },
+        "pagina": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pagina"
+        }
+      },
+      "required": [
+        "valor",
+        "cita",
+        "documento",
+        "pagina"
+      ],
+      "title": "Importe",
+      "type": "object"
+    },
+    "QuePiden": {
+      "additionalProperties": false,
+      "properties": {
+        "resumen": {
+          "title": "Resumen",
+          "type": "string"
+        },
+        "objeto": {
+          "$ref": "#/$defs/Campo"
+        }
+      },
+      "required": [
+        "resumen",
+        "objeto"
+      ],
+      "title": "QuePiden",
+      "type": "object"
+    },
+    "RefDocumento": {
+      "additionalProperties": false,
+      "description": "Documento enlazado en el XML (`LegalDocumentReference`, `TechnicalDocumentReference`…).",
+      "properties": {
+        "tipo": {
+          "enum": [
+            "PCAP",
+            "PPT",
+            "ANEXO",
+            "OTRO"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "nombre",
+        "url"
+      ],
+      "title": "RefDocumento",
+      "type": "object"
+    },
+    "ResumenResultado": {
+      "additionalProperties": false,
+      "properties": {
+        "candidatas": {
+          "default": 0,
+          "title": "Candidatas",
+          "type": "integer"
+        },
+        "incluidas": {
+          "default": 0,
+          "title": "Incluidas",
+          "type": "integer"
+        },
+        "con_pliegos_leidos": {
+          "default": 0,
+          "title": "Con Pliegos Leidos",
+          "type": "integer"
+        },
+        "descartes_relevantes": {
+          "default": 0,
+          "title": "Descartes Relevantes",
+          "type": "integer"
+        },
+        "menores_ti_del_dia": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Menores Ti Del Dia"
+        },
+        "campos_no_verificados": {
+          "default": 0,
+          "title": "Campos No Verificados",
+          "type": "integer"
+        },
+        "coste_eur": {
+          "default": 0.0,
+          "title": "Coste Eur",
+          "type": "number"
+        },
+        "tokens_haiku": {
+          "default": 0,
+          "title": "Tokens Haiku",
+          "type": "integer"
+        },
+        "tokens_sonnet": {
+          "default": 0,
+          "title": "Tokens Sonnet",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidatas",
+        "incluidas",
+        "con_pliegos_leidos",
+        "descartes_relevantes",
+        "menores_ti_del_dia",
+        "campos_no_verificados",
+        "coste_eur",
+        "tokens_haiku",
+        "tokens_sonnet"
+      ],
+      "title": "ResumenResultado",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "fecha": {
+      "format": "date",
+      "title": "Fecha",
+      "type": "string"
+    },
+    "generado": {
+      "format": "date-time",
+      "title": "Generado",
+      "type": "string"
+    },
+    "es_ejemplo": {
+      "default": false,
+      "title": "Es Ejemplo",
+      "type": "boolean"
+    },
+    "supuestos": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Supuestos",
+      "type": "object"
+    },
+    "resumen": {
+      "$ref": "#/$defs/ResumenResultado"
+    },
+    "licitaciones": {
+      "items": {
+        "$ref": "#/$defs/FichaResultado"
+      },
+      "title": "Licitaciones",
+      "type": "array"
+    },
+    "descartes": {
+      "items": {
+        "$ref": "#/$defs/DescarteResultado"
+      },
+      "title": "Descartes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fecha",
+    "generado",
+    "es_ejemplo",
+    "supuestos",
+    "resumen",
+    "licitaciones",
+    "descartes"
+  ],
+  "title": "ResultadoDia",
+  "type": "object"
+}

@@ -282,3 +282,10 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   no hay ninguna publicación se usa `updated` en Europe/Madrid (`aproximada`). `organo_nif` solo de `schemeName="NIF"`.
   `duracion_xml` = "N UNIDAD" (DAY/MON/ANN) o "inicio/fin" si solo hay fechas; prórroga de
   `ContractExtension/OptionValidityPeriod/Description`.
+- **2026-11-28 · Web: sin Cache Components (T045).** `dynamicParams` (obligatorio con `output: 'export'` y rutas
+  dinámicas) no está disponible con `cacheComponents`, que además exige runtime Node. Se quitan `cacheComponents` y
+  `partialPrefetching` de `next.config.ts`. Sin datos, las rutas dinámicas generan un único parámetro `pendiente` que
+  muestra "Resultados pendientes de ejecución". Los tipos TS se generan desde los modelos pydantic
+  (`python tasks.py tipos`, que también escribe `specs/contracts/resultado.schema.json`), sin dependencias npm extra.
+  `python tasks.py web-ejemplo` compila con el fixture de ejemplo en una carpeta temporal (`PLIEGOS_DATOS_DIR`).
+

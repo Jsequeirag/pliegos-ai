@@ -19,7 +19,7 @@ TipoDocumento = Literal["PCAP", "PPT", "ANEXO", "OTRO"]
 class Modelo(BaseModel):
     """Base: sin campos extra, para que un error de nombre no pase en silencio."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", json_schema_serialization_defaults_required=True)
 
 
 # ── Licitación (datos estructurados del XML CODICE) ──────────────────────────

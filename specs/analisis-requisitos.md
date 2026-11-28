@@ -79,7 +79,7 @@ Del análisis de ~1.600 entradas reales de los feeds 643 y 1044 (ver `tests/fixt
    (cualquier medio); si el día X solo coincide con una DOC_CN posterior, es rectificación → Descartes. Afecta a T022/T024.
 2. **El identificador del órgano no siempre es NIF.** `PartyIdentification/ID@schemeName` puede ser `NIF`, `DIR3` o
    `ID_OC_PLAT` (autonómicas). `organo_nif` debe tomarse solo del `schemeName="NIF"`; si no hay, `None` (la dedupe usa
-   el nombre normalizado). Tomar el primero mezclaría NIF con DIR3. Afecta a T022.
+   el nombre normalizado). Tomar el primero mezclaría NIF con DIR3 (pasa en `643_ti_dir3_antes_que_nif_mayor70k.xml`). Afecta a T022.
 3. **Páginas truncadas.** Una página del 643 llegó cortada con HTTP 200 (sin `</feed>`). La ingesta debe validar que la
    página se parsea completa antes de cachearla y reintentar si no. Afecta a la ingesta (T027).
 4. **Otros códigos de aviso** vistos: `DOC_CD` (pliegos), `DOC_CAN_ADJ`, `DOC_FORM`, `DOC_MOD`, `DOC_PIN`, `DOC_PIN_RTL`,

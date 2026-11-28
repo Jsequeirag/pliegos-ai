@@ -274,3 +274,11 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   desactivable con `llm.fallback_rechazo`; Haiku no lo admite. Precios (USD/MTok) y tipo de cambio USD→EUR en
   `config.yaml`; el coste se calcula con el modelo que respondió (puede ser el de fallback). `--sin-ia` sirve la caché
   y devuelve `None` si falta. Rechazos, cortes por `max_tokens` y JSON inválido no se cachean, pero se cuentan.
+- **2026-11-28 · S1 con datos reales (T021).** No existe código de rectificación en CODICE: `fecha_anuncio_licitacion`
+  = la **primera** fecha DOC_CN (cualquier medio y cualquier `IssueDate`); las DOC_CN posteriores son rectificaciones.
+  Si no hay DOC_CN, sirve la primera publicación que no sea anuncio previo (`DOC_PIN*`) ni posterior a la licitación
+  (`DOC_CAN_ADJ`, `DOC_FORM`, `DOC_MOD`, `ANUL_CN`, `DESISTIMIENTO`); en la práctica `DOC_CD` → `fecha_fuente=aproximada`.
+  Si hay publicaciones pero ninguna sirve (p. ej. solo DOC_PIN) → sin fecha (el filtro la manda a Descartes). Solo si
+  no hay ninguna publicación se usa `updated` en Europe/Madrid (`aproximada`). `organo_nif` solo de `schemeName="NIF"`.
+  `duracion_xml` = "N UNIDAD" (DAY/MON/ANN) o "inicio/fin" si solo hay fechas; prórroga de
+  `ContractExtension/OptionValidityPeriod/Description`.

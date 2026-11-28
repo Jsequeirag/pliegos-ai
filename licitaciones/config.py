@@ -118,7 +118,10 @@ class Config(BaseSettings):
             "S2": f"Importe: {f.campo_importe} < {f.importe_max:,.0f} €",
             "S3": f"Lotes: {'total o lote que cumpla' if f.permitir_lotes else 'solo total'}",
             "S4": f"Fuentes: {', '.join(fuentes)}; solo conteo: {', '.join(conteo) or 'ninguna'}",
-            "S5": f"Temática: CPV {', '.join(f.cpv_prefijos)} o palabras clave; dudosos con {self.llm.modelo_clasificador}",
+            "S5": (
+                f"Temática: CPV {', '.join(f.cpv_prefijos)} o palabras clave; "
+                f"dudosos con {self.llm.modelo_clasificador}"
+            ),
             "S6": f"Excluir anuladas: {'sí' if f.excluir_anuladas else 'no'}",
             "S7": "Dedupe por expediente normalizado + NIF del órgano",
             "S8": "Cierre: el del XML; si el pliego da otro, se muestran ambos",

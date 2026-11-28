@@ -68,12 +68,13 @@ Available now (from the repo root):
 - `npm run build`: production build (also type-checks)
 - `npm run lint`: ESLint (flat config, core-web-vitals + typescript)
 
-Planned once T001–T004 exist (no make/just on this Windows machine; `tasks.py` replaces them):
+Python (no make/just on this Windows machine; `tasks.py` replaces them; activate `.venv` first). `run`/`pipeline.py` arrive in T004:
 ```bash
 python -m venv .venv && .venv\Scripts\activate
 pip install -e ".[dev]"
-python tasks.py test   # pytest (use `pytest tests/test_x.py::test_y` for a single test)
-python tasks.py lint   # ruff + mypy --strict on core modules
+python tasks.py test   # pytest; single test: python tasks.py test tests/test_x.py::test_y
+python tasks.py lint   # ruff check + ruff format --check + mypy --strict (whole package)
+python tasks.py format # ruff format + ruff check --fix
 python pipeline.py --fecha 2026-11-24                     # full run
 python pipeline.py --fecha 2026-11-24 --paso filtrar --sin-ia
 python pipeline.py --paso web                            # copy results into public/data/

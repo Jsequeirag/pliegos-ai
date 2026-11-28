@@ -24,7 +24,7 @@ Un comando, idempotente, ejecutable a diario en la máquina local.
 | CLI | `argparse` (o `typer`) | Un único punto de entrada |
 | Config | `config.yaml` + `.env` (`python-dotenv`) | Supuestos configurables (spec §2) |
 | Tests | `pytest`, fixtures reales, respuestas LLM grabadas | Principio VI |
-| Calidad | `ruff` + `mypy --strict` en `core/` | — |
+| Calidad | `ruff` (check + format) + `mypy --strict` en todo `licitaciones/` | Ver Desviaciones |
 
 ## Constitution Check
 - [ ] I. Solo datos abiertos PLACSP (643 + 1044); XML manda sobre LLM en datos estructurados.
@@ -258,3 +258,6 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   URL `https://<usuario>.github.io/pliegos-ai/`.
 - **2026-11-28 · No hay prototipo** `licitaciones-ti/pipeline.py`: URLs de feeds, parser CODICE y keywords se escriben
   desde cero, verificados con fixtures reales descargados de PLACSP (T020).
+- **2026-11-28 · `mypy --strict` en todo el paquete** `licitaciones/` (y `tasks.py`), no solo en los módulos núcleo:
+  con el proyecto recién empezado es más simple ser estricto desde el principio. Librerías sin tipos
+  (`pdfplumber`, `pytesseract`, `pdf2image`, `docx`, `rapidfuzz`) con `ignore_missing_imports`.

@@ -115,7 +115,7 @@ pliegos-ai/
 ## Detalle por etapa
 
 ### 1. Ingesta (`ingest/placsp.py`)
-- URLs (el prototipo `licitaciones-ti/pipeline.py` no existe; verificar contra PLACSP al hacer T020):
+- URLs (verificadas el 2026-11-28 en T020; los `rel=next` apuntan a `contrataciondelestado.es`):
   - 643: `https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom`
   - 1044: `https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom`
   - ZIP mensual: mismo path con sufijo `_{AAAAMM}.zip`.

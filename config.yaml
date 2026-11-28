@@ -5,7 +5,7 @@
 zona_horaria: Europe/Madrid
 
 # S4 · Fuentes: PLACSP (643) + agregadas autonómicas (1044). Los menores (1143) solo se cuentan.
-# URLs a verificar contra PLACSP en T020.
+# URLs verificadas contra PLACSP el 2026-11-28 (T020).
 fuentes:
   placsp:
     url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom

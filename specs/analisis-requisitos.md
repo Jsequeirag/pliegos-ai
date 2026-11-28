@@ -71,3 +71,19 @@ Definidas a partir de `enunciado.md` y ya escritas en `spec.md` §2:
 ## Siguiente paso
 Responder las preguntas técnicas 5-7 y empezar **T001** (estructura Python en la raíz junto a Next, `pyproject.toml`,
 `.gitignore` combinado, `.env.example`).
+
+## Hallazgos en datos reales (T020, 2026-11-28)
+Del análisis de ~1.600 entradas reales de los feeds 643 y 1044 (ver `tests/fixtures/codice/README.md`):
+1. **No hay código de rectificación.** Una rectificación es otro `ValidNoticeInfo` con `NoticeTypeCode=DOC_CN`, o otra
+   `IssueDate` dentro del mismo, posterior a la primera. → S1: `fecha_anuncio_licitacion` = la **primera** fecha DOC_CN
+   (cualquier medio); si el día X solo coincide con una DOC_CN posterior, es rectificación → Descartes. Afecta a T022/T024.
+2. **El identificador del órgano no siempre es NIF.** `PartyIdentification/ID@schemeName` puede ser `NIF`, `DIR3` o
+   `ID_OC_PLAT` (autonómicas). `organo_nif` debe tomarse solo del `schemeName="NIF"`; si no hay, `None` (la dedupe usa
+   el nombre normalizado). Tomar el primero mezclaría NIF con DIR3. Afecta a T022.
+3. **Páginas truncadas.** Una página del 643 llegó cortada con HTTP 200 (sin `</feed>`). La ingesta debe validar que la
+   página se parsea completa antes de cachearla y reintentar si no. Afecta a la ingesta (T027).
+4. **Otros códigos de aviso** vistos: `DOC_CD` (pliegos), `DOC_CAN_ADJ`, `DOC_FORM`, `DOC_MOD`, `DOC_PIN`, `DOC_PIN_RTL`,
+   `ANUL_CN`, `DESISTIMIENTO`. El 1044 incluye `at:deleted-entry` (tombstones).
+5. **"Licencia" es ambigua:** "licencia de uso/ocupación del dominio público" (CPV 55) no es TI. Afinar keywords en T023.
+6. La URL del feed de menores (1143) responde: verificada. Los `rel=next` apuntan a `contrataciondelestado.es`.
+

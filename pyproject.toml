@@ -36,6 +36,7 @@ dev = [
     "types-requests",
     "types-PyYAML",
     "lxml-stubs",
+    "responses>=0.25",
 ]
 
 [tool.setuptools.packages.find]

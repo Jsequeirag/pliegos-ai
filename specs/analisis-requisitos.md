@@ -91,4 +91,9 @@ Del análisis de ~1.600 entradas reales de los feeds 643 y 1044 (ver `tests/fixt
    (solo `ID_OC_PLAT`): un duplicado entre ambos feeds solo se detecta por nombre de órgano normalizado. Un 9–19 % de
    entradas queda sin fecha de anuncio: todas son solo adjudicación/formalización (RES/ADJ), anuncio previo (PRE) o
    desistimiento, es decir, no son licitaciones anunciadas.
+8. **Cortafuegos de PLACSP (T025).** Con el `User-Agent` por defecto de `requests` (`python-requests/…`) PLACSP
+   responde **200 con una página HTML "Request Rejected"**. Se envía siempre el `User-Agent` de la config y cualquier
+   respuesta HTML se trata como error (no se cachea ni se reintenta). El **ZIP del mes en curso existe** (noviembre:
+   182 MB, 115 páginas, 57.389 versiones de entradas del 30/10 al 27/11 20:11, 44 s en leerse; 453 versiones con
+   anuncio DOC_CN el 24/11). El modo `auto` solo recorre el feed vivo desde el final del ZIP.
 

@@ -11,7 +11,7 @@ Marca `[x]` al terminar y haz commit por tarea o grupo pequeño.
 - [x] T004 [P] `pipeline.py` esqueleto con argparse (`--fecha`, `--paso`, `--sin-ia`, `--forzar`, `--modo`) que solo imprime el plan → `python pipeline.py --fecha 2026-11-24 --paso ingest` no falla.
 
 ## Fase 1 · Fundamentos (bloquea todo lo demás)
-- [ ] T010 `models.py`: Licitacion, Lote, Decision, Documento, DocPagina, Extraccion, Run (data-model.md) → test de serialización ida/vuelta.
+- [x] T010 `models.py`: Licitacion, Lote, Decision, Documento, DocPagina, Extraccion, Run (data-model.md) → test de serialización ida/vuelta.
 - [ ] T011 `db.py`: crear esquema SQLite, `upsert_licitacion`, `get_candidatas(fecha)`, registro de `runs` → test de upsert idempotente y dedupe por (expediente_norm, organo_nif).
 - [ ] T012 `llm/client.py`: wrapper del SDK `anthropic` con caché por hash en `llm_cache`, contador de tokens/coste, modo `--sin-ia` → test con cliente falso (sin red).
 

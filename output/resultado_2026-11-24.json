@@ -1,6 +1,6 @@
 {
   "fecha": "2026-11-24",
-  "generado": "2026-11-29T00:19:45.113086+01:00",
+  "generado": "2026-11-29T22:38:52.264755+01:00",
   "es_ejemplo": false,
   "supuestos": {
     "S1": "Fecha de publicación: doc_cn_con_fallback (Europe/Madrid)",
@@ -16,7 +16,7 @@
     "S11": "Importe con/sin IVA: presupuesto_sin_iva; lo dudoso por importe va a Descartes"
   },
   "resumen": {
-    "candidatas": 3861,
+    "candidatas": 3857,
     "incluidas": 20,
     "con_pliegos_leidos": 0,
     "descartes_relevantes": 84,

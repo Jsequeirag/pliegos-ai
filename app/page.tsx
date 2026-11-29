@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotonGitHub } from "@/components/GitHub";
 import { Aviso, Tarjeta } from "@/components/Ui";
 import { fechaLarga, leerIndice, leerResultado } from "@/lib/data";
 
@@ -16,6 +17,9 @@ export default function Inicio() {
           en las plataformas autonómicas agregadas, se seleccionan los de TI por debajo de 70.000 € sin IVA y se leen sus
           pliegos: qué piden, cuánto pagan, cómo se puntúa y cuándo cierra.
         </p>
+        <div className="pt-2">
+          <BotonGitHub grande />
+        </div>
       </section>
 
       {!ultima || !resultado ? (

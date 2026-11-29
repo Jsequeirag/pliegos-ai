@@ -1,0 +1,30 @@
+{
+  "es_ti": {"valor": true, "motivo": "Suministro de un sistema de digitalización y clasificación automática de documentos con IA y de un chatbot de IA generativa integrado en la intranet municipal, con soporte en la nube."},
+  "que_piden": {
+    "resumen": "Suministro e instalación de un sistema de digitalización y clasificación automática con IA del archivo en papel de RRHH y de un asistente virtual web (chatbot de IA generativa) en el espacio laboral de la intranet de Reus para consultar normativa, instrucciones y convenio. Incluye 6 meses de implantación (integraciones, configuración, formación y documentación) y 1 año de soporte, mantenimiento y servicio en la nube.",
+    "objeto": {"valor": "Sistema de digitalización y clasificación automática de documentos de RRHH con IA y chatbot conversacional de IA generativa", "cita": "- Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a\nl’espai laboral de la intranet municipal per realitzar consultes sobre la normativa,", "documento": "PCAP", "pagina": 3}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 28181.76, "cita": "28.181,76€ 5.636,35€ 33.818,11€", "documento": "PCAP", "pagina": 5},
+    "importe_con_iva": {"valor": 34099.93, "cita": "El pressupost base de licitació total és de 34.099,93€, IVA inclòs, desglossat en:", "documento": "PCAP", "pagina": 5},
+    "valor_estimado": {"valor": 33818.11, "cita": "l’article 101 de la LCSP, el valor estimat del contracte és de 33.818,11 euros (més", "documento": "PCAP", "pagina": 5},
+    "duracion": {"valor": "1 año y 6 meses: 6 meses de suministro e implantación y 1 año de soporte y mantenimiento en la nube", "cita": "La durada del contracte és d’un any i sis mesos, a comptar des de l’endemà de la\nformalització del contracte administratiu (acceptació de l’adjudicació).", "documento": "PCAP", "pagina": 9},
+    "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "forma_pago": {"valor": "Contra factura electrónica (formato facturae) de los suministros entregados y recibidos, en los plazos del art. 198 LCSP", "cita": "27.2 El pagament a l’empresa contractista s’efectuarà contra presentació de factura\nexpedida d’acord amb la normativa vigent sobre factura electrònica", "documento": "PCAP", "pagina": 40}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Precio del sistema de digitalización y clasificación automática (máx. 18.798,50 € sin IVA)", "tipo": "automatico", "puntos": 67, "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)", "cita": "automàtica de documents de l’arxiu en paper de RRHH (preu màxim 18.798,50€\nsense IVA) fins a 67 punts", "documento": "PCAP", "pagina": 13},
+      {"lote": null, "criterio": "Precio del asistente virtual o chatbot (máx. 3.759,70 € sin IVA)", "tipo": "automatico", "puntos": 13, "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)", "cita": "3.759,70€ sense IVA) fins a 13 punts", "documento": "PCAP", "pagina": 13},
+      {"lote": null, "criterio": "Precio de soporte, mantenimiento y servicio en la nube (máx. 5.623,56 € sin IVA)", "tipo": "automatico", "puntos": 20, "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)", "cita": "3. Preu de suport i manteniment i del servei al núvol (preu màxim 5.623,56€ sense\nIVA) fins a 20 punts", "documento": "PCAP", "pagina": 13}
+    ],
+    "formula_precio": {"valor": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)", "cita": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)", "documento": "PCAP", "pagina": 13},
+    "baja_temeraria": {"valor": "Es consideraran, en principi, com a anormals o desproporcionades quan el preu global ofert resultant de la suma de tots els preus oferts es trobi en algun dels següents supòsits: - Quan concorrent un sol licitador, sigui inferior al pressupost base de licitació en més de 25 unitats percentuals. - Quan concorrin dos licitadors, la que sigui inferior en més de 20 unitats percentuals a l’altra oferta. - Quan concorrin tres licitadors, les que siguin inferiors en més de 10 unitats percentuals a la mitja aritmètica de les ofertes presentades.", "cita": "Es consideraran, en principi, com a anormals o desproporcionades quan el preu\nglobal ofert resultant de la suma de tots els preus oferts es trobi en algun dels", "documento": "PCAP", "pagina": 15},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "donde_presentar": {"valor": "Electrónicamente en la Plataforma de Serveis de Contractació Pública (perfil de licitador y certificado digital)", "cita": "en l’apartat “Perfil de licitador” de la Plataforma de Serveis de Contractació Pública i\ndisposar del certificat digital requerit.", "documento": "PCAP", "pagina": 24}
+  },
+  "observaciones": "Pliego en catalán. Pmax es la puntuación máxima de cada criterio, Om el importe más bajo ofertado, Ov el importe valorado e IMax el importe máximo de licitación (sin IVA). Con cuatro o más licitadores, la media se recalcula excluyendo las ofertas que la superen en más de 10 puntos. El PCAP no indica la fecha de cierre (XML: 09/12/2026 23:59) ni prórrogas."
+}

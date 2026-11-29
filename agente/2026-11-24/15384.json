@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": true, "motivo": "Renovación de suscripciones de licencias de software Red Hat Enterprise Linux y JBoss (CPV 48700000)."},
+  "que_piden": {
+    "resumen": "Suministro de la renovación por un año de la suscripción de las licencias Red Hat de la CCMA: 17 Red Hat Enterprise Linux Server (Standard, nodos físicos o virtuales) y 1 Red Hat JBoss Enterprise Application Platform de 16 núcleos. Sin lotes; seguimiento a cargo del Departament de Ciberseguretat.",
+    "objeto": {"valor": "Suministro de la suscripción de las licencias de los productos Red Hat", "cita": "del subministrament de la subscripció de les llicències dels productes de RedHat.", "documento": "PCAP", "pagina": 18}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 22000.00, "cita": "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA = 26.620,00€", "documento": "PCAP", "pagina": 18},
+    "importe_con_iva": {"valor": 26620.00, "cita": "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA = 26.620,00€", "documento": "PCAP", "pagina": 18},
+    "valor_estimado": {"valor": 22000.00, "cita": "B1. Valor estimat del contracte: 22.000,00 €, IVA no inclòs.", "documento": "PCAP", "pagina": 18},
+    "duracion": {"valor": "1 año", "cita": "Durada inicial: 1 any", "documento": "PCAP", "pagina": 19},
+    "prorrogas": {"valor": "No se prevén prórrogas", "cita": "Pròrrogues:\nSÍ: NO: X", "documento": "PCAP", "pagina": 19},
+    "forma_pago": {"valor": "Transferencia bancaria el día 30 del mes siguiente a la fecha de la factura (factura electrónica vía e.FACT)", "cita": "La CCMA, SA efectuarà els pagaments per transferència bancària al compte\nindicat per l’adjudicatari, el dia 30 del mes següent al de la data de la factura.", "documento": "PCAP", "pagina": 8}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Precio (proposición económica)", "tipo": "automatico", "puntos": 100, "como_se_calcula": "P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació màxima que es pot obtenir, Om és l’oferta més econòmica i Ov el preu de l’oferta que s’està puntuant.", "cita": "fórmula: P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació", "documento": "PCAP", "pagina": 20}
+    ],
+    "formula_precio": {"valor": "P = N·(Om/Ov)", "cita": "fórmula: P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació", "documento": "PCAP", "pagina": 20},
+    "baja_temeraria": {"valor": "quan una oferta sigui un 20% inferior al de la mitjana de les ofertes presentades", "cita": "En relació al criteri de l’oferta econòmica, quan una oferta sigui un 20% inferior al de la\nmitjana de les ofertes presentades", "documento": "PCAP", "pagina": 21},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": "09/12/2026 13:00", "cita": "Les propostes es podran presentar fins a les 13:00:59 hores del dia 9 de desembre\ndel 2026", "documento": "PCAP", "pagina": 4},
+    "donde_presentar": {"valor": "Plataforma de Contractació Pública de la Generalitat de Catalunya (perfil de contractant de la CCMA), solo por medios telemáticos (Sobre Digital)", "cita": "telemàtic a la Plataforma de la Contractació Pública de la Generalitat de Catalunya des\ndel perfil del contractant de la CCMA, SA.", "documento": "PCAP", "pagina": 4}
+  },
+  "observaciones": "Pliego en catalán. Plazo hasta las 13:00:59 del 9/12/2026; consultas hasta el 4/12/2026. Sin garantía definitiva ni revisión de precios."
+}

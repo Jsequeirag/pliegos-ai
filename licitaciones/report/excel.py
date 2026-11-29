@@ -45,9 +45,12 @@ def fila_resumen(f: FichaResultado) -> list[object]:
     pliego = ext is not None
 
     def bloque(campo: Campo | None, respaldo: str | None = None) -> object:
-        if pliego:
-            return _valor(campo)
-        return respaldo if respaldo is not None else PENDIENTE
+        valor = _valor(campo) if pliego else None
+        if valor is not None:
+            return valor
+        if respaldo is not None:
+            return f"{respaldo} (anuncio)"
+        return None if pliego else PENDIENTE
 
     cuanto = ext.cuanto_pagan if ext else None
     return [
@@ -69,7 +72,7 @@ def fila_resumen(f: FichaResultado) -> list[object]:
             ext.cierre.fecha_hora if ext else None,
             f.fin_plazo_xml.strftime("%d/%m/%Y %H:%M") if f.fin_plazo_xml else None,
         ),
-        bloque(ext.cierre.donde_presentar if ext else None),
+        bloque(ext.cierre.donde_presentar if ext else None, f.donde_presentar_xml),
         ", ".join(f.cpv),
         ", ".join(f.fuentes),
         " | ".join(f.motivo_inclusion),

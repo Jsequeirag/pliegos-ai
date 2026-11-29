@@ -33,13 +33,27 @@ export function Seccion({ titulo, children }: { titulo: string; children: ReactN
 const NO_VERIFICADO = "No verificado";
 
 /** Valor con su cita literal y página; "No verificado" en ámbar. */
-export function Dato({ etiqueta, campo, literal = false }: { etiqueta: string; campo: Campo; literal?: boolean }) {
+export function Dato({
+  etiqueta,
+  campo,
+  literal = false,
+  respaldo,
+}: {
+  etiqueta: string;
+  campo: Campo;
+  literal?: boolean;
+  respaldo?: string | null; // dato del anuncio (XML) si el pliego no lo da
+}) {
   const noVerificado = campo.valor === NO_VERIFICADO;
   return (
     <div>
       <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{etiqueta}</dt>
       <dd className="mt-0.5">
-        {campo.valor === null ? (
+        {campo.valor === null && respaldo ? (
+          <span>
+            {respaldo} <span className="text-xs text-slate-500">(según el anuncio oficial; el pliego no lo indica)</span>
+          </span>
+        ) : campo.valor === null ? (
           <span className="text-slate-400">No consta en los pliegos leídos</span>
         ) : noVerificado ? (
           <span className="rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">

@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": true, "motivo": "Suministro de tres suscripciones de software Autodesk AEC Collection durante tres años, con instalación y soporte técnico (CPV 48321000)."},
+  "que_piden": {
+    "resumen": "Adquisición de tres licencias de Autodesk Architecture, Engineering and Construction Collection para el departamento de Urbanismo del Ayuntamiento de Antequera, con vigencia de tres años, más el servicio de instalación, mantenimiento y soporte técnico (teléfono, chat, correo o escritorio remoto) durante ese periodo. 30.000 € corresponden a las suscripciones y 3.600 € al soporte (sin IVA).",
+    "objeto": {"valor": "Tres suscripciones de licencias Autodesk AEC Collection por tres años y servicio de instalación y soporte técnico", "cita": "De la base imponible, 30.000,00 € corresponden a las tres suscripciones por\ntres años de las licencias AEC Collection de Autodesk y 3.600,00 €, corresponden al\nservicio de instalación y soporte técnico", "documento": "PCAP", "pagina": 4}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 33600.00, "cita": "CUARENTA MIL SEISCIENTOS CINCUENTA Y SEIS EUROS (40.656,00 €), de los\ncuales TREINTA Y TRES MIL SEISCIENTOS EUROS (33.600,00 €) corresponden a la\nbase imponible", "documento": "PCAP", "pagina": 4},
+    "importe_con_iva": {"valor": 40656.00, "cita": "CUARENTA MIL SEISCIENTOS CINCUENTA Y SEIS EUROS (40.656,00 €), de los", "documento": "PCAP", "pagina": 4},
+    "valor_estimado": {"valor": 33600.00, "cita": "El valor estimado del contrato asciende a 33.600 € IVA excluido.", "documento": "PCAP", "pagina": 5},
+    "duracion": {"valor": "36 meses desde la formalización", "cita": "La duración será de 36 meses a contar desde la formalización del contrato, sin\nposibilidad de prórroga.", "documento": "PCAP", "pagina": 5},
+    "prorrogas": {"valor": "Sin posibilidad de prórroga", "cita": "La duración será de 36 meses a contar desde la formalización del contrato, sin\nposibilidad de prórroga.", "documento": "PCAP", "pagina": 5},
+    "forma_pago": {"valor": "Suministro: contra factura conformada y acta de recepción; soporte y mantenimiento: al término de cada periodo anual", "cita": "El pago del precio correspondiente al servicio de soporte y mantenimiento anual\nse abonará al término de cada período.", "documento": "PCAP", "pagina": 20}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Menor oferta económica sobre el presupuesto base de licitación (criterio único)", "tipo": "automatico", "puntos": 100, "como_se_calcula": "Pt=(Ofx/Oft) x Pmax; Pt puntuación, Ofx oferta más baja, Oft oferta valorada, Pmax = 100 puntos. Dos decimales.", "cita": "Pt=(Ofx/Oft) x Pmax.", "documento": "PCAP", "pagina": 11}
+    ],
+    "formula_precio": {"valor": "Pt=(Ofx/Oft) x Pmax.", "cita": "Pt=(Ofx/Oft) x Pmax.", "documento": "PCAP", "pagina": 11},
+    "baja_temeraria": {"valor": "De acuerdo con los parámetros\nestablecidos en el artículo 85 del\nRGLCAP.", "cita": "Precio ofertado De acuerdo con los parámetros\nestablecidos en el artículo 85 del\nRGLCAP.", "documento": "PCAP", "pagina": 12},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": "15 días naturales desde el día siguiente a la publicación del anuncio en el perfil de contratante", "cita": "dentro del plazo de quince días naturales contados a partir del día siguiente al de\npublicación del anuncio de licitación en el perfil de contratante", "documento": "PCAP", "pagina": 8},
+    "donde_presentar": {"valor": "Exclusivamente de forma electrónica con la Herramienta de Preparación y Presentación de Ofertas de la Plataforma de Contratación del Sector Público", "cita": "herramienta de preparación y presentación de ofertas de la Plataforma de Contratación\ndel Sector Público. (https://contrataciondelestado.es).", "documento": "PCAP", "pagina": 8}
+  },
+  "observaciones": "El PCAP justifica el precio como criterio único y menciona por error «tres licencias de Autodesk AutoCAD» en lugar de AEC Collection. La hora límite no figura en el pliego (XML: 09/12/2026 23:59). Tramitación anticipada para 2027."
+}

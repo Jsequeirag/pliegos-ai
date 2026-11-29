@@ -28,9 +28,11 @@ DESCRIPCION_PASOS: dict[str, str] = {
     "informe": "Generar Excel, Markdown y JSON del día",
     "web": "Copiar resultados a public/data/ y actualizar index.json",
     "informe-runs": "Mostrar tiempos, tokens y coste de las ejecuciones de la fecha",
+    "exportar-agente": "Volcar contexto y páginas de los pliegos para que los lea el agente (Claude Code)",
+    "importar-agente": "Importar y validar la clasificación y las extracciones escritas por el agente",
 }
 # Pasos que no forman parte de la ejecución completa (solo con --paso).
-PASOS_SUELTOS: tuple[str, ...] = ("informe-runs",)
+PASOS_SUELTOS: tuple[str, ...] = ("informe-runs", "exportar-agente", "importar-agente")
 
 # Pasos que llaman a la API de Claude (se omiten las llamadas con --sin-ia).
 PASOS_CON_IA = frozenset({"filtrar", "extraer"})
@@ -158,6 +160,15 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 print(f"Documentos: {orquestador.paso_docs(ctx)}")
             elif paso == "extraer":
                 print(f"Extracción: {orquestador.paso_extraer(ctx)}")
+            elif paso == "exportar-agente":
+                from licitaciones import agente
+
+                destino = config.rutas.datos / "agente" / plan.fecha.isoformat()
+                print(f"Exportado en {destino}: {agente.exportar(ctx, destino)}")
+            elif paso == "importar-agente":
+                from licitaciones import agente
+
+                print(f"Importado: {agente.importar(ctx, agente.carpeta_agente(ctx))}")
             elif paso == "web":
                 from licitaciones.publish.web_data import publicar
 

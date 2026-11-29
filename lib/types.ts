@@ -99,6 +99,7 @@ export interface FichaResultado {
   importe_fuente: "presupuesto_sin_iva" | "valor_estimado" | null;
   cpv: string[];
   fin_plazo_xml: string | null;
+  donde_presentar_xml: string | null;
   duracion_xml: string | null;
   prorroga_xml: string | null;
   por_lote: boolean;

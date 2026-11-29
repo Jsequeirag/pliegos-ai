@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": true, "motivo": "Renovación de licencias y soporte de software de copias de seguridad (Veeam Data Platform) y suscripción de Microsoft VDA (CPV 48000000)."},
+  "que_piden": {
+    "resumen": "Contrato específico del SDA TIC2/21 (lote 4, paquetes de software) para renovar en 2027 el soporte anual de Veeam Data Platform Foundation Enterprise (10 sockets), la suscripción Veeam Data Platform Foundation Production Support (1) y 5 suscripciones anuales de Microsoft Virtual Desktop Access, para la plataforma de backup y virtualización de CACSA.",
+    "objeto": {"valor": "Renovación del licenciamiento y mantenimiento anual de Veeam Data Platform Foundation y suscripción anual de Microsoft VDA", "cita": "3.1 Renovación del licenciamiento y el mantenimiento anual del software de servidores para copias de\nseguridad, Veeam Data Platform Foundation y adquisición de la suscripción anual de licencias de\nMicrosoft Virtual Desktop Access (VDA)", "documento": "PCAP", "pagina": 1}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 8420.50, "cita": "7.1. El presupuesto base de licitación es de 8.420,50 ocho mil cuatrocientos veinte euros", "documento": "PCAP", "pagina": 2},
+    "importe_con_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "valor_estimado": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "duracion": {"valor": "1 año de renovación por producto (entre el 1/1/2027 y el 31/3/2028 según el producto)", "cita": "Veeam Data Platform Foundation 31/12/2026 1/1/2027 31/12/2027", "documento": "PCAP", "pagina": 3},
+    "prorrogas": {"valor": "No están previstas prórrogas ni modificaciones", "cita": "en cuenta el presupuesto base de licitación y que no están previstas prórrogas ni modificaciones.", "documento": "PCAP", "pagina": 2},
+    "forma_pago": {"valor": "Facturación electrónica mensual parcial según la recepción conforme de las licencias; pago por transferencia bancaria", "cita": "Los pagos se realizarán mediante transferencia bancaria en el número de cuenta indicado por el", "documento": "PCAP", "pagina": 4}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Precio (criterio único)", "tipo": "automatico", "puntos": 100, "como_se_calcula": "P = X · ( PL OVE / PL OME ); P puntuación, X = 100 puntos a la oferta más baja, OME oferta más económica, OVE oferta que se evalúa, PL precio de licitación. Los precios unitarios máximos no pueden superarse.", "cita": "P = X · ( PL OVE / PL OME )", "documento": "PCAP", "pagina": 4}
+    ],
+    "formula_precio": {"valor": "P = X · ( PL OVE / PL OME )", "cita": "P = X · ( PL OVE / PL OME )", "documento": "PCAP", "pagina": 4},
+    "baja_temeraria": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "donde_presentar": {"valor": null, "cita": null, "documento": null, "pagina": null}
+  },
+  "observaciones": "Invitación a contrato específico del SDA TIC2/21: el plazo de presentación es «el indicado en la invitación» (XML: 09/12/2026 14:00). La fórmula del precio se extrae del PDF sin signos («PL OVE»), probablemente PL − OVE / PL − OME (proporcional a la baja). En el texto extraído faltan las cifras del total con IVA (10.188,81 € en letra) y del valor estimado. El pliego no fija criterio de baja temeraria."
+}

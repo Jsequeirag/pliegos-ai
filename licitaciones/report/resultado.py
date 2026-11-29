@@ -18,6 +18,7 @@ from licitaciones.models import (
     ResultadoDia,
     ResumenResultado,
 )
+from licitaciones.texto import donde_presentar
 
 
 def construir(con: sqlite3.Connection, config: Config, fecha: date) -> ResultadoDia:
@@ -88,6 +89,7 @@ def _ficha(con: sqlite3.Connection, lic: Licitacion, decision: Decision) -> Fich
         importe_fuente=lic.importe_fuente,
         cpv=lic.cpv,
         fin_plazo_xml=lic.fin_plazo_xml,
+        donde_presentar_xml=donde_presentar(lic.enlace, lic.presentacion_xml),
         duracion_xml=lic.duracion_xml,
         prorroga_xml=lic.prorroga_xml,
         por_lote=decision.por_lote,

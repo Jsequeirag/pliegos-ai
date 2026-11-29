@@ -159,8 +159,8 @@ export default async function Ficha(props: PageProps<"/[fecha]/[expediente]">) {
 
           <Seccion titulo="4. Cuándo cierra">
             <dl className="space-y-3">
-              <Dato etiqueta="Fecha y hora" campo={e.cierre.fecha_hora} />
-              <Dato etiqueta="Dónde presentar" campo={e.cierre.donde_presentar} />
+              <Dato etiqueta="Fecha y hora" campo={e.cierre.fecha_hora} respaldo={f.fin_plazo_xml ? fechaHora(f.fin_plazo_xml) : null} />
+              <Dato etiqueta="Dónde presentar" campo={e.cierre.donde_presentar} respaldo={f.donde_presentar_xml} />
             </dl>
             {e.observaciones && <p className="text-xs text-slate-500">Observaciones: {e.observaciones}</p>}
           </Seccion>
@@ -169,7 +169,8 @@ export default async function Ficha(props: PageProps<"/[fecha]/[expediente]">) {
         <Aviso tipo="ambar">
           <p className="font-medium">Pliegos pendientes de lectura.</p>
           <p className="mt-1">
-            Datos del anuncio: duración {f.duracion_xml ?? "—"}
+            Datos del anuncio: cierre {fechaHora(f.fin_plazo_xml)}
+            {f.donde_presentar_xml ? ` · ${f.donde_presentar_xml}` : ""} · duración {f.duracion_xml ?? "—"}
             {f.prorroga_xml ? `, prórrogas: ${f.prorroga_xml}` : ""}.
           </p>
           {(f.criterios_xml ?? []).length > 0 && (

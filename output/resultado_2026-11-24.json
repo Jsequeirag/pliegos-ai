@@ -1,6 +1,6 @@
 {
   "fecha": "2026-11-24",
-  "generado": "2026-11-29T22:38:52.264755+01:00",
+  "generado": "2026-11-29T23:34:53.648961+01:00",
   "es_ejemplo": false,
   "supuestos": {
     "S1": "Fecha de publicación: doc_cn_con_fallback (Europe/Madrid)",
@@ -17,9 +17,9 @@
   },
   "resumen": {
     "candidatas": 3857,
-    "incluidas": 20,
-    "con_pliegos_leidos": 0,
-    "descartes_relevantes": 84,
+    "incluidas": 16,
+    "con_pliegos_leidos": 17,
+    "descartes_relevantes": 86,
     "menores_ti_del_dia": 79,
     "campos_no_verificados": 0,
     "coste_eur": 0.0,
@@ -49,6 +49,7 @@
         "48732000"
       ],
       "fin_plazo_xml": "2026-12-11T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "360 DAY",
       "prorroga_xml": null,
       "por_lote": false,
@@ -84,11 +85,105 @@
           "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=REzdDAHhlvzeKZliL4xk4YOa2oJnRRZdtMQIZvQlLx09FeLBZ9f4H2i6Lcv81oMmYHauD9RikSIS6EIucJL7eKFCqt1F/4oUnfyJ3S0zz1qHAj0WEJrB5sP7amrh2jBD"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Servicio de internet por fibra óptica (mínimo 150 Mbps simétricos) y servicio de firewall de protección de red para hasta 10 dispositivos en la corresponsalía de RTVE en Londres, durante un año. Dos lotes: protección de red firewall y fibra óptica-internet.",
+          "objeto": {
+            "valor": "Servicio de internet y firewall para la corresponsalía de Londres",
+            "cita": "El presente pliego tiene por objeto la contratación para un servicio de internet y firewall",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "importe_con_iva": {
+            "valor": 2434.3,
+            "cita": "(2.434,30 EUROS)",
+            "documento": "PCAP",
+            "pagina": 1
+          },
+          "valor_estimado": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "duracion": {
+            "valor": "1 año desde la formalización del contrato",
+            "cita": "3) Duración: 1 año de vigencia desde la formalización del contrato.",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "prorrogas": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "forma_pago": {
+            "valor": "Transferencia bancaria en un solo pago, tras la factura y la certificación de la correcta ejecución",
+            "cita": "mediante transferencia bancaria, en un solo pago, tras la emisión por el proveedor de la",
+            "documento": "PCAP",
+            "pagina": 3
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Valoración económica",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "Puntos oferta X = PM (Oferta más baja /Oferta X)",
+              "cita": "Puntos oferta X = PM (Oferta más baja /Oferta X)",
+              "documento": "PCAP",
+              "pagina": 3
+            }
+          ],
+          "formula_precio": {
+            "valor": "Puntos oferta X = PM (Oferta más baja /Oferta X)",
+            "cita": "Puntos oferta X = PM (Oferta más baja /Oferta X)",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "baja_temeraria": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Portal de Licitaciones de RTVE (o correo licitaciones3@rtve.es solo para empresas con razón social fuera de España)",
+            "cita": "Las proposiciones se presentarán antes de fecha indicada en el correo electrónico licitaciones3@rtve.es (solo para",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "es_ti": {
+          "valor": false,
+          "motivo": "Servicio de conexión a internet por fibra óptica y firewall para la corresponsalía de Londres: es conectividad y seguridad de red, no desarrollo web, software ni IA."
+        },
+        "observaciones": "El pliego no indica la fecha y hora de cierre (remite a la publicación; el XML da 11/12/2026 14:00) ni criterio de baja temeraria. Importe en libras: £2030,00 impuestos incluidos (2.434,30 €)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
-      "excluida_por_pliego": false
+      "excluida_por_pliego": true
     },
     {
       "id": 5323,
@@ -112,6 +207,7 @@
         "48000000"
       ],
       "fin_plazo_xml": "2026-12-09T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "1 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -151,8 +247,102 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-4242b8f2-3672-4aa5-8a11-012ca4259a0b"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Contrato específico del SDA TIC2/21 (lote 4, paquetes de software) para renovar en 2027 el soporte anual de Veeam Data Platform Foundation Enterprise (10 sockets), la suscripción Veeam Data Platform Foundation Production Support (1) y 5 suscripciones anuales de Microsoft Virtual Desktop Access, para la plataforma de backup y virtualización de CACSA.",
+          "objeto": {
+            "valor": "Renovación del licenciamiento y mantenimiento anual de Veeam Data Platform Foundation y suscripción anual de Microsoft VDA",
+            "cita": "3.1 Renovación del licenciamiento y el mantenimiento anual del software de servidores para copias de\nseguridad, Veeam Data Platform Foundation y adquisición de la suscripción anual de licencias de\nMicrosoft Virtual Desktop Access (VDA)",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 8420.5,
+            "cita": "7.1. El presupuesto base de licitación es de 8.420,50 ocho mil cuatrocientos veinte euros",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "importe_con_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "valor_estimado": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "duracion": {
+            "valor": "1 año de renovación por producto (entre el 1/1/2027 y el 31/3/2028 según el producto)",
+            "cita": "Veeam Data Platform Foundation 31/12/2026 1/1/2027 31/12/2027",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "prorrogas": {
+            "valor": "No están previstas prórrogas ni modificaciones",
+            "cita": "en cuenta el presupuesto base de licitación y que no están previstas prórrogas ni modificaciones.",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "forma_pago": {
+            "valor": "Facturación electrónica mensual parcial según la recepción conforme de las licencias; pago por transferencia bancaria",
+            "cita": "Los pagos se realizarán mediante transferencia bancaria en el número de cuenta indicado por el",
+            "documento": "PCAP",
+            "pagina": 4
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Precio (criterio único)",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "P = X · ( PL OVE / PL OME ); P puntuación, X = 100 puntos a la oferta más baja, OME oferta más económica, OVE oferta que se evalúa, PL precio de licitación. Los precios unitarios máximos no pueden superarse.",
+              "cita": "P = X · ( PL OVE / PL OME )",
+              "documento": "PCAP",
+              "pagina": 4
+            }
+          ],
+          "formula_precio": {
+            "valor": "P = X · ( PL OVE / PL OME )",
+            "cita": "P = X · ( PL OVE / PL OME )",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "baja_temeraria": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Renovación de licencias y soporte de software de copias de seguridad (Veeam Data Platform) y suscripción de Microsoft VDA (CPV 48000000)."
+        },
+        "observaciones": "Invitación a contrato específico del SDA TIC2/21: el plazo de presentación es «el indicado en la invitación» (XML: 09/12/2026 14:00). La fórmula del precio se extrae del PDF sin signos («PL OVE»), probablemente PL − OVE / PL − OME (proporcional a la baja). En el texto extraído faltan las cifras del total con IVA (10.188,81 € en letra) y del valor estimado. El pliego no fija criterio de baja temeraria."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -178,6 +368,7 @@
         "72512000"
       ],
       "fin_plazo_xml": "2026-12-09T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "1 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -200,8 +391,122 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302830661/57A93D3C8158601B092856C472D42A09"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Servicio de trabajos técnicos de gestión documental para anonimizar datos personales e identificativos de resoluciones y comunicaciones sobre derecho de acceso que se publican en el Portal de la Transparencia de la Generalitat. Incluye recepción, eliminación de datos personales, conversión de formatos, verificación de accesibilidad, control de calidad y entrega. Se paga por precio unitario (máximo 2,12 € sin IVA por documento anonimizado).",
+          "objeto": {
+            "valor": "Trabajos técnicos de gestión documental para anonimizar datos personales de documentos que se publican en el Portal de la Transparencia",
+            "cita": "A1. Objecte: L'objecte d'aquest contracte és el servei de prestació de treballs tècnics de gestió\ndocumental especialitzat per anonimitzar dades personals i/o identificatives de documents",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 14235.8,
+            "cita": "Imports: 14.235,80 2.989,52 17.225,32",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "importe_con_iva": {
+            "valor": 17225.32,
+            "cita": "Imports: 14.235,80 2.989,52 17.225,32",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "valor_estimado": {
+            "valor": 51248.88,
+            "cita": "B1. Valor estimat del contracte (VEC): 51.248,88 €, IVA exclòs.",
+            "documento": "PCAP",
+            "pagina": 1
+          },
+          "duracion": {
+            "valor": "Del 1 de enero de 2027 (o desde la aceptación de la adjudicación) hasta el 31 de diciembre de 2027",
+            "cita": "De l’1 de gener de 2027, o des de la data d’acceptació de la resolució d’adjudicació pel contractista,\nsi és posterior, i finalitzarà com a màxim el 31 de desembre de 2027.",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "prorrogas": {
+            "valor": "Sí, anuales, hasta el 31 de diciembre de 2029 como máximo",
+            "cita": "Durada: El contracte es pot prorrogar. La durada de la pròrroga o pròrrogues serà, com a màxim,\nanual, i el període total amb la pròrroga o pròrrogues incloses serà fins el 31 de desembre de 2029",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "forma_pago": {
+            "valor": "Contra factura electrónica (e.FACT o FACe), en un máximo de 30 días naturales desde la prestación",
+            "cita": "El pagament a l’empresa contractista s’efectua contra presentació de factura expedida d’acord amb\nla normativa vigent sobre factura electrònica, en el termini màxim de 30 dies naturals",
+            "documento": "PCAP",
+            "pagina": 23
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Oferta económica (precio unitario)",
+              "tipo": "automatico",
+              "puntos": 50.0,
+              "como_se_calcula": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × Pc; Pv puntuación, Pc puntos del criterio, Ov precio unitario a valorar, Om mejor precio unitario, IL precio unitario máximo, VP valor de ponderación = 1 (Directriu 1/2020).",
+              "cita": "1. Oferta econòmica: Fins a 50 punts",
+              "documento": "PCAP",
+              "pagina": 4
+            },
+            {
+              "lote": null,
+              "criterio": "Reducción del plazo de entrega (máximo 10 días)",
+              "tipo": "automatico",
+              "puntos": 30.0,
+              "como_se_calcula": "5 días o menos 30 puntos; 6 días 20; 7 días 15; 8 días 10; 9 días 5; 10 días 0.",
+              "cita": "- Reducció del termini de lliurament (Fins a 30 punts)",
+              "documento": "PCAP",
+              "pagina": 4
+            },
+            {
+              "lote": null,
+              "criterio": "Capacidad de respuesta ante incidencias",
+              "tipo": "automatico",
+              "puntos": 20.0,
+              "como_se_calcula": "Plazo ≤ 24 h 20 puntos; ≤ 48 h 15; ≤ 72 h 10; ≤ 96 h 5; más de 96 h 0.",
+              "cita": "- Capacitat de resposta davant incidències (Fins a 20 punts)",
+              "documento": "PCAP",
+              "pagina": 5
+            }
+          ],
+          "formula_precio": {
+            "valor": "𝑂𝑣−𝑂𝑚 1\n𝑃𝑣 = [1−( )∗( )]∗𝑃𝑐\n𝐼𝐿 𝑉𝑃",
+            "cita": "𝑂𝑣−𝑂𝑚 1\n𝑃𝑣 = [1−( )∗( )]∗𝑃𝑐\n𝐼𝐿 𝑉𝑃",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "baja_temeraria": {
+            "valor": "es considera una oferta incursa en valors anormalment baixos quan la puntuació obtinguda pels criteris d’adjudicació que no són preu estigui per damunt de la suma de les següents variables 1 i 3, i que, al mateix temps, l’oferta obtinguda per preu sigui inferior a la mitjana aritmètica (*) de les ofertes econòmiques presentades en un percentatge superior al 20%",
+            "cita": "valors anormalment baixos quan la puntuació obtinguda pels criteris d’adjudicació que no són\npreu estigui per damunt de la suma de les següents variables 1 i 3",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Telemáticamente con Sobre Digital en la Plataforma de Serveis de Contractació Pública (perfil de Presidència)",
+            "cita": "La presentació telemàtica és accessible per a les empreses licitadores des de l'adreça electrònica\nde la PSCP https://contractaciopublica.gencat.cat/perfil/presidencia.",
+            "documento": "PCAP",
+            "pagina": 14
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Servicio técnico de gestión documental (CPV 72512000) para anonimizar documentos y garantizar su accesibilidad digital antes de publicarlos en el Portal de la Transparencia."
+        },
+        "observaciones": "Pliego en catalán. La fórmula del precio está maquetada como fórmula matemática; el texto extraído la parte en tres líneas (se copia literal). Lectura: Pv = [1 − ((Ov − Om)/IL) × (1/VP)] × Pc. La baja temeraria aplica el art. 149 LCSP y el art. 85 RGLCAP; con dos licitadores, diferencia de precio > 20 % y de puntuación no económica > 20 %; con un único licitador, oferta inferior en un 35 % al precio unitario máximo. El PCAP remite la fecha de cierre al anuncio (XML: 09/12/2026 14:00). Tramitación anticipada sujeta a crédito 2027."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -235,6 +540,7 @@
         "30213100"
       ],
       "fin_plazo_xml": "2026-12-09T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "14 DAY",
       "prorroga_xml": null,
       "por_lote": false,
@@ -320,76 +626,102 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-ae574434-8130-4694-bf78-24ed22ec4436"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
-      "no_verificado": [],
-      "discrepancias": [],
-      "excluida_por_pliego": false
-    },
-    {
-      "id": 6428,
-      "expediente": "2026/EA15/00002788",
-      "organo": "Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire",
-      "organo_nif": "S2830149G",
-      "titulo": "EA0414 Asistencia técnica de apoyo logístico y distribución de material informático del ejército del aire y del espacio",
-      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aK%2FzedsGRelrSd8H4b2soA%3D%3D",
-      "fuentes": [
-        "643"
-      ],
-      "tipo_contrato": "2",
-      "fecha_publicacion": "2026-11-24",
-      "fecha_fuente": "doc_cn",
-      "importe_sin_iva": 16800.0,
-      "importe_con_iva": 20328.0,
-      "valor_estimado": 420000.0,
-      "importe_fuente": "presupuesto_sin_iva",
-      "cpv": [
-        "63100000"
-      ],
-      "fin_plazo_xml": "2026-12-23T23:59:00+01:00",
-      "duracion_xml": "2 MON",
-      "prorroga_xml": null,
-      "por_lote": false,
-      "lotes_incluidos": [],
-      "motivo_inclusion": [
-        "anuncio de licitación (DOC_CN) del 24/11/2026",
-        "presupuesto base sin IVA 16.800,00 € < 70.000,00 €",
-        "palabra clave TI sin CPV TI (es: informatic)",
-        "modo sin IA: dudosa incluida por principio V"
-      ],
-      "criterios_xml": [
-        {
-          "descripcion": "EXPERIENCIA",
-          "tipo": "OBJ",
-          "puntos": 20.0,
-          "lote": null
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro para SILME, S.A. (Menorca) en 7 lotes a precios unitarios máximos: 8 portátiles de gama alta, 2 ordenadores de gama media, 1 monitor, 1 licencia AutoCAD LT, 1 puntero inalámbrico, 5 mochillas y 1 punto de acceso wifi. Entrega en 14 días naturales; la licencia se entrega por correo electrónico.",
+          "objeto": {
+            "valor": "Suministro de equipamiento informático y una licencia de software AutoCAD LT (7 lotes)",
+            "cita": "Llicència de programari\n4 AutoCAD LT 1 1.500,00 €",
+            "documento": "PCAP",
+            "pagina": 4
+          }
         },
-        {
-          "descripcion": "PRECIO",
-          "tipo": "OBJ",
-          "puntos": 80.0,
-          "lote": null
-        }
-      ],
-      "documentos": [
-        {
-          "tipo": "PCAP",
-          "nombre": "19 PCAP 2788 v3 FDO.pdf",
-          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=Tn5DVJelagBzG9chRtLYPgU6eQv9rUVY8sDP8yMljdUfZC3BInSasShWjvXK4IxbrI6kDsZB5kqhBs%2BF%2BC2R1PdwzvtQ6S%2BURfnpOFJyHsT6CYyL7SIrUOBFfNf52ZqA"
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 15185.56,
+            "cita": "TOTAL 15.185,56 € 3.188,97 € 18.374,53 €",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "importe_con_iva": {
+            "valor": 18374.53,
+            "cita": "TOTAL 15.185,56 € 3.188,97 € 18.374,53 €",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "valor_estimado": {
+            "valor": 15185.56,
+            "cita": "3.2 Valor estimat QUINZE MIL CENT VUITANTA-CINC EUROS AMB CINQUANTA-SIS\nCÈNTIMS (15.185,56 €) IVA EXCLÒS",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "duracion": {
+            "valor": "Entrega en un máximo de 14 días naturales desde la formalización",
+            "cita": "CATORZE (14) dies naturals des de la data de la\nformalització/acceptació del contracte.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "prorrogas": {
+            "valor": "No",
+            "cita": "4.2 Pròrrogues Es preveu la possibilitat de pròrroga: SÍ ☐ NOX",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "forma_pago": {
+            "valor": "Contra factura electrónica por FACe, en un máximo de 30 días naturales desde la entrega de cada lote",
+            "cita": "Termini màxim de trenta (30) dies naturals des de l’entrega del subministrament de cada lot.",
+            "documento": "PCAP",
+            "pagina": 8
+          }
         },
-        {
-          "tipo": "PPT",
-          "nombre": "02 PPT.pdf",
-          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=7vQuKLSEv5kR0lB1HLUL6tZz5NYy9j0sxGYxlfXmSx2CAOULPAhw8kqp0GG35HmnpFgTKXr9ew7T/CxtPTaKE3D/RWh0Um9%2Bw9OnFx7lOqCCx2e6p7hqtlp2aFupgHMr"
+        "baremo": {
+          "criterios": [
+            {
+              "lote": "1 a 7",
+              "criterio": "Precio sin IVA (criterio único)",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)",
+              "cita": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)",
+              "documento": "PCAP",
+              "pagina": 6
+            }
+          ],
+          "formula_precio": {
+            "valor": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)",
+            "cita": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "baja_temeraria": {
+            "valor": "s’estarà expressament, en funció del nombre d’ofertes presentades, als criteris establerts a l’article 85 del Reial Decret 1098/2001",
+            "cita": "del nombre d’ofertes presentades, als criteris establerts a l’article 85 del Reial Decret 1098/2001",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "total_puntos": 100.0
         },
-        {
-          "tipo": "ANEXO",
-          "nombre": "13 Memoria Economica.pdf",
-          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=0Z3VDPCr9grWvzH3U%2BimkyFC7EM1BT4WvZo8WwgXVyt9TV/vMteqh6eL0lvPqDN/9Jf9LzCpBdd5cAyrLHxTNyPjKjvXzW4Xw80oh5nNzPf6CYyL7SIrUOBFfNf52ZqA"
-        }
-      ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "En formato electrónico a través del enlace de la Plataforma de Contratación del Sector Público (sobre único)",
+            "cita": "Les ofertes es presentaran en format electrònic a través de l'enllaç",
+            "documento": "PCAP",
+            "pagina": 6
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro mixto: equipamiento informático (lotes 1-3 y 5-7) y una licencia de software AutoCAD LT (lote 4, 1.500 € sin IVA). Se mantiene por el lote de software (principio de recall); el grueso del importe es hardware."
+        },
+        "observaciones": "Pliego en catalán. Precios unitarios máximos sin IVA: portátil 1.446,28 €; ordenador 815,00 €; monitor 124,00 €; AutoCAD LT 1.500,00 €. La fecha y hora límite se remiten al anuncio (XML: 09/12/2026 23:59)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -415,6 +747,7 @@
         "48000000"
       ],
       "fin_plazo_xml": "2026-12-10T18:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "10 MON",
       "prorroga_xml": null,
       "por_lote": false,
@@ -484,8 +817,91 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-dd7fee53-ac66-4d25-92e4-dcbc3fc3ea24"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Renovación por un año de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) para la docencia en varios centros de la Universidad de Sevilla, con soporte técnico telefónico y actualización automática de versiones durante la vigencia del contrato. La licencia actual estuvo vigente del 11/11/2025 al 10/11/2026.",
+          "objeto": {
+            "valor": "Suministro de licencia Signals ChemDraw University con mantenimiento y soporte de un año, para docencia",
+            "cita": "El objeto del contrato es el suministro de licencia Signals Chemdraw University con\ncobertura de servicios de mantenimiento y soporte de un año",
+            "documento": "PPT",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "importe_con_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "valor_estimado": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "duracion": {
+            "valor": "1 año de mantenimiento y soporte",
+            "cita": "CHEMDRAW UNIVERSITY EDITION MEDIUM (151 a 300\nusuarios) , CON COBERTURA DE MANTENIMIENTO Y SOPORTE\nDE UN AÑO",
+            "documento": "PPT",
+            "pagina": 1
+          },
+          "prorrogas": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "forma_pago": {
+            "valor": "Factura electrónica a través de FACe (destinatario y códigos DIR3 en el Anexo I)",
+            "cita": "El punto general de entradas de facturas electrónicas se realiza a través de FACe.",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "baremo": {
+          "criterios": [],
+          "formula_precio": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "baja_temeraria": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "total_puntos": null
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de licencia del software Signals ChemDraw University Edition con mantenimiento, soporte y actualizaciones (CPV 48000000)."
+        },
+        "observaciones": "El PCAP publicado es el pliego tipo de la Universidad de Sevilla y remite al Anexo I (presupuesto, valor estimado, plazos, lugar de presentación) y al Anexo III (criterios de adjudicación y su ponderación), que no forman parte del documento descargado. Datos del XML: 21.098,00 € sin IVA, 25.528,58 € con IVA, cierre 10/12/2026 18:00. Comunicaciones a través de la Plataforma de Contratación del Sector Público."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -511,6 +927,7 @@
         "48700000"
       ],
       "fin_plazo_xml": "2026-12-09T13:00:59+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "1 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -533,10 +950,110 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302829725/925E93E27BC2C1A81C6AF6B604672CAA"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro de la renovación por un año de la suscripción de las licencias Red Hat de la CCMA: 17 Red Hat Enterprise Linux Server (Standard, nodos físicos o virtuales) y 1 Red Hat JBoss Enterprise Application Platform de 16 núcleos. Sin lotes; seguimiento a cargo del Departament de Ciberseguretat.",
+          "objeto": {
+            "valor": "Suministro de la suscripción de las licencias de los productos Red Hat",
+            "cita": "del subministrament de la subscripció de les llicències dels productes de RedHat.",
+            "documento": "PCAP",
+            "pagina": 18
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 22000.0,
+            "cita": "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA = 26.620,00€",
+            "documento": "PCAP",
+            "pagina": 18
+          },
+          "importe_con_iva": {
+            "valor": 26620.0,
+            "cita": "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA = 26.620,00€",
+            "documento": "PCAP",
+            "pagina": 18
+          },
+          "valor_estimado": {
+            "valor": 22000.0,
+            "cita": "B1. Valor estimat del contracte: 22.000,00 €, IVA no inclòs.",
+            "documento": "PCAP",
+            "pagina": 18
+          },
+          "duracion": {
+            "valor": "1 año",
+            "cita": "Durada inicial: 1 any",
+            "documento": "PCAP",
+            "pagina": 19
+          },
+          "prorrogas": {
+            "valor": "No se prevén prórrogas",
+            "cita": "Pròrrogues:\nSÍ: NO: X",
+            "documento": "PCAP",
+            "pagina": 19
+          },
+          "forma_pago": {
+            "valor": "Transferencia bancaria el día 30 del mes siguiente a la fecha de la factura (factura electrónica vía e.FACT)",
+            "cita": "La CCMA, SA efectuarà els pagaments per transferència bancària al compte\nindicat per l’adjudicatari, el dia 30 del mes següent al de la data de la factura.",
+            "documento": "PCAP",
+            "pagina": 8
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Precio (proposición económica)",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació màxima que es pot obtenir, Om és l’oferta més econòmica i Ov el preu de l’oferta que s’està puntuant.",
+              "cita": "fórmula: P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació",
+              "documento": "PCAP",
+              "pagina": 20
+            }
+          ],
+          "formula_precio": {
+            "valor": "P = N·(Om/Ov)",
+            "cita": "fórmula: P = N·(Om/Ov), on P representa la puntuació resultant, N és la puntuació",
+            "documento": "PCAP",
+            "pagina": 20
+          },
+          "baja_temeraria": {
+            "valor": "quan una oferta sigui un 20% inferior al de la mitjana de les ofertes presentades",
+            "cita": "En relació al criteri de l’oferta econòmica, quan una oferta sigui un 20% inferior al de la\nmitjana de les ofertes presentades",
+            "documento": "PCAP",
+            "pagina": 21
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": "09/12/2026 13:00",
+            "cita": "Les propostes es podran presentar fins a les 13:00:59 hores del dia 9 de desembre\ndel 2026",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "donde_presentar": {
+            "valor": "Plataforma de Contractació Pública de la Generalitat de Catalunya (perfil de contractant de la CCMA), solo por medios telemáticos (Sobre Digital)",
+            "cita": "telemàtic a la Plataforma de la Contractació Pública de la Generalitat de Catalunya des\ndel perfil del contractant de la CCMA, SA.",
+            "documento": "PCAP",
+            "pagina": 4
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Renovación de suscripciones de licencias de software Red Hat Enterprise Linux y JBoss (CPV 48700000)."
+        },
+        "observaciones": "Pliego en catalán. Plazo hasta las 13:00:59 del 9/12/2026; consultas hasta el 4/12/2026. Sin garantía definitiva ni revisión de precios."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
-      "discrepancias": [],
+      "discrepancias": [
+        {
+          "campo": "cierre",
+          "valor_xml": "09/12/2026 13:00",
+          "valor_pliego": "09/12/2026 13:00"
+        }
+      ],
       "excluida_por_pliego": false
     },
     {
@@ -560,6 +1077,7 @@
         "48218000"
       ],
       "fin_plazo_xml": "2026-12-10T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "36 MON",
       "prorroga_xml": null,
       "por_lote": false,
@@ -605,8 +1123,91 @@
           "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=Ni8vmjYGnY7TfhTmvCJxkJ1/hkVI1hxfUJlqfIu3oKVU/eyp%2BjN70DX7XR7x02Q38bJajAr3gaWgGEz8nOAqLXDQuhGXQZRR12JyDauA6EP3GVhXrFFqN7yFncy7YfRK"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro de licencias DocuWare (renovación, actualización, derechos de uso, mantenimiento de fabricante y soporte) para mantener operativa en modo on-premise la plataforma de gestión documental del Ayuntamiento de Santander, con sus integraciones actuales, más una bolsa estimada de 50 horas de consultoría técnica para actualizaciones, adaptaciones o migraciones puntuales. Periodo: 2027-2029.",
+          "objeto": {
+            "valor": "Suministro de licencias DocuWare, con su renovación, actualización y derechos de uso, y bolsa de horas de consultoría técnica",
+            "cita": "contratación del suministro de licencias DocuWare, incluyendo su renovación,\nactualización y derechos de uso asociados",
+            "documento": "PPT",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "importe_con_iva": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "valor_estimado": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "duracion": {
+            "valor": "Del 1 de enero de 2027 al 31 de diciembre de 2029",
+            "cita": "Periodo de ejecución: 1 de enero de 2027-31 de diciembre de 2029.",
+            "documento": "PPT",
+            "pagina": 1
+          },
+          "prorrogas": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "forma_pago": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "baremo": {
+          "criterios": [],
+          "formula_precio": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "baja_temeraria": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "total_puntos": null
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de licencias, suscripciones y actualizaciones de la plataforma de gestión documental DocuWare, con bolsa de horas de consultoría técnica (CPV 48218000)."
+        },
+        "observaciones": "El PCAP publicado es el pliego tipo del Ayuntamiento de Santander y remite al «Cuadro de características» (presupuesto, duración, prórrogas, criterios, ofertas anormales, pago), que no está en el documento descargado. Datos del XML: 23.170,00 € sin IVA, 28.035,70 € con IVA, cierre 10/12/2026 23:59. El PPT exige mantener el modelo on-premise, sin migración a cloud o SaaS."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -634,6 +1235,7 @@
         "72200000"
       ],
       "fin_plazo_xml": "2026-12-10T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "3 ANN",
       "prorroga_xml": "En ambos lotes se contempla la posibilidad de prórroga anual hasta un máximo dos (2) años (artículo 29.2 LCSP)",
       "por_lote": false,
@@ -693,8 +1295,102 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-6249ad38-243a-4f25-aeb1-0cddb054c0fa"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Servicio de mantenimiento, soporte técnico y actualización durante tres años de los sistemas de firma electrónica biométrica y de control de presencia del Ayuntamiento de Burgos, en dos lotes: lote 1, firma biométrica VIDsigner (Validated ID), y lote 2, aplicación de control de presencia Evalos 8 (Primion-Digitek).",
+          "objeto": {
+            "valor": "Mantenimiento, soporte técnico y actualización de los sistemas de firma electrónica biométrica y de control de presencia",
+            "cita": "El objeto del presente contrato es la prestación del servicio de mantenimiento, soporte\ntécnico y actualización de los sistemas de firma electrónica biométrica y de control de\npresencia del Ayuntamiento de Burgos",
+            "documento": "PCAP",
+            "pagina": 3
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 25200.0,
+            "cita": "25.200,00 € 5.292,00 € 30.492,00 €",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "importe_con_iva": {
+            "valor": 30492.0,
+            "cita": "25.200,00 € 5.292,00 € 30.492,00 €",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "valor_estimado": {
+            "valor": 42000.0,
+            "cita": "B) El valor estimado del contrato asciende a 42.000,00 euros (IVA no incluido).",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "duracion": {
+            "valor": "3 años en ambos lotes",
+            "cita": "El contrato tendrá una duración de tres (3) años, a contar en ambos lotes en la fecha que\nse disponga en la adjudicación del contrato.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "prorrogas": {
+            "valor": "Prórroga anual hasta un máximo de 2 años (art. 29.2 LCSP)",
+            "cita": "En ambos lotes se contempla la posibilidad de\nprórroga anual hasta un máximo dos (2) años",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "forma_pago": {
+            "valor": "Abonos mensuales según las prestaciones realizadas, previa factura conformada",
+            "cita": "El pago del servicio se efectuará mediante abonos mensuales según las prestaciones\nrealizadas, previa presentación de factura debidamente conformada.",
+            "documento": "PCAP",
+            "pagina": 15
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": "1 y 2",
+              "criterio": "Proposición económica (precio por anualidad)",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "Pi = Pmax (Ofx/Ofi), donde Pi es la puntuación de la oferta, Pmax = 100 puntos, Ofx el mayor porcentaje de baja que no incurra en temeridad y Ofi el porcentaje de baja de la oferta a valorar.",
+              "cita": "Pi = Pmax (Ofx/Ofi)",
+              "documento": "PCAP",
+              "pagina": 8
+            }
+          ],
+          "formula_precio": {
+            "valor": "Pi = Pmax (Ofx/Ofi)",
+            "cita": "Pi = Pmax (Ofx/Ofi)",
+            "documento": "PCAP",
+            "pagina": 8
+          },
+          "baja_temeraria": {
+            "valor": "se aplicarán los criterios objetivos del artículo 85 del Reglamento General de la Ley de Contratos de las Administraciones Públicas, aprobado por Real Decreto 1098/2001, de 12 de octubre",
+            "cita": "desproporción se aplicarán los criterios objetivos del artículo 85 del Reglamento\nGeneral de la Ley de Contratos de las Administraciones Públicas",
+            "documento": "PCAP",
+            "pagina": 9
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": "A las 23:59 del 10.º día hábil desde el siguiente a la publicación del anuncio en PLACSP",
+            "cita": "El plazo de presentación de proposiciones finalizará a las 23;59 horas del décimo (10) día\nhábil a contar desde el siguiente al que aparezca publicado el anuncio en la Plataforma de\nContratación del Sector Público.",
+            "documento": "PCAP",
+            "pagina": 9
+          },
+          "donde_presentar": {
+            "valor": "Exclusivamente en la Plataforma de Contratación del Sector Público (https://contrataciondelestado.es) con certificado electrónico; no se admite el registro del Ayuntamiento",
+            "cita": "El acceso a la plataforma PLACSP se realizará a través de la siguiente dirección electrónica:\nhttps://contrataciondelestado.es mediante certificado electrónico.",
+            "documento": "PCAP",
+            "pagina": 9
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Mantenimiento, soporte técnico y actualización del software de firma electrónica biométrica VIDsigner y de la aplicación de control de presencia Evalos 8 (CPV 72500000, 72200000)."
+        },
+        "observaciones": "Errata en el pliego: el texto dice «30.942,00 Euros (IVA incluido)» pero la tabla del mismo apartado da 30.492,00 € (25.200,00 € + 5.292,00 € de IVA), coincidente con el XML. Desglose por lotes (sin IVA): lote 1, 3.975,00 €/año; lote 2, 4.425,00 €/año. El décimo día hábil desde la publicación coincide con el fin de plazo del XML (10/12/2026 23:59). Un anexo «Mod Proposicion.doc» no pudo leerse (formato .doc antiguo)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -723,6 +1419,7 @@
         "72200000"
       ],
       "fin_plazo_xml": "2026-12-09T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "18 MON",
       "prorroga_xml": null,
       "por_lote": false,
@@ -745,8 +1442,122 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302831740/26E0714757E8ACC66A0232185C227FD5"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro e instalación de un sistema de digitalización y clasificación automática con IA del archivo en papel de RRHH y de un asistente virtual web (chatbot de IA generativa) en el espacio laboral de la intranet de Reus para consultar normativa, instrucciones y convenio. Incluye 6 meses de implantación (integraciones, configuración, formación y documentación) y 1 año de soporte, mantenimiento y servicio en la nube.",
+          "objeto": {
+            "valor": "Sistema de digitalización y clasificación automática de documentos de RRHH con IA y chatbot conversacional de IA generativa",
+            "cita": "- Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a\nl’espai laboral de la intranet municipal per realitzar consultes sobre la normativa,",
+            "documento": "PCAP",
+            "pagina": 3
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 28181.76,
+            "cita": "28.181,76€ 5.636,35€ 33.818,11€",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "importe_con_iva": {
+            "valor": 34099.93,
+            "cita": "El pressupost base de licitació total és de 34.099,93€, IVA inclòs, desglossat en:",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "valor_estimado": {
+            "valor": 33818.11,
+            "cita": "l’article 101 de la LCSP, el valor estimat del contracte és de 33.818,11 euros (més",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "duracion": {
+            "valor": "1 año y 6 meses: 6 meses de suministro e implantación y 1 año de soporte y mantenimiento en la nube",
+            "cita": "La durada del contracte és d’un any i sis mesos, a comptar des de l’endemà de la\nformalització del contracte administratiu (acceptació de l’adjudicació).",
+            "documento": "PCAP",
+            "pagina": 9
+          },
+          "prorrogas": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "forma_pago": {
+            "valor": "Contra factura electrónica (formato facturae) de los suministros entregados y recibidos, en los plazos del art. 198 LCSP",
+            "cita": "27.2 El pagament a l’empresa contractista s’efectuarà contra presentació de factura\nexpedida d’acord amb la normativa vigent sobre factura electrònica",
+            "documento": "PCAP",
+            "pagina": 40
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Precio del sistema de digitalización y clasificación automática (máx. 18.798,50 € sin IVA)",
+              "tipo": "automatico",
+              "puntos": 67.0,
+              "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+              "cita": "automàtica de documents de l’arxiu en paper de RRHH (preu màxim 18.798,50€\nsense IVA) fins a 67 punts",
+              "documento": "PCAP",
+              "pagina": 13
+            },
+            {
+              "lote": null,
+              "criterio": "Precio del asistente virtual o chatbot (máx. 3.759,70 € sin IVA)",
+              "tipo": "automatico",
+              "puntos": 13.0,
+              "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+              "cita": "3.759,70€ sense IVA) fins a 13 punts",
+              "documento": "PCAP",
+              "pagina": 13
+            },
+            {
+              "lote": null,
+              "criterio": "Precio de soporte, mantenimiento y servicio en la nube (máx. 5.623,56 € sin IVA)",
+              "tipo": "automatico",
+              "puntos": 20.0,
+              "como_se_calcula": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+              "cita": "3. Preu de suport i manteniment i del servei al núvol (preu màxim 5.623,56€ sense\nIVA) fins a 20 punts",
+              "documento": "PCAP",
+              "pagina": 13
+            }
+          ],
+          "formula_precio": {
+            "valor": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+            "cita": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+            "documento": "PCAP",
+            "pagina": 13
+          },
+          "baja_temeraria": {
+            "valor": "Es consideraran, en principi, com a anormals o desproporcionades quan el preu global ofert resultant de la suma de tots els preus oferts es trobi en algun dels següents supòsits: - Quan concorrent un sol licitador, sigui inferior al pressupost base de licitació en més de 25 unitats percentuals. - Quan concorrin dos licitadors, la que sigui inferior en més de 20 unitats percentuals a l’altra oferta. - Quan concorrin tres licitadors, les que siguin inferiors en més de 10 unitats percentuals a la mitja aritmètica de les ofertes presentades.",
+            "cita": "Es consideraran, en principi, com a anormals o desproporcionades quan el preu\nglobal ofert resultant de la suma de tots els preus oferts es trobi en algun dels",
+            "documento": "PCAP",
+            "pagina": 15
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Electrónicamente en la Plataforma de Serveis de Contractació Pública (perfil de licitador y certificado digital)",
+            "cita": "en l’apartat “Perfil de licitador” de la Plataforma de Serveis de Contractació Pública i\ndisposar del certificat digital requerit.",
+            "documento": "PCAP",
+            "pagina": 24
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de un sistema de digitalización y clasificación automática de documentos con IA y de un chatbot de IA generativa integrado en la intranet municipal, con soporte en la nube."
+        },
+        "observaciones": "Pliego en catalán. Pmax es la puntuación máxima de cada criterio, Om el importe más bajo ofertado, Ov el importe valorado e IMax el importe máximo de licitación (sin IVA). Con cuatro o más licitadores, la media se recalcula excluyendo las ofertas que la superen en más de 10 puntos. El PCAP no indica la fecha de cierre (XML: 09/12/2026 23:59) ni prórrogas."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -772,6 +1583,7 @@
         "30211300"
       ],
       "fin_plazo_xml": "2026-12-11T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "24 MON",
       "prorroga_xml": "Podrá prorrogarse hasta 24 meses. La duración máxima del contrato, incluida la prórroga será 4 años",
       "por_lote": false,
@@ -780,7 +1592,21 @@
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 28.820,96 € < 70.000,00 €",
         "CPV de hardware (30211300) con palabra clave TI (ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma)",
-        "modo sin IA: dudosa incluida por principio V"
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software."
       ],
       "criterios_xml": [
         {
@@ -857,8 +1683,132 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-74b5dba2-109a-4178-911b-8d6c888707cb"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro, durante 24 meses (inicio previsto el 1/12/2026, prorrogable otros 24), de una plataforma para la gestión de clubs de lectura virtuales de las bibliotecas municipales de Madrid y de las licencias de libros electrónicos necesarias, con servicio de asistencia técnica para incidencias y puesta a disposición de las licencias en un máximo de 24 horas.",
+          "objeto": {
+            "valor": "Suministro de una plataforma para la gestión de clubs de lectura virtuales y licencias de ebooks",
+            "cita": "El apartado 3 del PPT establece entre las obligaciones del contratista poner a\ndisposición de los usuarios las licencias de los libros electrónicos",
+            "documento": "PCAP",
+            "pagina": 42
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 28820.96,
+            "cita": "Presupuesto (IVA excluido): 28.820,96 euros",
+            "documento": "PCAP",
+            "pagina": 37
+          },
+          "importe_con_iva": {
+            "valor": 34873.36,
+            "cita": "Presupuesto base de licitación: 34.873,36 euros, IVA incluido.",
+            "documento": "PCAP",
+            "pagina": 37
+          },
+          "valor_estimado": {
+            "valor": 57641.92,
+            "cita": "Valor estimado: 57.641,92 euros, IVA excluido.",
+            "documento": "PCAP",
+            "pagina": 37
+          },
+          "duracion": {
+            "valor": "24 meses, con inicio previsto el 1 de diciembre de 2026",
+            "cita": "Plazo Total: 24 meses, computables desde la fecha establecida en la notificación\nde la adjudicación, estando previsto su inicio el 1 de diciembre de 2026.",
+            "documento": "PCAP",
+            "pagina": 39
+          },
+          "prorrogas": {
+            "valor": "Hasta 24 meses; duración máxima con prórroga 4 años",
+            "cita": "Prórroga: Podrá prorrogarse hasta 24 meses. La duración máxima del contrato,\nincluida la prórroga será 4 años",
+            "documento": "PCAP",
+            "pagina": 39
+          },
+          "forma_pago": {
+            "valor": "Factura trimestral por 1/8 del importe adjudicado (factura electrónica vía FACe si supera 5.000 €)",
+            "cita": "Se formalizará una factura con periodicidad trimestral. El importe de la factura será el\nresultado de dividir el importe adjudicado entre 8.",
+            "documento": "PCAP",
+            "pagina": 38
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Oferta económica (porcentaje de descuento sobre el PBL sin IVA)",
+              "tipo": "automatico",
+              "puntos": 35.0,
+              "como_se_calcula": "35 puntos al mayor descuento y 0 a la oferta sin descuento; el resto proporcionalmente con una fórmula donde Y es la puntuación, M = 35 puntos, X el descuento ofertado y K el mayor descuento admitido.",
+              "cita": "Se asignarán 35 puntos a la proposición que oferte el mayor porcentaje de descuento\ny cero puntos a la oferta que no realice ningún porcentaje de descuento.",
+              "documento": "PCAP",
+              "pagina": 40
+            },
+            {
+              "lote": null,
+              "criterio": "Plazo de resolución de incidencias",
+              "tipo": "automatico",
+              "puntos": 20.0,
+              "como_se_calcula": "Suma por gravedad: alta (<1 h 12 puntos; 1-2 h 10; 2-3 h 8), media (<8 h 6; 8-12 h 4; 12-24 h 3) y baja (<24 h 2; 24-72 h 1). Sin reducción de los plazos del PPT, 0 puntos.",
+              "cita": "2.1 Plazo de resolución de incidencias: Hasta 20 puntos",
+              "documento": "PCAP",
+              "pagina": 41
+            },
+            {
+              "lote": null,
+              "criterio": "Plazo de disponibilidad de libros electrónicos",
+              "tipo": "automatico",
+              "puntos": 15.0,
+              "como_se_calcula": "<8 h 15 puntos; 8-12 h 10; 12-16 h 5; 16-20 h 3; 20-24 h 1; 24 h 0.",
+              "cita": "2.2 Plazo de disponibilidad de libros electrónicos: Hasta 15 puntos",
+              "documento": "PCAP",
+              "pagina": 42
+            },
+            {
+              "lote": null,
+              "criterio": "Contenidos adicionales de la plataforma",
+              "tipo": "automatico",
+              "puntos": 30.0,
+              "como_se_calcula": "7,5 puntos por cada uno: alojamiento de audio y vídeo (mp3, mp4, AVI, MOV), sala de videoconferencia, programación de lecturas, actividades, chat y foros en las salas, y foro permanente general.",
+              "cita": "2.3 Contenidos adicionales de la plataforma: Hasta 30 puntos",
+              "documento": "PCAP",
+              "pagina": 42
+            }
+          ],
+          "formula_precio": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "baja_temeraria": {
+            "valor": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias las ofertas cuyas bajas se encuentren en los siguientes supuestos: - Cuando, concurriendo un solo licitador, la baja total de su oferta sea superior a 25 unidades porcentuales. - Cuando concurran dos licitadores, la oferta cuya baja total supere en 20 unidades porcentuales a la baja total de la otra oferta. - Cuando concurran tres o más licitadores, las ofertas cuya baja total exceda al menos en 10 unidades porcentuales a la media aritmética de las bajas totales de todas las ofertas admitidas.",
+            "cita": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias\nlas ofertas cuyas bajas se encuentren en los siguientes supuestos:",
+            "documento": "PCAP",
+            "pagina": 44
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Electrónicamente en la Plataforma de Contratación del Sector Público (PLACSP), en un único sobre o archivo electrónico",
+            "cita": "Si durante la presentación de la oferta en PLACSP, efectuada al pulsar el botón “envío\ndocumentación”",
+            "documento": "PCAP",
+            "pagina": 11
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de una plataforma software para gestionar clubs de lectura virtuales con licencias de libros electrónicos, alojamiento audiovisual, videoconferencia y foros."
+        },
+        "observaciones": "La fórmula proporcional del precio no aparece en el texto extraído (es una imagen); solo constan sus variables (Y, M = 35, X, K). La baja total para detectar ofertas anormales suma a la baja de precio bajas adicionales por los criterios de plazos. El PCAP remite la fecha de presentación al anuncio (XML: 11/12/2026 23:59)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -884,6 +1834,7 @@
         "48000000"
       ],
       "fin_plazo_xml": "2026-12-11T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación manual y electrónica en Plataforma de Contratos Públicos de Galicia",
       "duracion_xml": null,
       "prorroga_xml": null,
       "por_lote": false,
@@ -895,115 +1846,6 @@
       ],
       "criterios_xml": [],
       "documentos": [],
-      "extraccion": null,
-      "modelo_extraccion": null,
-      "no_verificado": [],
-      "discrepancias": [],
-      "excluida_por_pliego": false
-    },
-    {
-      "id": 5106,
-      "expediente": "34/2026",
-      "organo": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
-      "organo_nif": "G57113474",
-      "titulo": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut\r\nSocioeducatiu s´Estel.",
-      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
-      "fuentes": [
-        "643"
-      ],
-      "tipo_contrato": "1",
-      "fecha_publicacion": "2026-11-24",
-      "fecha_fuente": "doc_cn",
-      "importe_sin_iva": 31405.69,
-      "importe_con_iva": 38000.89,
-      "valor_estimado": 31405.69,
-      "importe_fuente": "presupuesto_sin_iva",
-      "cpv": [
-        "30000000",
-        "32300000",
-        "39700000",
-        "39710000"
-      ],
-      "fin_plazo_xml": "2026-12-09T23:59:00+01:00",
-      "duracion_xml": "12 MON",
-      "prorroga_xml": "No se admite posibilidad de prórroga",
-      "por_lote": false,
-      "lotes_incluidos": [],
-      "motivo_inclusion": [
-        "anuncio de licitación (DOC_CN) del 24/11/2026",
-        "presupuesto base sin IVA 31.405,69 € < 70.000,00 €",
-        "CPV de hardware (30000000, 32300000) con palabra clave TI (es: informatic)",
-        "modo sin IA: dudosa incluida por principio V"
-      ],
-      "criterios_xml": [
-        {
-          "descripcion": "Precio",
-          "tipo": "OBJ",
-          "puntos": 70.0,
-          "lote": null
-        },
-        {
-          "descripcion": "Equipo temporal durante la reparación",
-          "tipo": "OBJ",
-          "puntos": 5.0,
-          "lote": null
-        },
-        {
-          "descripcion": "Reducción del plazo de entrega",
-          "tipo": "OBJ",
-          "puntos": 15.0,
-          "lote": null
-        },
-        {
-          "descripcion": "Respuesta técnica individualizada",
-          "tipo": "OBJ",
-          "puntos": 5.0,
-          "lote": null
-        },
-        {
-          "descripcion": "Asistencia presencial adicional",
-          "tipo": "OBJ",
-          "puntos": 5.0,
-          "lote": null
-        }
-      ],
-      "documentos": [
-        {
-          "tipo": "PCAP",
-          "nombre": "PCAP Exp 34 2026.pdf",
-          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=QOzq4IQ8Cbzm6lfOFthGyWEi%2BjQC2qdmrlTiD9O5wCflhgt9/IDE6qZnbqFKkTIGfRLpVTtlmMbWGOm4la0XiQP7gnRs8ZoOaHft9RSsx9CCx2e6p7hqtlp2aFupgHMr"
-        },
-        {
-          "tipo": "PPT",
-          "nombre": "PPT Exp 34 2026.pdf",
-          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=79wiNDW6aMxon6FenrGzxmKM1NVoL/sUcQNe0friEBXNNxebqmIMVPrnqY/zTv0GXDisr7GQ0Pwz/RYwe4rukFX8d9vEQHjOCAgjB1AacTKB0nvVKRzfe4rpHcnlPhSZ"
-        },
-        {
-          "tipo": "OTRO",
-          "nombre": "Resolución aprobación Inicio",
-          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-e113889a-434e-4712-b935-b25606c23d9b"
-        },
-        {
-          "tipo": "OTRO",
-          "nombre": "Memoria justificativa",
-          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-d45923b4-54e2-4b68-a34d-f6b3a626b33a"
-        },
-        {
-          "tipo": "OTRO",
-          "nombre": "Certificado existencia crédito",
-          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-dd1cecf1-7e67-4e08-b4f4-294a2f2056fd"
-        },
-        {
-          "tipo": "OTRO",
-          "nombre": "Informe jurídico",
-          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-18fbf712-fd46-4b9b-aeb4-2694ffa8acd2"
-        },
-        {
-          "tipo": "OTRO",
-          "nombre": "Resolución inicio",
-          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-13894134-b7e5-4027-856d-83534047bbab"
-        }
-      ],
       "extraccion": null,
       "modelo_extraccion": null,
       "no_verificado": [],
@@ -1031,6 +1873,7 @@
         "48000000"
       ],
       "fin_plazo_xml": "2026-12-09T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "3 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1053,8 +1896,102 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302832987/98FF69252160B7565D9957764062280C"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro de la suscripción de licencias del programa BIMcollab para el Àrea Metropolitana de Barcelona durante tres años (2027-2029), con una factura por anualidad. Procedimiento abierto simplificado abreviado con criterio único de precio.",
+          "objeto": {
+            "valor": "Suministro de la suscripción de licencias de software BIMcollab",
+            "cita": "SIMPLIFICAT ABREUJAT PER A LA CONTRACTACIÓ DEL SUBMINISTRAMENT DE LA\nSUBSCRIPCIÓ DE LLICÈNCIES DE PROGRAMARI BIMCOLLAB",
+            "documento": "PCAP",
+            "pagina": 9
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 32793.0,
+            "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "importe_con_iva": {
+            "valor": 39679.53,
+            "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "valor_estimado": {
+            "valor": 32793.0,
+            "cita": "la LCSP, és de 32.793,00 euros, IVA exclòs.",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "duracion": {
+            "valor": "3 años",
+            "cita": "La durada del contracte serà de tres anys",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "prorrogas": {
+            "valor": "No se prevén prórrogas",
+            "cita": "El contracte no preveu cap pròrroga.",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "forma_pago": {
+            "valor": "Una factura electrónica por cada una de las tres anualidades, tras verificar el suministro de las licencias; pago en los plazos del art. 216 LCSP",
+            "cita": "El pagament es realitzarà mitjançant la presentació d’una factura per a cadascuna de les\ntres anualitats contractades.",
+            "documento": "PCAP",
+            "pagina": 17
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Importe total (IVA excluido) del suministro de las suscripciones BIMcollab",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "Proporcionalidad: oferta con el importe total mínimo 100 puntos; oferta igual al importe de referencia 0 puntos; oferta que lo exceda, excluida.",
+              "cita": "BimCollab especificats al 2n punt d’aquest document. Fins a 100 punts.",
+              "documento": "PCAP",
+              "pagina": 7
+            }
+          ],
+          "formula_precio": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "baja_temeraria": {
+            "valor": "es considerarà i es calcularà les possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del RGLCAP",
+            "cita": "possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del\nRGLCAP.",
+            "documento": "PCAP",
+            "pagina": 8
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Electrónicamente, en un único archivo digital, a través de la Plataforma de Serveis de Contractació Pública (perfil de l’AMB)",
+            "cita": "11.6. Els licitadors han de presentar-se electrònicament a través de l’eina integrada en la\nPlataforma de Serveis de Contractació Pública",
+            "documento": "PCAP",
+            "pagina": 9
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de suscripciones de licencias del software BIMcollab durante tres años."
+        },
+        "observaciones": "Pliego en catalán. El PCAP anuncia «la següent fórmula» de proporcionalidad, pero la fórmula no está en el texto extraído (probablemente es una imagen); solo constan sus condiciones (100 puntos al importe mínimo, 0 al importe de referencia). La fecha y el lugar de presentación se remiten al anuncio (XML: 09/12/2026 14:00). Adjudicación sujeta a la aprobación del presupuesto de 2027."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1080,6 +2017,7 @@
         "48321000"
       ],
       "fin_plazo_xml": "2026-12-09T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "3 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1124,8 +2062,102 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-b2fe36ca-36f5-4d35-bf80-2de3d42e052a"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Adquisición de tres licencias de Autodesk Architecture, Engineering and Construction Collection para el departamento de Urbanismo del Ayuntamiento de Antequera, con vigencia de tres años, más el servicio de instalación, mantenimiento y soporte técnico (teléfono, chat, correo o escritorio remoto) durante ese periodo. 30.000 € corresponden a las suscripciones y 3.600 € al soporte (sin IVA).",
+          "objeto": {
+            "valor": "Tres suscripciones de licencias Autodesk AEC Collection por tres años y servicio de instalación y soporte técnico",
+            "cita": "De la base imponible, 30.000,00 € corresponden a las tres suscripciones por\ntres años de las licencias AEC Collection de Autodesk y 3.600,00 €, corresponden al\nservicio de instalación y soporte técnico",
+            "documento": "PCAP",
+            "pagina": 4
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 33600.0,
+            "cita": "CUARENTA MIL SEISCIENTOS CINCUENTA Y SEIS EUROS (40.656,00 €), de los\ncuales TREINTA Y TRES MIL SEISCIENTOS EUROS (33.600,00 €) corresponden a la\nbase imponible",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "importe_con_iva": {
+            "valor": 40656.0,
+            "cita": "CUARENTA MIL SEISCIENTOS CINCUENTA Y SEIS EUROS (40.656,00 €), de los",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "valor_estimado": {
+            "valor": 33600.0,
+            "cita": "El valor estimado del contrato asciende a 33.600 € IVA excluido.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "duracion": {
+            "valor": "36 meses desde la formalización",
+            "cita": "La duración será de 36 meses a contar desde la formalización del contrato, sin\nposibilidad de prórroga.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "prorrogas": {
+            "valor": "Sin posibilidad de prórroga",
+            "cita": "La duración será de 36 meses a contar desde la formalización del contrato, sin\nposibilidad de prórroga.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "forma_pago": {
+            "valor": "Suministro: contra factura conformada y acta de recepción; soporte y mantenimiento: al término de cada periodo anual",
+            "cita": "El pago del precio correspondiente al servicio de soporte y mantenimiento anual\nse abonará al término de cada período.",
+            "documento": "PCAP",
+            "pagina": 20
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Menor oferta económica sobre el presupuesto base de licitación (criterio único)",
+              "tipo": "automatico",
+              "puntos": 100.0,
+              "como_se_calcula": "Pt=(Ofx/Oft) x Pmax; Pt puntuación, Ofx oferta más baja, Oft oferta valorada, Pmax = 100 puntos. Dos decimales.",
+              "cita": "Pt=(Ofx/Oft) x Pmax.",
+              "documento": "PCAP",
+              "pagina": 11
+            }
+          ],
+          "formula_precio": {
+            "valor": "Pt=(Ofx/Oft) x Pmax.",
+            "cita": "Pt=(Ofx/Oft) x Pmax.",
+            "documento": "PCAP",
+            "pagina": 11
+          },
+          "baja_temeraria": {
+            "valor": "De acuerdo con los parámetros\nestablecidos en el artículo 85 del\nRGLCAP.",
+            "cita": "Precio ofertado De acuerdo con los parámetros\nestablecidos en el artículo 85 del\nRGLCAP.",
+            "documento": "PCAP",
+            "pagina": 12
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": "15 días naturales desde el día siguiente a la publicación del anuncio en el perfil de contratante",
+            "cita": "dentro del plazo de quince días naturales contados a partir del día siguiente al de\npublicación del anuncio de licitación en el perfil de contratante",
+            "documento": "PCAP",
+            "pagina": 8
+          },
+          "donde_presentar": {
+            "valor": "Exclusivamente de forma electrónica con la Herramienta de Preparación y Presentación de Ofertas de la Plataforma de Contratación del Sector Público",
+            "cita": "herramienta de preparación y presentación de ofertas de la Plataforma de Contratación\ndel Sector Público. (https://contrataciondelestado.es).",
+            "documento": "PCAP",
+            "pagina": 8
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de tres suscripciones de software Autodesk AEC Collection durante tres años, con instalación y soporte técnico (CPV 48321000)."
+        },
+        "observaciones": "El PCAP justifica el precio como criterio único y menciona por error «tres licencias de Autodesk AutoCAD» en lugar de AEC Collection. La hora límite no figura en el pliego (XML: 09/12/2026 23:59). Tramitación anticipada para 2027."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1151,6 +2183,7 @@
         "48218000"
       ],
       "fin_plazo_xml": "2026-12-16T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación Pública en Euskadi",
       "duracion_xml": "3 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1173,8 +2206,122 @@
           "url": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=13999435&R01HNoPortal=true"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro de la renovación del soporte y mantenimiento de 10 licencias perpetuas de CA-PLEX (entorno de desarrollo de aplicaciones) para el Ayuntamiento de Vitoria-Gasteiz durante 36 meses (2027-2029), con pago anual. Se valoran, además del precio, la experiencia de más de 5 años y las consultas fuera del soporte oficial.",
+          "objeto": {
+            "valor": "Renovación del soporte y mantenimiento de 10 licencias perpetuas CA-PLEX",
+            "cita": "Objeto del contrato : RENOVACIÓN SOPORTE Y MANTENIMIENTO DE 10 LICENCIAS PERPETUAS CA-PLEX",
+            "documento": "PCAP",
+            "pagina": 5
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 44628.09,
+            "cita": "Tipo de licitación: 44.628,09 €",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "importe_con_iva": {
+            "valor": 54000.0,
+            "cita": "TOTAL: 54.000,00 €",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "valor_estimado": {
+            "valor": 44628.08,
+            "cita": "TOTAL: 44.628,08 €",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "duracion": {
+            "valor": "36 meses, del 1 de enero de 2027 al 31 de diciembre de 2029",
+            "cita": "Plazos de ejecución y plazos parciales: 36 meses desde el 1 de enero de 2027 al 31 de diciembre de 2029.",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "prorrogas": {
+            "valor": "No",
+            "cita": "Prórrogas: No.",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "forma_pago": {
+            "valor": "Pago anual, sin abonos a cuenta; factura electrónica (www.vitoria-gasteiz.org/facturas)",
+            "cita": "Periodicidad del pago: Pago anual",
+            "documento": "PCAP",
+            "pagina": 8
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Oferta económica",
+              "tipo": "automatico",
+              "puntos": 75.0,
+              "como_se_calcula": "Puntuación oferta = puntuación máxima x (Baja oferta / Baja máxima); si la mayor baja admitida es inferior al 10 %, la baja máxima se fija en 10 %.",
+              "cita": "Puntuación oferta = puntuación máxima x (Baja oferta / Baja máxima)",
+              "documento": "PCAP",
+              "pagina": 11
+            },
+            {
+              "lote": null,
+              "criterio": "Mejoras: experiencia superior a 5 años",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "2 puntos por año de experiencia que supere los 5 años (sin fracciones).",
+              "cita": "2.1. 2 puntos por año de experiencia que supere los 5 años (no se admiten fracciones de año)",
+              "documento": "PCAP",
+              "pagina": 11
+            },
+            {
+              "lote": null,
+              "criterio": "Mejoras: consultas fuera del soporte oficial",
+              "tipo": "automatico",
+              "puntos": 15.0,
+              "como_se_calcula": "0,5 puntos por cada consulta que pueda realizarse fuera del soporte oficial durante el contrato.",
+              "cita": "2.2. 0,5 puntos por cada consulta que pueda realizarse fuera del soporte oficial durante el periodo de",
+              "documento": "PCAP",
+              "pagina": 11
+            }
+          ],
+          "formula_precio": {
+            "valor": "Puntuación oferta = puntuación máxima x (Baja oferta / Baja máxima)",
+            "cita": "Puntuación oferta = puntuación máxima x (Baja oferta / Baja máxima)",
+            "documento": "PCAP",
+            "pagina": 11
+          },
+          "baja_temeraria": {
+            "valor": "en aplicación de los criterios objetivos establecidos en el artículo 85 del RGLCSP",
+            "cita": "desproporcionada, en aplicación de los criterios objetivos establecidos en el artículo 85 del RGLCSP.",
+            "documento": "PCAP",
+            "pagina": 13
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Renovación del soporte y mantenimiento de 10 licencias perpetuas del software de desarrollo CA-PLEX (CPV 48218000)."
+        },
+        "observaciones": "Pliego bilingüe (euskera y castellano). Procedimiento abierto supersimplificado. El pliego da 44.628,09 € como tipo de licitación y 44.628,08 € como total del valor estimado (diferencia de redondeo). La fecha de cierre y el lugar de presentación se remiten al anuncio en la Plataforma de Contratación del Sector Público (XML: 16/12/2026 14:00)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1200,6 +2347,7 @@
         "50323000"
       ],
       "fin_plazo_xml": "2026-12-10T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación Pública en Euskadi",
       "duracion_xml": "1 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1208,7 +2356,21 @@
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 45.700,00 € < 70.000,00 €",
         "palabra clave TI sin CPV TI (ca: aplicacio, es: aplicacion, es: aplicaciones, es: informatic, gl: aplicacion)",
-        "modo sin IA: dudosa incluida por principio V"
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software."
       ],
       "criterios_xml": [],
       "documentos": [
@@ -1223,11 +2385,115 @@
           "url": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=13999561&R01HNoPortal=true"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Mantenimiento durante 2027 de equipos y aplicaciones informáticas del Parlamento Vasco en cuatro lotes: lote 1 Huawei (3.700 €), lote 2 librerías de cintas (12.000 €), lote 3 telefonía Mitel (17.000 €) y lote 4 HPE SimpliVity (13.000 €), importes sin IVA. Sin prórroga y con pago semestral.",
+          "objeto": {
+            "valor": "Mantenimiento de equipos y aplicaciones informáticas (4 lotes: Huawei, librerías de cintas, Mitel y HPE SimpliVity)",
+            "cita": "1.1.- Definición: MANTENIMIENTO DE EQUIPOS Y APLICACIONES INFORMÁTICAS",
+            "documento": "PCAP",
+            "pagina": 5
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 45700.0,
+            "cita": "TOTAL 45.700 € 9.597 € 55.297 €",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "importe_con_iva": {
+            "valor": 55297.0,
+            "cita": "3.1.- El presupuesto base de licitación del contrato es de 55.297 euros, incluido el 21 % de IVA.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "valor_estimado": {
+            "valor": 45700.0,
+            "cita": "4.1.- El valor estimado del contrato es de 45.700 euros.",
+            "documento": "PCAP",
+            "pagina": 5
+          },
+          "duracion": {
+            "valor": "1 año desde el 1 de enero de 2027",
+            "cita": "6.1.- Duración total o plazo de ejecución total o fecha límite: 1 año",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "prorrogas": {
+            "valor": "No",
+            "cita": "6.4.- Prórroga del contrato: no",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "forma_pago": {
+            "valor": "Pagos parciales semestrales (precio a tanto alzado)",
+            "cita": "5.2.- Modalidad de pago del precio: pagos parciales que se efectuarán con la siguiente periodicidad: SEMESTRAL.",
+            "documento": "PCAP",
+            "pagina": 6
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Calidad técnica de la oferta",
+              "tipo": "juicio_valor",
+              "puntos": 25.0,
+              "como_se_calcula": "5 puntos por cada apartado presente y detallado: índice, versión, autor y contacto; equipamiento a mantener; alcance del servicio; procedimiento de escalado de incidencias; medios humanos y técnicos y certificaciones.",
+              "cita": " Criterio: Calidad técnica de la oferta.\nPonderación: 25 puntos.",
+              "documento": "PCAP",
+              "pagina": 12
+            },
+            {
+              "lote": null,
+              "criterio": "Oferta económica",
+              "tipo": "automatico",
+              "puntos": 75.0,
+              "como_se_calcula": "((POE / POV)×75); POE precio de la oferta más económica, POV precio de la oferta valorada.",
+              "cita": "Fórmula: ((POE / POV)×75)",
+              "documento": "PCAP",
+              "pagina": 12
+            }
+          ],
+          "formula_precio": {
+            "valor": "((POE / POV)×75)",
+            "cita": "Fórmula: ((POE / POV)×75)",
+            "documento": "PCAP",
+            "pagina": 12
+          },
+          "baja_temeraria": {
+            "valor": "Aquellas que no garanticen las condiciones salariales del personal.",
+            "cita": "Parámetros objetivos que permiten apreciar su carácter anormal: Aquellas que no garanticen las condiciones\nsalariales del personal.",
+            "documento": "PCAP",
+            "pagina": 13
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          }
+        },
+        "es_ti": {
+          "valor": false,
+          "motivo": "Leído el pliego, es mantenimiento de equipamiento (Huawei, librerías de cintas, telefonía Mitel e infraestructura hiperconvergente HPE SimpliVity) y de su software asociado: mantenimiento de hardware y telecomunicaciones, no desarrollo web, software ni IA."
+        },
+        "observaciones": "Clasificada como dudosa por el título («aplicaciones informáticas»); el pliego muestra que el objeto es mantenimiento de equipamiento y telecomunicaciones (CPV 50323000, 50324000 y 72267100). Tramitación anticipada. La fecha de cierre consta en el anuncio (XML: 10/12/2026 14:00). Para la anormalidad en cuanto al precio el pliego indica «no procede»; solo aplica a la oferta en su conjunto."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
-      "excluida_por_pliego": false
+      "excluida_por_pliego": true
     },
     {
       "id": 15063,
@@ -1250,6 +2516,7 @@
         "48331000"
       ],
       "fin_plazo_xml": "2026-12-02T14:00:00+01:00",
+      "donde_presentar_xml": "Presentación manual y electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "4 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1272,8 +2539,152 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302833708/F0D0A561A41B7722591273E3D01DBEE3"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Suministro durante 4 años (2027-2030) de la plataforma GLPI en modalidad SaaS, con suscripción de licencias, mantenimiento y soporte, para la Diputació de Tarragona y los consejos comarcales del Camp de Tarragona, Terres de l'Ebre y Baix Penedès. Se valoran mejoras de disponibilidad, mantenimiento, copias de seguridad, plugins con IA (clasificación de tickets, chatbot, mantenimiento predictivo), integración con SITMUN y movilidad.",
+          "objeto": {
+            "valor": "Suministro de la plataforma GLPI en modalidad SaaS con licencias, mantenimiento y soporte",
+            "cita": "L’objecte d’aquest contracte és el subministrament de la plataforma GLPI en modalitat SaaS",
+            "documento": "PCAP",
+            "pagina": 1
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 57600.0,
+            "cita": "57.600,00 € 12.096,00 € 69.696,00 €",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "importe_con_iva": {
+            "valor": 69696.0,
+            "cita": "57.600,00 € 12.096,00 € 69.696,00 €",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "valor_estimado": {
+            "valor": 59904.0,
+            "cita": "VALOR ESTIMAT DEL CONTRACTE 59.904,00 €",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "duracion": {
+            "valor": "4 años, con inicio previsto el 1 de enero de 2027",
+            "cita": "L. TERMINI EXECUCIÓ\n4 anys",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "prorrogas": {
+            "valor": "No",
+            "cita": "Import de les prorrogues ------------",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "forma_pago": {
+            "valor": "Pagos anuales al inicio de cada suscripción (2027, 2028, 2029 y 2030), una vez activada y comprobada por la Diputació",
+            "cita": "Pel que fa a les subscripcions dels productes en modalitat Cloud, es\nrealitzaran pagaments anuals un cop aquestes s’activin",
+            "documento": "PCAP",
+            "pagina": 5
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Oferta económica",
+              "tipo": "automatico",
+              "puntos": 20.0,
+              "como_se_calcula": "Máxima puntuación (20) a la mayor baja sobre el importe base de licitación, sin IVA; fórmula P = [1−( )×( )]×P (los términos de la fracción no se extraen del PDF).",
+              "cita": "1 - CRITERI: Oferta econòmica, fins a 20 punts",
+              "documento": "PCAP",
+              "pagina": 41
+            },
+            {
+              "lote": null,
+              "criterio": "Mejora de la disponibilidad de la plataforma (sobre el 99,00 %)",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "Certificado del proveedor de nube: 99,01-99,49 % 2 puntos; 99,50-99,74 % 5 puntos; ≥ 99,75 % 10 puntos.",
+              "cita": "2.1.Millora de la disponibilitat de la plataforma",
+              "documento": "PCAP",
+              "pagina": 41
+            },
+            {
+              "lote": null,
+              "criterio": "Mejoras de mantenimiento",
+              "tipo": "automatico",
+              "puntos": 15.0,
+              "como_se_calcula": "Hasta 5 puntos por apartado (opciones A 2, B 3,5, C 5): ampliación del horario de soporte, paradas de mantenimiento en franjas de menor impacto y política de copias de seguridad.",
+              "cita": "2.2.Millores de manteniment",
+              "documento": "PCAP",
+              "pagina": 41
+            },
+            {
+              "lote": null,
+              "criterio": "Plugins adicionales (control remoto e IA)",
+              "tipo": "automatico",
+              "puntos": 30.0,
+              "como_se_calcula": "Control remoto integrado en GLPI 10; IA de clasificación y enrutado de tickets 10; asistente virtual de IA generativa 5; mantenimiento predictivo de activos 5.",
+              "cita": "2.3.Plugins addicionals subministrats",
+              "documento": "PCAP",
+              "pagina": 42
+            },
+            {
+              "lote": null,
+              "criterio": "Explotación de datos e integración con herramientas de la Diputació",
+              "tipo": "automatico",
+              "puntos": 15.0,
+              "como_se_calcula": "Analítica integrada 10; integración con SITMUN 5.",
+              "cita": "2.4.Explotació de dades i integració amb eines de Diputació",
+              "documento": "PCAP",
+              "pagina": 43
+            },
+            {
+              "lote": null,
+              "criterio": "Integración avanzada y accesibilidad en dispositivos móviles",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "Notificaciones push en tiempo real 7; gestión documental integrada en movilidad 3.",
+              "cita": "2.5.Integració avançada i accessibilitat en dispositius mòbils",
+              "documento": "PCAP",
+              "pagina": 43
+            }
+          ],
+          "formula_precio": {
+            "valor": "P = [1−( )×( )]×P",
+            "cita": "P = [1−( )×( )]×P",
+            "documento": "PCAP",
+            "pagina": 41
+          },
+          "baja_temeraria": {
+            "valor": "Si concorren tres o més empreses licitadores, es considera oferta anormal la que compleixi un dels dos criteris següents: Quan no hi ha cap puntuació per sota del 90% de la mitjana aritmètica de totes les puntuacions: que la puntuació de la oferta sigui superior en més d’un 10% a la mitjana aritmètica de totes les puntuacions.",
+            "cita": "• Si concorren tres o més empreses licitadores, es considera oferta anormal la que compleixi un\ndels dos criteris següents:",
+            "documento": "PCAP",
+            "pagina": 44
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "donde_presentar": {
+            "valor": "Plataforma de contractació electrònica de la Diputació de Tarragona (registro de licitadores y software de sobres electrónicos)",
+            "cita": "Registre de licitadors de la Plataforma de contractació electrònica de la Diputació i que s'hagin\ndescarregat el programari de presentació de sobres electrònics",
+            "documento": "PCAP",
+            "pagina": 13
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro de la plataforma GLPI (gestión de helpdesk e inventario TI) en modalidad SaaS con licencias, mantenimiento y soporte; valora además módulos de IA."
+        },
+        "observaciones": "Pliego en catalán. La fórmula del precio está maquetada como fórmula matemática y el texto extraído pierde la fracción («P = [1−( )×( )]×P»); probablemente la de la Directriu 1/2020. La anormalidad se mide por puntuación total: con un licitador, puntuación no económica > 80 %; con dos, > 20 % sobre la más baja; con tres o más, > 10 % sobre la media (con exclusión de las inferiores al 90 %). La fecha de cierre se remite al anuncio (XML: 02/12/2026 14:00)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1299,6 +2710,7 @@
         "72220000"
       ],
       "fin_plazo_xml": "2026-12-28T12:00:00+01:00",
+      "donde_presentar_xml": "Presentación manual y electrónica en Plataforma de Serveis de Contractació Pública (Generalitat de Catalunya)",
       "duracion_xml": "1 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1321,8 +2733,162 @@
           "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302826013/5B3033364B2C3E6B5036D7301CFB97A9"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Servicio de oficina técnica especializada para planificar, coordinar y hacer seguimiento de los proyectos web del Institut de Cultura de Barcelona y aportar análisis y soporte técnico en la definición y validación de soluciones digitales, sin desarrollos directos. Se paga por horas: ingeniero sénior/coordinador (545 h/año, máx. 66,44 €/h) e ingeniero júnior (800 h/año, máx. 27,18 €/h).",
+          "objeto": {
+            "valor": "Oficina técnica de soporte a la planificación, coordinación y seguimiento de los proyectos web del ICUB",
+            "cita": "Prescripcions Tècniques (d’ara endavant, PPT). Les prestacions consisteixen en el servei\nd’oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment\ndels projectes web impulsats per l’Institut de Cultura de Barcelona (ICUB)",
+            "documento": "PCAP",
+            "pagina": 3
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 57953.8,
+            "cita": "• 57.953,80 euros, pressupost net",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "importe_con_iva": {
+            "valor": 70124.1,
+            "cita": "és de 70.124,10 euros (IVA inclòs), amb el desglossament següent:",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "valor_estimado": {
+            "valor": 278178.24,
+            "cita": "El VEC és de 278.178,24 euros (IVA exclòs).",
+            "documento": "PCAP",
+            "pagina": 6
+          },
+          "duracion": {
+            "valor": "1 año desde el 1 de enero de 2027 (o desde el acta de inicio, si es posterior)",
+            "cita": "3.1. La durada del contracte serà d’1 any comptador a partir del dia 1 de gener de 2027 o del\ndia indicat a l’acta d’inici, si és posterior.",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "prorrogas": {
+            "valor": "Hasta 3 años adicionales",
+            "cita": "Es preveu la possibilitat de prorrogar el contracte fins a 3 anys addicionals.",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "forma_pago": {
+            "valor": "Factura electrónica mensual de las prestaciones ejecutadas, revisada y conformada por el ICUB",
+            "cita": "17.4. La contractista ha de presentar la factura electrònica corresponent a les prestacions\nexecutades en el període d’un mes.",
+            "documento": "PCAP",
+            "pagina": 28
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "B1. Propuesta metodológica y de organización del servicio",
+              "tipo": "juicio_valor",
+              "puntos": 15.0,
+              "como_se_calcula": "Juicio de valor (cláusula 10.3).",
+              "cita": "Criteri B1. Proposta metodològica i d’organització del servei. (fins a 15 punts).",
+              "documento": "PCAP",
+              "pagina": 17
+            },
+            {
+              "lote": null,
+              "criterio": "B2. Propuesta de coordinación y gobernanza del servicio",
+              "tipo": "juicio_valor",
+              "puntos": 15.0,
+              "como_se_calcula": "Juicio de valor (cláusula 10.3).",
+              "cita": "Criteri B2. Proposta de coordinació i governança del servei. (fins a 15 punts).",
+              "documento": "PCAP",
+              "pagina": 17
+            },
+            {
+              "lote": null,
+              "criterio": "B3. Propuesta técnica en definición de soluciones digitales",
+              "tipo": "juicio_valor",
+              "puntos": 15.0,
+              "como_se_calcula": "Juicio de valor (cláusula 10.3).",
+              "cita": "Criteri B3. Proposta tècnica en definició de solucions digitals. (fins a 15 punts).",
+              "documento": "PCAP",
+              "pagina": 17
+            },
+            {
+              "lote": null,
+              "criterio": "C1. Oferta económica (precios unitarios)",
+              "tipo": "automatico",
+              "puntos": 25.0,
+              "como_se_calcula": "Máxima puntuación al precio unitario más bajo admisible y el resto según la fórmula de la Instrucción de la Gerencia Municipal (Decreto de Alcaldía de 22/6/2017): 15 puntos el precio/hora de ingeniero sénior (máx. 66,44 €/h) y 10 puntos el de ingeniero júnior (máx. 27,18 €/h).",
+              "cita": "S’atorgarà la màxima puntuació per cada preu unitari a l’empresa licitadora que formuli el preu\nunitari més baix que sigui admissible",
+              "documento": "PCAP",
+              "pagina": 21
+            },
+            {
+              "lote": null,
+              "criterio": "C2. Mejora en los mecanismos de seguimiento de los proyectos",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "Sistema de indicadores avanzado (KPI, cuadros de mando): 5 puntos; monitorización y actualización automatizada del estado de los proyectos: 5 puntos.",
+              "cita": "Criteri C2. Millora en els mecanismes de seguiment dels projectes (fins a 10 punts).",
+              "documento": "PCAP",
+              "pagina": 17
+            },
+            {
+              "lote": null,
+              "criterio": "C3. Mejora en la periodicidad y detalle del reporting",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "Compromisos adicionales de reporting (cláusula 10.4.3).",
+              "cita": "Criteri C3. Millora en la periodicitat i detall del reporting (fins a 10 punts)",
+              "documento": "PCAP",
+              "pagina": 17
+            },
+            {
+              "lote": null,
+              "criterio": "C4. Mejora en la gestión de riesgos e incidencias",
+              "tipo": "automatico",
+              "puntos": 10.0,
+              "como_se_calcula": "Compromisos adicionales de gestión de riesgos e incidencias (cláusula 10.4.4).",
+              "cita": "Criteri C4. Millora en la gestió de riscos i incidències (fins a 10 punts).",
+              "documento": "PCAP",
+              "pagina": 17
+            }
+          ],
+          "formula_precio": {
+            "valor": null,
+            "cita": null,
+            "documento": null,
+            "pagina": null
+          },
+          "baja_temeraria": {
+            "valor": "Es defineixen els límits per a la consideració d’ofertes presumptament anormals o desproporcionades aquelles que presentin un diferencial de 10% per sota de la mitjana aritmètica de les ofertes presentades i, en cas de tractar-se d’un únic licitador, aquelles que representin una baixada de preu superior al 20% respecte del pressupost net de licitació.",
+            "cita": "desproporcionades aquelles que presentin un diferencial de 10% per sota de la mitjana\naritmètica de les ofertes presentades",
+            "documento": "PCAP",
+            "pagina": 23
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": "A las 12:00 del último día del plazo que fija el anuncio",
+            "cita": "El límit horari per presentar les ofertes és les 12:00 hores del darrer\ndia establert com a data final del termini.",
+            "documento": "PCAP",
+            "pagina": 14
+          },
+          "donde_presentar": {
+            "valor": "Solo por medios electrónicos (presentación telemática de ofertas)",
+            "cita": "en aquesta licitació serà obligatori l’ús de mitjans electrònics, informàtics o\ntelemàtics per desenvolupar totes les fases del procediment de contractació",
+            "documento": "PCAP",
+            "pagina": 13
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Oficina técnica para planificar, coordinar y hacer seguimiento de los proyectos web del ICUB y dar soporte técnico en la definición de soluciones tecnológicas digitales."
+        },
+        "observaciones": "Pliego en catalán. Contrato sujeto a regulación armonizada (VEC 278.178,24 € con prórrogas y modificaciones). La fórmula de reparto de puntos del precio se cita por referencia a una Instrucción municipal y no aparece en el texto extraído. La fecha final del plazo está en el anuncio (XML: 28/12/2026 12:00), con plazo mínimo de 30 días desde el envío al DOUE."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1350,6 +2916,7 @@
         "48000000"
       ],
       "fin_plazo_xml": "2026-12-09T23:59:00+01:00",
+      "donde_presentar_xml": "Presentación electrónica en Plataforma de Contratación del Sector Público (PLACSP)",
       "duracion_xml": "3 ANN",
       "prorroga_xml": null,
       "por_lote": false,
@@ -1429,8 +2996,112 @@
           "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-b9559233-0c00-4ce1-bf45-7de4c5d5cbac"
         }
       ],
-      "extraccion": null,
-      "modelo_extraccion": null,
+      "extraccion": {
+        "que_piden": {
+          "resumen": "Contrato mixto de suministro, en modalidad SaaS, de la aplicación de recursos humanos y nóminas A3INNUVA (Wolters Kluwer) y su servicio de mantenimiento y soporte para Calvià 2000 durante 3 años. Se exige ser Partner Gold de Wolters Kluwer para A3INNUVA, y el equipo de soporte debe superar una demostración práctica grabada sobre la aplicación.",
+          "objeto": {
+            "valor": "Suministro en modalidad SaaS de la aplicación de RRHH y nóminas A3INNUVA y servicio de mantenimiento",
+            "cita": "La demostración deberá realizarse sobre la aplicación A3INNUVA, utilizando un entorno de pruebas",
+            "documento": "PCAP",
+            "pagina": 12
+          }
+        },
+        "cuanto_pagan": {
+          "importe_sin_iva": {
+            "valor": 60450.0,
+            "cita": "60.450,00 €",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "importe_con_iva": {
+            "valor": 73144.5,
+            "cita": "Total: 73.144,50 Total:",
+            "documento": "PCAP",
+            "pagina": 2
+          },
+          "valor_estimado": {
+            "valor": 60450.0,
+            "cita": "60.450,00 €(Contrato inicial 3 años)",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "duracion": {
+            "valor": "3 años desde la formalización",
+            "cita": "Duración del contrato: Será de 3 años desde la formalización del contrato.",
+            "documento": "PCAP",
+            "pagina": 3
+          },
+          "prorrogas": {
+            "valor": "No se admite prórroga",
+            "cita": "Admisión de prórroga del contrato\n☐SI\n☒NO",
+            "documento": "PCAP",
+            "pagina": 4
+          },
+          "forma_pago": {
+            "valor": "Factura mensual (facturas@calvia2000.es); aprobación de la conformidad en 30 días desde la entrega y pago en 30 días desde la aprobación",
+            "cita": "CALVIÀ 2000 abonará el precio comprometido por medio de contrato, en el plazo máximo de treinta\ndías (30) siguientes a la fecha de APROBACIÓN de los documentos de conformidad",
+            "documento": "PCAP",
+            "pagina": 8
+          }
+        },
+        "baremo": {
+          "criterios": [
+            {
+              "lote": null,
+              "criterio": "Valoración económica",
+              "tipo": "automatico",
+              "puntos": 80.0,
+              "como_se_calcula": "(OfM / OfP) x PUN; PUN puntos del criterio precio, OfM importe de la oferta menor válida, OfP importe de la oferta del licitador.",
+              "cita": "(OfM / OfP) x PUN",
+              "documento": "PCAP",
+              "pagina": 12
+            },
+            {
+              "lote": null,
+              "criterio": "Demostración práctica de la capacidad técnica y funcional del equipo (juicios de valor)",
+              "tipo": "juicio_valor",
+              "puntos": 20.0,
+              "como_se_calcula": "Demostración grabada sobre A3INNUVA con datos ficticios; se puntúan subcriterios como el conocimiento funcional de la aplicación (hasta 4 puntos) con escala excelente 100 %, buena 75 %, etc.",
+              "cita": "2. Criterios evaluables mediante juicios de valor (hasta 20 puntos).",
+              "documento": "PCAP",
+              "pagina": 12
+            }
+          ],
+          "formula_precio": {
+            "valor": "(OfM / OfP) x PUN",
+            "cita": "(OfM / OfP) x PUN",
+            "documento": "PCAP",
+            "pagina": 12
+          },
+          "baja_temeraria": {
+            "valor": "Los indicados reglamentariamente",
+            "cita": "K. PARÁMETROS OBJETIVOS PARA IDENTIFICAR OFERTAS ANORMALMENTE BAJAS (art. 149",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "total_puntos": 100.0
+        },
+        "cierre": {
+          "fecha_hora": {
+            "valor": "15 días naturales desde el día siguiente a la publicación en el perfil del contratante, hasta las 23:59",
+            "cita": "Hora límite: 23:59 h",
+            "documento": "PCAP",
+            "pagina": 7
+          },
+          "donde_presentar": {
+            "valor": "Licitación electrónica a través de la Plataforma de Contratación del Sector Público",
+            "cita": "☒Licitación electrónica",
+            "documento": "PCAP",
+            "pagina": 6
+          }
+        },
+        "es_ti": {
+          "valor": true,
+          "motivo": "Suministro en modalidad SaaS de la aplicación de gestión de recursos humanos y nóminas A3INNUVA con servicio de mantenimiento (CPV 48450000, 48000000)."
+        },
+        "observaciones": "La baja temeraria remite a los parámetros reglamentarios (art. 85 RGLCAP). El plazo es de 15 días naturales desde la publicación en el perfil del contratante (XML: 09/12/2026 23:59). Anualidades sin IVA: 22.150 € (2027), 19.150 € (2028) y 19.150 € (2029)."
+      },
+      "modelo_extraccion": "claude-code (agente)",
       "no_verificado": [],
       "discrepancias": [],
       "excluida_por_pliego": false
@@ -1660,6 +3331,40 @@
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 59.497,89 € < 70.000,00 €",
         "CPV de hardware (32000000, 32321200) sin palabra clave TI"
+      ]
+    },
+    {
+      "id": 5106,
+      "expediente": "34/2026",
+      "organo": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
+      "titulo": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut\r\nSocioeducatiu s´Estel.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+      "importe_sin_iva": 31405.69,
+      "cpv": [
+        "30000000",
+        "32300000",
+        "39700000",
+        "39710000"
+      ],
+      "motivo_descarte": [
+        "anuncio de licitación (DOC_CN) del 24/11/2026",
+        "presupuesto base sin IVA 31.405,69 € < 70.000,00 €",
+        "CPV de hardware (30000000, 32300000) con palabra clave TI (es: informatic)",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software."
       ]
     },
     {
@@ -2046,6 +3751,37 @@
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 605.801,22 € ≥ 70.000,00 €",
         "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+      ]
+    },
+    {
+      "id": 6428,
+      "expediente": "2026/EA15/00002788",
+      "organo": "Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire",
+      "titulo": "EA0414 Asistencia técnica de apoyo logístico y distribución de material informático del ejército del aire y del espacio",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aK%2FzedsGRelrSd8H4b2soA%3D%3D",
+      "importe_sin_iva": 16800.0,
+      "cpv": [
+        "63100000"
+      ],
+      "motivo_descarte": [
+        "anuncio de licitación (DOC_CN) del 24/11/2026",
+        "presupuesto base sin IVA 16.800,00 € < 70.000,00 €",
+        "palabra clave TI sin CPV TI (es: informatic)",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA."
       ]
     },
     {

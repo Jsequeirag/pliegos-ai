@@ -47,7 +47,7 @@
 - **Fórmula de precio** (literal): {{ e.baremo.formula_precio.valor or "—" }}{% if e.baremo.formula_precio.pagina %} — {{ e.baremo.formula_precio.documento }} p. {{ e.baremo.formula_precio.pagina }}{% endif %}
 - **Baja temeraria** (literal): {{ e.baremo.baja_temeraria.valor or "—" }}{% if e.baremo.baja_temeraria.pagina %} — {{ e.baremo.baja_temeraria.documento }} p. {{ e.baremo.baja_temeraria.pagina }}{% endif %}
 
-**Cierre.** {{ e.cierre.fecha_hora.valor or cierre(f) }} · Dónde: {{ e.cierre.donde_presentar.valor or "—" }}
+**Cierre.** {{ e.cierre.fecha_hora.valor or (cierre(f) ~ " (anuncio)") }} · Dónde: {{ e.cierre.donde_presentar.valor or ((f.donde_presentar_xml ~ " (anuncio)") if f.donde_presentar_xml else "—") }}
 {% if f.no_verificado %}
 > ⚠ No verificado: {{ f.no_verificado | join(", ") }}
 {% endif %}{% for d in f.discrepancias %}

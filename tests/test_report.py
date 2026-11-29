@@ -50,7 +50,7 @@ def test_excel_hojas_y_columnas(resultado: ResultadoDia, tmp_path: Path) -> None
     assert fila["forma_pago"] == "No verificado" and fila["no_verificado"] == "cuanto_pagan.forma_pago"
     fila2 = {k: c.value for k, c in zip(excel.COLUMNAS_RESUMEN, resumen[3], strict=True)}
     assert fila2["que_piden"] == excel.PENDIENTE  # sin pliegos leídos
-    assert fila2["duracion"] == "36 MON"  # respaldo del XML
+    assert fila2["duracion"] == "36 MON (anuncio)"  # respaldo del XML, marcado
 
 
 def test_excel_baremos_descartes_y_supuestos(resultado: ResultadoDia, tmp_path: Path) -> None:

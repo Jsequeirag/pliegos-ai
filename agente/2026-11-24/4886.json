@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": true, "motivo": "Suministro mixto: equipamiento informático (lotes 1-3 y 5-7) y una licencia de software AutoCAD LT (lote 4, 1.500 € sin IVA). Se mantiene por el lote de software (principio de recall); el grueso del importe es hardware."},
+  "que_piden": {
+    "resumen": "Suministro para SILME, S.A. (Menorca) en 7 lotes a precios unitarios máximos: 8 portátiles de gama alta, 2 ordenadores de gama media, 1 monitor, 1 licencia AutoCAD LT, 1 puntero inalámbrico, 5 mochillas y 1 punto de acceso wifi. Entrega en 14 días naturales; la licencia se entrega por correo electrónico.",
+    "objeto": {"valor": "Suministro de equipamiento informático y una licencia de software AutoCAD LT (7 lotes)", "cita": "Llicència de programari\n4 AutoCAD LT 1 1.500,00 €", "documento": "PCAP", "pagina": 4}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 15185.56, "cita": "TOTAL 15.185,56 € 3.188,97 € 18.374,53 €", "documento": "PCAP", "pagina": 3},
+    "importe_con_iva": {"valor": 18374.53, "cita": "TOTAL 15.185,56 € 3.188,97 € 18.374,53 €", "documento": "PCAP", "pagina": 3},
+    "valor_estimado": {"valor": 15185.56, "cita": "3.2 Valor estimat QUINZE MIL CENT VUITANTA-CINC EUROS AMB CINQUANTA-SIS\nCÈNTIMS (15.185,56 €) IVA EXCLÒS", "documento": "PCAP", "pagina": 4},
+    "duracion": {"valor": "Entrega en un máximo de 14 días naturales desde la formalización", "cita": "CATORZE (14) dies naturals des de la data de la\nformalització/acceptació del contracte.", "documento": "PCAP", "pagina": 5},
+    "prorrogas": {"valor": "No", "cita": "4.2 Pròrrogues Es preveu la possibilitat de pròrroga: SÍ ☐ NOX", "documento": "PCAP", "pagina": 5},
+    "forma_pago": {"valor": "Contra factura electrónica por FACe, en un máximo de 30 días naturales desde la entrega de cada lote", "cita": "Termini màxim de trenta (30) dies naturals des de l’entrega del subministrament de cada lot.", "documento": "PCAP", "pagina": 8}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": "1 a 7", "criterio": "Precio sin IVA (criterio único)", "tipo": "automatico", "puntos": 100, "como_se_calcula": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)", "cita": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)", "documento": "PCAP", "pagina": 6}
+    ],
+    "formula_precio": {"valor": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)", "cita": "Puntuació = 100 × (preu de licitació − oferta del licitador) / (preu de licitació − oferta més baixa)", "documento": "PCAP", "pagina": 6},
+    "baja_temeraria": {"valor": "s’estarà expressament, en funció del nombre d’ofertes presentades, als criteris establerts a l’article 85 del Reial Decret 1098/2001", "cita": "del nombre d’ofertes presentades, als criteris establerts a l’article 85 del Reial Decret 1098/2001", "documento": "PCAP", "pagina": 7},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "donde_presentar": {"valor": "En formato electrónico a través del enlace de la Plataforma de Contratación del Sector Público (sobre único)", "cita": "Les ofertes es presentaran en format electrònic a través de l'enllaç", "documento": "PCAP", "pagina": 6}
+  },
+  "observaciones": "Pliego en catalán. Precios unitarios máximos sin IVA: portátil 1.446,28 €; ordenador 815,00 €; monitor 124,00 €; AutoCAD LT 1.500,00 €. La fecha y hora límite se remiten al anuncio (XML: 09/12/2026 23:59)."
+}

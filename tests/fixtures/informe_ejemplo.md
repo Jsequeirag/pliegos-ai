@@ -59,7 +59,7 @@ Generado el 28/11/2026 12:00 con datos abiertos de PLACSP (sindicación 643 + 10
 - **Fórmula de precio** (literal): Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación. — PCAP p. 8
 - **Baja temeraria** (literal): Cuando, concurriendo un solo licitador, sea inferior al presupuesto máximo de licitación en más de 30 — PCAP p. 9
 
-**Cierre.** 21/12/2026 18:00 · Dónde: —
+**Cierre.** 21/12/2026 18:00 (anuncio) · Dónde: —
 
 > ⚠ No verificado: cuanto_pagan.forma_pago
 

@@ -294,4 +294,10 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   contrato como `response_format` json_schema con `provider.require_parameters: true`, caché de prompts con
   `cache_control` en el system y coste real desde `usage.cost`. Sin dependencias nuevas (`requests`). Diferencias:
   no hay `effort` ni el fallback ante rechazo de Anthropic; un `content_filter`/`refusal` se trata como rechazo.
+- **2026-11-29 · Extracción del 24/11 hecha por Claude Code (decisión de José).** Sin clave de API, el agente lee las
+  páginas que exporta `--paso exportar-agente` (contexto XML + páginas seleccionadas, máx. 12) y escribe
+  `agente/<fecha>/<licitacion_id>.json` (contrato `ExtraccionPliegos`) y `clasificacion.json` (dudosas).
+  `--paso importar-agente` aplica el mismo validador de citas y contraste con el XML que la ruta Sonnet y guarda la
+  extracción con `modelo = "claude-code (agente)"`. Principio II intacto: ningún dato entra sin cita verificada.
+  Además, si el pliego no da el cierre o dónde presentar, se usa el dato del XML marcado «(anuncio)».
 

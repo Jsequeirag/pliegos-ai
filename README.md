@@ -13,21 +13,41 @@ Primer objetivo: el reto de Impulsax para las licitaciones **publicadas el 24/11
 
 | | |
 |---|---|
-| Candidatas revisadas (alguna publicación ese día) | 3.861 |
-| **Licitaciones TI < 70.000 € incluidas** | **20** (16 por reglas + 4 dudosas incluidas por principio V) |
-| Descartes revisables con señal TI | 84 |
+| Candidatas revisadas (alguna publicación ese día) | 3.857 |
+| **Licitaciones TI < 70.000 € incluidas** | **16** |
+| …con los 4 bloques sacados del pliego | 15 (la de AMTEGA tiene los pliegos tras un reCAPTCHA) |
+| Excluidas tras leer el pliego (no son TI) | 2 (S-04790-2026 línea de fibra; 962/2026 mantenimiento de equipos) |
+| Citas del pliego sin verificar | **0** |
+| Descartes revisables con señal TI | 86 |
 | Contratos menores TI publicados ese día (solo se cuentan, S4) | 79 |
-| Pliegos descargados y extraídos | 38 documentos (1 `.doc` antiguo no legible) |
 
 Entregables: [`output/resultado_2026-11-24.xlsx`](output/resultado_2026-11-24.xlsx) (hojas Resumen, Baremos,
 Descartes y Supuestos), [`output/informe_2026-11-24.md`](output/informe_2026-11-24.md) y
 [`output/resultado_2026-11-24.json`](output/resultado_2026-11-24.json). Cómo se revisó la lista:
 [`docs/validacion-2026-11-24.md`](docs/validacion-2026-11-24.md).
 
-> **Estado de la lectura de pliegos.** Esta ejecución se hizo sin clave de la API de Claude (`--sin-ia`): la lista y
-> los datos del XML están completos, pero los 4 bloques sacados de los pliegos aparecen como «pendientes» hasta
-> ejecutar con la clave de OpenRouter (`OPENROUTER_API_KEY`, ver más abajo). El código de extracción, validación de citas y contraste con el
-> XML está implementado y probado con los pliegos reales de una licitación.
+### El reto y cómo se cumple
+
+> Saca todas las licitaciones publicadas el 24 de noviembre de 2026 en España relacionadas con desarrollo web,
+> software e IA, con un importe inferior a 70.000 €. Para cada una: datos básicos (expediente, órgano, título, enlace
+> directo) y 4 bloques de los pliegos: qué piden, cuánto pagan, baremo y cierre.
+
+| Requisito | Cómo se cumple |
+|---|---|
+| Todas las del 24/11 en España | PLACSP (feed 643) + plataformas autonómicas agregadas (1044); regla S1 de fecha de anuncio; descartes con motivo en la hoja Descartes para poder revisar lo que se queda fuera. |
+| Web, software e IA, < 70.000 € | Reglas (CPV + palabras clave en es/ca/eu/gl, importe sin IVA o algún lote < 70.000 €) y clasificación de las dudosas. |
+| Datos básicos y enlace directo | Del XML oficial: expediente, órgano, título y enlace a la ficha de PLACSP. |
+| Qué piden (3-4 líneas) | Resumen del objeto del PPT/PCAP con cita y página. |
+| Cuánto pagan | Sin IVA y con IVA, duración, prórrogas y forma de pago, con cita; se contrasta con el XML. |
+| Baremo | Tabla criterio · puntos · cómo se calcula; **fórmula del precio y baja temeraria copiadas literalmente**. |
+| Cierre | Fecha y hora exactas y dónde se presenta; si el pliego remite al anuncio, se usa el del XML marcado «(anuncio)». |
+
+**Cómo se leyeron los pliegos.** No había clave de API para esta ejecución, así que los 4 bloques los sacó
+**Claude Code** (el agente con el que se construyó el proyecto) leyendo las páginas extraídas de cada pliego
+(`python pipeline.py --fecha 2026-11-24 --paso exportar-agente`). Sus respuestas están en
+[`agente/2026-11-24/`](agente/2026-11-24/) y se importan con `--paso importar-agente`, que pasa **el mismo validador
+de citas** que la extracción con Sonnet: cada dato tiene que aparecer literalmente en la página citada o queda como
+«No verificado». Resultado: 0 citas sin verificar. Con `OPENROUTER_API_KEY` el pipeline hace lo mismo solo.
 
 ## Cómo funciona
 

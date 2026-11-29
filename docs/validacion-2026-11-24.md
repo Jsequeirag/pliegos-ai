@@ -46,8 +46,21 @@ Ejecución local del 28/11/2026 con `python pipeline.py --fecha 2026-11-24 --pas
 4. Casos límite que se mantienen por recall: "Línea Internet Fibra y Firewall" (CPV 48732000, software de seguridad),
    "Subministrament d'equipament informàtic i llicència d'Autocad" (mixto con licencia).
 
+## Lectura de pliegos por el agente (29/11/2026)
+Sin clave de API, Claude Code hizo el papel de Haiku (dudosas) y Sonnet (pliegos) sobre las páginas exportadas con
+`--paso exportar-agente`; `--paso importar-agente` lo valida con el mismo validador de citas.
+- **Dudosas**: 2026/EA15/00002788 (apoyo logístico) y 34/2026 (material informático y electrodomésticos) → descartadas;
+  300/2026/00590 (plataforma de gestión de clubs) y 962/2026 → incluidas.
+- **Excluidas tras leer el pliego**: S-04790-2026 (línea de fibra con firewall, telecom) y 962/2026 (mantenimiento de
+  equipos físicos). Quedan en el resultado marcadas como excluidas, con su motivo.
+- **Resultado**: 16 licitaciones TI; 15 con los 4 bloques del pliego y **0 citas sin verificar**. El validador
+  rechazó en la primera pasada una baja temeraria parafraseada y dos citas del objeto poco literales; se corrigieron
+  con el texto exacto.
+- **PcPG/2026/829652 (AMTEGA)**: los pliegos están en contratosdegalicia.gal tras un reCAPTCHA; no se sortea. Se
+  muestran los datos del anuncio y el enlace para descargarlos a mano.
+- Dos PCAP (6284, 6369) son plantillas genéricas que remiten a anexos no publicados: los campos que no constan quedan
+  vacíos y el cierre sale del anuncio, marcado «(anuncio)».
+
 ## Pendiente
 - **Contraste manual contra el buscador de PLACSP** (fecha de publicación 24/11/2026, CPV 72/48, cualquier tipo de
   contrato): lo hace una persona; anotar aquí las diferencias.
-- **Clasificación con Haiku de las 4 dudosas** (34/2026, 2026/EA15/00002788, 300/2026/00590, 962/2026): requiere
-  `ANTHROPIC_API_KEY` en `.env`; después `python pipeline.py --fecha 2026-11-24 --paso filtrar`.

@@ -189,3 +189,16 @@ def test_informe_runs_no_crea_registros(tmp_path: Path, capsys: pytest.CaptureFi
     assert "Sin ejecuciones" in capsys.readouterr().out
     con = sqlite3.connect(base)
     assert con.execute("SELECT COUNT(*) FROM runs").fetchone()[0] == 0
+
+
+# ── 10. Importes contiguos en una tabla no se funden en un solo número ───────
+
+
+def test_importe_en_fila_de_tabla_con_varias_cifras() -> None:
+    from licitaciones.extract.validator import _numero_en_texto
+
+    fila = "Imports: 14.235,80 2.989,52 17.225,32"  # línea real del PCAP de PR-2027-50
+    assert _numero_en_texto(14235.80, fila)
+    assert _numero_en_texto(17225.32, fila)
+    assert _numero_en_texto(22000.0, "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA")
+    assert not _numero_en_texto(4235.80, fila)  # no casa dentro de 14.235,80

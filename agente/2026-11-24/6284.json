@@ -1,0 +1,26 @@
+{
+  "es_ti": {"valor": true, "motivo": "Suministro de licencia del software Signals ChemDraw University Edition con mantenimiento, soporte y actualizaciones (CPV 48000000)."},
+  "que_piden": {
+    "resumen": "Renovación por un año de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) para la docencia en varios centros de la Universidad de Sevilla, con soporte técnico telefónico y actualización automática de versiones durante la vigencia del contrato. La licencia actual estuvo vigente del 11/11/2025 al 10/11/2026.",
+    "objeto": {"valor": "Suministro de licencia Signals ChemDraw University con mantenimiento y soporte de un año, para docencia", "cita": "El objeto del contrato es el suministro de licencia Signals Chemdraw University con\ncobertura de servicios de mantenimiento y soporte de un año", "documento": "PPT", "pagina": 1}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "importe_con_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "valor_estimado": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "duracion": {"valor": "1 año de mantenimiento y soporte", "cita": "CHEMDRAW UNIVERSITY EDITION MEDIUM (151 a 300\nusuarios) , CON COBERTURA DE MANTENIMIENTO Y SOPORTE\nDE UN AÑO", "documento": "PPT", "pagina": 1},
+    "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "forma_pago": {"valor": "Factura electrónica a través de FACe (destinatario y códigos DIR3 en el Anexo I)", "cita": "El punto general de entradas de facturas electrónicas se realiza a través de FACe.", "documento": "PCAP", "pagina": 1}
+  },
+  "baremo": {
+    "criterios": [],
+    "formula_precio": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "baja_temeraria": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "total_puntos": null
+  },
+  "cierre": {
+    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "donde_presentar": {"valor": null, "cita": null, "documento": null, "pagina": null}
+  },
+  "observaciones": "El PCAP publicado es el pliego tipo de la Universidad de Sevilla y remite al Anexo I (presupuesto, valor estimado, plazos, lugar de presentación) y al Anexo III (criterios de adjudicación y su ponderación), que no forman parte del documento descargado. Datos del XML: 21.098,00 € sin IVA, 25.528,58 € con IVA, cierre 10/12/2026 18:00. Comunicaciones a través de la Plataforma de Contratación del Sector Público."
+}

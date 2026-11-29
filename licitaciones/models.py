@@ -282,6 +282,7 @@ class FichaResultado(Modelo):
     importe_fuente: Literal["presupuesto_sin_iva", "valor_estimado"] | None = None
     cpv: list[str] = Field(default_factory=list)
     fin_plazo_xml: AwareDatetime | None = None
+    donde_presentar_xml: str | None = None  # plataforma oficial y forma de presentación según el anuncio
     duracion_xml: str | None = None
     prorroga_xml: str | None = None
     por_lote: bool = False

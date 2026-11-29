@@ -26,8 +26,13 @@ MEJORES_POR_BLOQUE = 3
 Clave = tuple[str, int]  # (tipo de documento, página)
 
 
-def seleccionar(paginas: Mapping[Clave, str], cfg: Documentos) -> list[Clave]:
-    """Páginas a enviar, en orden de documento y página."""
+def seleccionar(
+    paginas: Mapping[Clave, str],
+    cfg: Documentos,
+    mejores: int = MEJORES_POR_BLOQUE,
+    vecinas: tuple[int, ...] = (-1, 0, 1),
+) -> list[Clave]:
+    """Páginas a enviar, en orden de documento y página (las `mejores` por bloque y sus `vecinas`)."""
     if len(paginas) < cfg.paginas_pliego_corto:
         return sorted(paginas, key=_orden)
 
@@ -39,11 +44,11 @@ def seleccionar(paginas: Mapping[Clave, str], cfg: Documentos) -> list[Clave]:
             ((sum(len(c.findall(t)) for c in compilados), clave) for clave, t in normalizadas.items()),
             key=lambda par: (-par[0], _orden(par[1])),
         )
-        for puntos, clave in puntuadas[:MEJORES_POR_BLOQUE]:
+        for puntos, clave in puntuadas[:mejores]:
             if puntos == 0:
                 break
             tipo, numero = clave
-            elegidas |= {(tipo, n) for n in (numero - 1, numero, numero + 1) if (tipo, n) in paginas}
+            elegidas |= {(tipo, numero + d) for d in vecinas if (tipo, numero + d) in paginas}
     seleccion = sorted(elegidas, key=_orden)
     return seleccion[: cfg.max_paginas_llm]
 

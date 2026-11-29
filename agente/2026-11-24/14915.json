@@ -1,0 +1,105 @@
+{
+  "es_ti": {
+    "valor": false,
+    "motivo": "Leído el pliego, es mantenimiento de equipamiento (Huawei, librerías de cintas, telefonía Mitel e infraestructura hiperconvergente HPE SimpliVity) y de su software asociado: mantenimiento de hardware y telecomunicaciones, no desarrollo web, software ni IA."
+  },
+  "que_piden": {
+    "resumen": "Mantenimiento durante 2027 de equipos y aplicaciones informáticas del Parlamento Vasco en cuatro lotes: lote 1 Huawei (3.700 €), lote 2 librerías de cintas (12.000 €), lote 3 telefonía Mitel (17.000 €) y lote 4 HPE SimpliVity (13.000 €), importes sin IVA. Sin prórroga y con pago semestral.",
+    "objeto": {
+      "valor": "Mantenimiento de equipos y aplicaciones informáticas (4 lotes: Huawei, librerías de cintas, Mitel y HPE SimpliVity)",
+      "cita": "1.1.- Definición: MANTENIMIENTO DE EQUIPOS Y APLICACIONES INFORMÁTICAS",
+      "documento": "PCAP",
+      "pagina": 5
+    }
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {
+      "valor": 45700.0,
+      "cita": "TOTAL 45.700 € 9.597 € 55.297 €",
+      "documento": "PCAP",
+      "pagina": 5
+    },
+    "importe_con_iva": {
+      "valor": 55297.0,
+      "cita": "3.1.- El presupuesto base de licitación del contrato es de 55.297 euros, incluido el 21 % de IVA.",
+      "documento": "PCAP",
+      "pagina": 5
+    },
+    "valor_estimado": {
+      "valor": 45700.0,
+      "cita": "4.1.- El valor estimado del contrato es de 45.700 euros.",
+      "documento": "PCAP",
+      "pagina": 5
+    },
+    "duracion": {
+      "valor": "1 año desde el 1 de enero de 2027",
+      "cita": "6.1.- Duración total o plazo de ejecución total o fecha límite: 1 año",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "prorrogas": {
+      "valor": "No",
+      "cita": "6.4.- Prórroga del contrato: no",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "forma_pago": {
+      "valor": "Pagos parciales semestrales (precio a tanto alzado)",
+      "cita": "5.2.- Modalidad de pago del precio: pagos parciales que se efectuarán con la siguiente periodicidad: SEMESTRAL.",
+      "documento": "PCAP",
+      "pagina": 6
+    }
+  },
+  "baremo": {
+    "criterios": [
+      {
+        "lote": null,
+        "criterio": "Calidad técnica de la oferta",
+        "tipo": "juicio_valor",
+        "puntos": 25,
+        "como_se_calcula": "5 puntos por cada apartado presente y detallado: índice, versión, autor y contacto; equipamiento a mantener; alcance del servicio; procedimiento de escalado de incidencias; medios humanos y técnicos y certificaciones.",
+        "cita": " Criterio: Calidad técnica de la oferta.\nPonderación: 25 puntos.",
+        "documento": "PCAP",
+        "pagina": 12
+      },
+      {
+        "lote": null,
+        "criterio": "Oferta económica",
+        "tipo": "automatico",
+        "puntos": 75,
+        "como_se_calcula": "((POE / POV)×75); POE precio de la oferta más económica, POV precio de la oferta valorada.",
+        "cita": "Fórmula: ((POE / POV)×75)",
+        "documento": "PCAP",
+        "pagina": 12
+      }
+    ],
+    "formula_precio": {
+      "valor": "((POE / POV)×75)",
+      "cita": "Fórmula: ((POE / POV)×75)",
+      "documento": "PCAP",
+      "pagina": 12
+    },
+    "baja_temeraria": {
+      "valor": "Aquellas que no garanticen las condiciones salariales del personal.",
+      "cita": "Parámetros objetivos que permiten apreciar su carácter anormal: Aquellas que no garanticen las condiciones\nsalariales del personal.",
+      "documento": "PCAP",
+      "pagina": 13
+    },
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "donde_presentar": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    }
+  },
+  "observaciones": "Clasificada como dudosa por el título («aplicaciones informáticas»); el pliego muestra que el objeto es mantenimiento de equipamiento y telecomunicaciones (CPV 50323000, 50324000 y 72267100). Tramitación anticipada. La fecha de cierre consta en el anuncio (XML: 10/12/2026 14:00). Para la anormalidad en cuanto al precio el pliego indica «no procede»; solo aplica a la oferta en su conjunto."
+}

@@ -1,0 +1,29 @@
+{
+  "es_ti": {"valor": true, "motivo": "Suministro en modalidad SaaS de la aplicación de gestión de recursos humanos y nóminas A3INNUVA con servicio de mantenimiento (CPV 48450000, 48000000)."},
+  "que_piden": {
+    "resumen": "Contrato mixto de suministro, en modalidad SaaS, de la aplicación de recursos humanos y nóminas A3INNUVA (Wolters Kluwer) y su servicio de mantenimiento y soporte para Calvià 2000 durante 3 años. Se exige ser Partner Gold de Wolters Kluwer para A3INNUVA, y el equipo de soporte debe superar una demostración práctica grabada sobre la aplicación.",
+    "objeto": {"valor": "Suministro en modalidad SaaS de la aplicación de RRHH y nóminas A3INNUVA y servicio de mantenimiento", "cita": "La demostración deberá realizarse sobre la aplicación A3INNUVA, utilizando un entorno de pruebas", "documento": "PCAP", "pagina": 12}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 60450.00, "cita": "60.450,00 €", "documento": "PCAP", "pagina": 2},
+    "importe_con_iva": {"valor": 73144.50, "cita": "Total: 73.144,50 Total:", "documento": "PCAP", "pagina": 2},
+    "valor_estimado": {"valor": 60450.00, "cita": "60.450,00 €(Contrato inicial 3 años)", "documento": "PCAP", "pagina": 3},
+    "duracion": {"valor": "3 años desde la formalización", "cita": "Duración del contrato: Será de 3 años desde la formalización del contrato.", "documento": "PCAP", "pagina": 3},
+    "prorrogas": {"valor": "No se admite prórroga", "cita": "Admisión de prórroga del contrato\n☐SI\n☒NO", "documento": "PCAP", "pagina": 4},
+    "forma_pago": {"valor": "Factura mensual (facturas@calvia2000.es); aprobación de la conformidad en 30 días desde la entrega y pago en 30 días desde la aprobación", "cita": "CALVIÀ 2000 abonará el precio comprometido por medio de contrato, en el plazo máximo de treinta\ndías (30) siguientes a la fecha de APROBACIÓN de los documentos de conformidad", "documento": "PCAP", "pagina": 8}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Valoración económica", "tipo": "automatico", "puntos": 80, "como_se_calcula": "(OfM / OfP) x PUN; PUN puntos del criterio precio, OfM importe de la oferta menor válida, OfP importe de la oferta del licitador.", "cita": "(OfM / OfP) x PUN", "documento": "PCAP", "pagina": 12},
+      {"lote": null, "criterio": "Demostración práctica de la capacidad técnica y funcional del equipo (juicios de valor)", "tipo": "juicio_valor", "puntos": 20, "como_se_calcula": "Demostración grabada sobre A3INNUVA con datos ficticios; se puntúan subcriterios como el conocimiento funcional de la aplicación (hasta 4 puntos) con escala excelente 100 %, buena 75 %, etc.", "cita": "2. Criterios evaluables mediante juicios de valor (hasta 20 puntos).", "documento": "PCAP", "pagina": 12}
+    ],
+    "formula_precio": {"valor": "(OfM / OfP) x PUN", "cita": "(OfM / OfP) x PUN", "documento": "PCAP", "pagina": 12},
+    "baja_temeraria": {"valor": "Los indicados reglamentariamente", "cita": "K. PARÁMETROS OBJETIVOS PARA IDENTIFICAR OFERTAS ANORMALMENTE BAJAS (art. 149", "documento": "PCAP", "pagina": 7},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": "15 días naturales desde el día siguiente a la publicación en el perfil del contratante, hasta las 23:59", "cita": "Hora límite: 23:59 h", "documento": "PCAP", "pagina": 7},
+    "donde_presentar": {"valor": "Licitación electrónica a través de la Plataforma de Contratación del Sector Público", "cita": "☒Licitación electrónica", "documento": "PCAP", "pagina": 6}
+  },
+  "observaciones": "La baja temeraria remite a los parámetros reglamentarios (art. 85 RGLCAP). El plazo es de 15 días naturales desde la publicación en el perfil del contratante (XML: 09/12/2026 23:59). Anualidades sin IVA: 22.150 € (2027), 19.150 € (2028) y 19.150 € (2029)."
+}

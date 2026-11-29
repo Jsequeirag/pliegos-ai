@@ -610,6 +610,18 @@
           "default": null,
           "title": "Fin Plazo Xml"
         },
+        "donde_presentar_xml": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Donde Presentar Xml"
+        },
         "duracion_xml": {
           "anyOf": [
             {
@@ -727,6 +739,7 @@
         "importe_fuente",
         "cpv",
         "fin_plazo_xml",
+        "donde_presentar_xml",
         "duracion_xml",
         "prorroga_xml",
         "por_lote",

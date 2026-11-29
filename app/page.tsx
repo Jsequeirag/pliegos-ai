@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BotonGitHub } from "@/components/GitHub";
+import Reto from "@/components/Reto";
 import ResultadosDia from "@/components/ResultadosDia";
 import { Aviso } from "@/components/Ui";
 import { fechaLarga, leerIndice, leerResultado } from "@/lib/data";
@@ -22,6 +23,8 @@ export default function Inicio() {
         </div>
         <BotonGitHub grande />
       </section>
+
+      <Reto resultado={resultado} />
 
       {resultado ? (
         <ResultadosDia resultado={resultado} />

@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": false, "motivo": "Servicio de conexión a internet por fibra óptica y firewall para la corresponsalía de Londres: es conectividad y seguridad de red, no desarrollo web, software ni IA."},
+  "que_piden": {
+    "resumen": "Servicio de internet por fibra óptica (mínimo 150 Mbps simétricos) y servicio de firewall de protección de red para hasta 10 dispositivos en la corresponsalía de RTVE en Londres, durante un año. Dos lotes: protección de red firewall y fibra óptica-internet.",
+    "objeto": {"valor": "Servicio de internet y firewall para la corresponsalía de Londres", "cita": "El presente pliego tiene por objeto la contratación para un servicio de internet y firewall", "documento": "PCAP", "pagina": 1}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "importe_con_iva": {"valor": 2434.30, "cita": "(2.434,30 EUROS)", "documento": "PCAP", "pagina": 1},
+    "valor_estimado": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "duracion": {"valor": "1 año desde la formalización del contrato", "cita": "3) Duración: 1 año de vigencia desde la formalización del contrato.", "documento": "PCAP", "pagina": 2},
+    "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "forma_pago": {"valor": "Transferencia bancaria en un solo pago, tras la factura y la certificación de la correcta ejecución", "cita": "mediante transferencia bancaria, en un solo pago, tras la emisión por el proveedor de la", "documento": "PCAP", "pagina": 3}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": null, "criterio": "Valoración económica", "tipo": "automatico", "puntos": 100, "como_se_calcula": "Puntos oferta X = PM (Oferta más baja /Oferta X)", "cita": "Puntos oferta X = PM (Oferta más baja /Oferta X)", "documento": "PCAP", "pagina": 3}
+    ],
+    "formula_precio": {"valor": "Puntos oferta X = PM (Oferta más baja /Oferta X)", "cita": "Puntos oferta X = PM (Oferta más baja /Oferta X)", "documento": "PCAP", "pagina": 3},
+    "baja_temeraria": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
+    "donde_presentar": {"valor": "Portal de Licitaciones de RTVE (o correo licitaciones3@rtve.es solo para empresas con razón social fuera de España)", "cita": "Las proposiciones se presentarán antes de fecha indicada en el correo electrónico licitaciones3@rtve.es (solo para", "documento": "PCAP", "pagina": 1}
+  },
+  "observaciones": "El pliego no indica la fecha y hora de cierre (remite a la publicación; el XML da 11/12/2026 14:00) ni criterio de baja temeraria. Importe en libras: £2030,00 impuestos incluidos (2.434,30 €)."
+}

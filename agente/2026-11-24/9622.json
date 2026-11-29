@@ -1,0 +1,28 @@
+{
+  "es_ti": {"valor": true, "motivo": "Mantenimiento, soporte técnico y actualización del software de firma electrónica biométrica VIDsigner y de la aplicación de control de presencia Evalos 8 (CPV 72500000, 72200000)."},
+  "que_piden": {
+    "resumen": "Servicio de mantenimiento, soporte técnico y actualización durante tres años de los sistemas de firma electrónica biométrica y de control de presencia del Ayuntamiento de Burgos, en dos lotes: lote 1, firma biométrica VIDsigner (Validated ID), y lote 2, aplicación de control de presencia Evalos 8 (Primion-Digitek).",
+    "objeto": {"valor": "Mantenimiento, soporte técnico y actualización de los sistemas de firma electrónica biométrica y de control de presencia", "cita": "El objeto del presente contrato es la prestación del servicio de mantenimiento, soporte\ntécnico y actualización de los sistemas de firma electrónica biométrica y de control de\npresencia del Ayuntamiento de Burgos", "documento": "PCAP", "pagina": 3}
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {"valor": 25200.00, "cita": "25.200,00 € 5.292,00 € 30.492,00 €", "documento": "PCAP", "pagina": 4},
+    "importe_con_iva": {"valor": 30492.00, "cita": "25.200,00 € 5.292,00 € 30.492,00 €", "documento": "PCAP", "pagina": 4},
+    "valor_estimado": {"valor": 42000.00, "cita": "B) El valor estimado del contrato asciende a 42.000,00 euros (IVA no incluido).", "documento": "PCAP", "pagina": 4},
+    "duracion": {"valor": "3 años en ambos lotes", "cita": "El contrato tendrá una duración de tres (3) años, a contar en ambos lotes en la fecha que\nse disponga en la adjudicación del contrato.", "documento": "PCAP", "pagina": 5},
+    "prorrogas": {"valor": "Prórroga anual hasta un máximo de 2 años (art. 29.2 LCSP)", "cita": "En ambos lotes se contempla la posibilidad de\nprórroga anual hasta un máximo dos (2) años", "documento": "PCAP", "pagina": 5},
+    "forma_pago": {"valor": "Abonos mensuales según las prestaciones realizadas, previa factura conformada", "cita": "El pago del servicio se efectuará mediante abonos mensuales según las prestaciones\nrealizadas, previa presentación de factura debidamente conformada.", "documento": "PCAP", "pagina": 15}
+  },
+  "baremo": {
+    "criterios": [
+      {"lote": "1 y 2", "criterio": "Proposición económica (precio por anualidad)", "tipo": "automatico", "puntos": 100, "como_se_calcula": "Pi = Pmax (Ofx/Ofi), donde Pi es la puntuación de la oferta, Pmax = 100 puntos, Ofx el mayor porcentaje de baja que no incurra en temeridad y Ofi el porcentaje de baja de la oferta a valorar.", "cita": "Pi = Pmax (Ofx/Ofi)", "documento": "PCAP", "pagina": 8}
+    ],
+    "formula_precio": {"valor": "Pi = Pmax (Ofx/Ofi)", "cita": "Pi = Pmax (Ofx/Ofi)", "documento": "PCAP", "pagina": 8},
+    "baja_temeraria": {"valor": "se aplicarán los criterios objetivos del artículo 85 del Reglamento General de la Ley de Contratos de las Administraciones Públicas, aprobado por Real Decreto 1098/2001, de 12 de octubre", "cita": "desproporción se aplicarán los criterios objetivos del artículo 85 del Reglamento\nGeneral de la Ley de Contratos de las Administraciones Públicas", "documento": "PCAP", "pagina": 9},
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {"valor": "A las 23:59 del 10.º día hábil desde el siguiente a la publicación del anuncio en PLACSP", "cita": "El plazo de presentación de proposiciones finalizará a las 23;59 horas del décimo (10) día\nhábil a contar desde el siguiente al que aparezca publicado el anuncio en la Plataforma de\nContratación del Sector Público.", "documento": "PCAP", "pagina": 9},
+    "donde_presentar": {"valor": "Exclusivamente en la Plataforma de Contratación del Sector Público (https://contrataciondelestado.es) con certificado electrónico; no se admite el registro del Ayuntamiento", "cita": "El acceso a la plataforma PLACSP se realizará a través de la siguiente dirección electrónica:\nhttps://contrataciondelestado.es mediante certificado electrónico.", "documento": "PCAP", "pagina": 9}
+  },
+  "observaciones": "Errata en el pliego: el texto dice «30.942,00 Euros (IVA incluido)» pero la tabla del mismo apartado da 30.492,00 € (25.200,00 € + 5.292,00 € de IVA), coincidente con el XML. Desglose por lotes (sin IVA): lote 1, 3.975,00 €/año; lote 2, 4.425,00 €/año. El décimo día hábil desde la publicación coincide con el fin de plazo del XML (10/12/2026 23:59). Un anexo «Mod Proposicion.doc» no pudo leerse (formato .doc antiguo)."
+}

@@ -52,11 +52,13 @@ export default function TablaLicitaciones({ filas, fecha }: { filas: FilaTabla[]
         cell: (c) => <span className="line-clamp-3">{c.getValue()}</span>,
       }),
       columna.accessor("organo", { header: "Órgano", cell: (c) => <span className="line-clamp-2">{c.getValue()}</span> }),
-      columna.accessor("importe", {
+      // Sin importe → undefined, para que `sortUndefined: "last"` lo deje al final (null se ordenaría como 0 €)
+      columna.accessor((fila) => fila.importe ?? undefined, {
+        id: "importe",
         header: "Importe sin IVA",
         cell: (c) => (
           <span className="whitespace-nowrap tabular-nums">
-            {c.getValue() === null ? "—" : euro.format(c.getValue() as number)}
+            {c.getValue() === undefined ? "—" : euro.format(c.getValue() as number)}
             {c.row.original.porLote && <span className="ml-1 text-xs text-slate-500">(por lote)</span>}
           </span>
         ),

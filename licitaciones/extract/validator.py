@@ -184,11 +184,12 @@ def _num(valor: float) -> str:
 
 
 def _fecha_hora(texto: str) -> datetime | None:
-    """Primera fecha dd/mm/aaaa del texto y, si la hay, la hora hh:mm."""
+    """Primera fecha dd/mm/aaaa del texto y, si la hay, la hora hh:mm (detrás o delante de la fecha, nunca dentro)."""
     fecha = re.search(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", texto)
     if fecha is None:
         return None
-    hora = re.search(r"(\d{1,2})[:.h](\d{2})", texto[fecha.end() :]) or re.search(r"(\d{1,2}):(\d{2})", texto)
+    patron_hora = r"(?<![\d.,/])([01]?\d|2[0-3])[:.h]([0-5]\d)(?![\d.,/])"
+    hora = re.search(patron_hora, texto[fecha.end() :]) or re.search(patron_hora, texto[: fecha.start()])
     try:
         return datetime(
             int(fecha.group(3)),

@@ -52,7 +52,7 @@ class DescargadorDocumentos:
         """Devuelve (ruta local, sha1). Caché por URL: no se vuelve a descargar."""
         clave = hashlib.sha1(ref.url.encode("utf-8")).hexdigest()
         destino = self.dir_docs / _carpeta_segura(carpeta)
-        existentes = list(destino.glob(f"{clave}.*")) if destino.exists() else []
+        existentes = [r for r in destino.glob(f"{clave}.*") if r.suffix != ".tmp"] if destino.exists() else []
         if existentes:
             return existentes[0], hashlib.sha1(existentes[0].read_bytes()).hexdigest()
 
@@ -71,6 +71,8 @@ class DescargadorDocumentos:
         extension = tipo_contenido(contenido)
         if extension is None:
             raise DocumentoNoDescargable(f"{ref.nombre}: el contenido no es PDF, DOCX ni HTML")
+        if extension == "html" and es_rechazo(contenido):
+            raise DocumentoNoDescargable(f"{ref.nombre}: el servidor rechazó la petición (página 'Request Rejected')")
         destino.mkdir(parents=True, exist_ok=True)
         ruta = destino / f"{clave}.{extension}"
         temporal = ruta.with_suffix(".tmp")
@@ -81,6 +83,12 @@ class DescargadorDocumentos:
 
 def _carpeta_segura(nombre: str) -> str:
     return "".join(c if c.isalnum() or c in "-_" else "_" for c in nombre)[:80] or "sin_expediente"
+
+
+def es_rechazo(contenido: bytes) -> bool:
+    """Página de rechazo del cortafuegos (llega con HTTP 200): nunca debe guardarse como documento."""
+    inicio = contenido[:2000].lower()
+    return b"request rejected" in inicio or b"the requested url was rejected" in inicio
 
 
 def tipo_contenido(contenido: bytes) -> str | None:

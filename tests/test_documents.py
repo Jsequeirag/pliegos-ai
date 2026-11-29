@@ -87,8 +87,8 @@ def test_descarga_con_cache_y_tipo(tmp_path: Path) -> None:
 def test_descarga_html_de_rechazo_falla(tmp_path: Path) -> None:
     ref = RefDocumento(tipo="PCAP", nombre="PCAP.pdf", url="https://contrataciondelestado.es/doc?id=2")
     responses.add(responses.GET, ref.url, body=b"<html><body>Request Rejected</body></html>")
-    ruta, _ = DescargadorDocumentos(tmp_path, intervalo_s=0).descargar(ref, "X")
-    assert ruta.suffix == ".html"  # se guarda como HTML: el extractor lo trocea y el validador no lo citará como PDF
+    with pytest.raises(DocumentoNoDescargable):
+        DescargadorDocumentos(tmp_path, intervalo_s=0).descargar(ref, "X")
     responses.add(responses.GET, "https://contrataciondelestado.es/doc?id=3", body=b"\x01\x02")
     with pytest.raises(DocumentoNoDescargable):
         DescargadorDocumentos(tmp_path, intervalo_s=0).descargar(

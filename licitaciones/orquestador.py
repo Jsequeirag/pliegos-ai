@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from licitaciones.config import Config
 from licitaciones.db import (
+    clave_organo,
     conectar,
     get_candidatas,
     guardar_decision,
@@ -101,6 +102,8 @@ def paso_ingest(ctx: Contexto) -> dict[str, int]:
     desde = datetime.combine(ctx.fecha - timedelta(days=cfg.ingesta.margen_dias), datetime.min.time(), tzinfo=tz)
     descargador = Descargador(cfg.ingesta, cfg.rutas.datos / "raw", forzar=ctx.forzar)
     total: Counter[str] = Counter()
+    # El ZIP y el feed traen varias versiones de la misma licitación: cada una cuenta una vez
+    menores_contados: set[tuple[str, str, str]] = set()
 
     for nombre, fuente in cfg.fuentes.items():
         if not fuente.activa:
@@ -116,7 +119,11 @@ def paso_ingest(ctx: Contexto) -> dict[str, int]:
                 total["entradas_no_leidas"] += len(feed.errores)
                 for lic in feed.licitaciones:
                     if fuente.solo_conteo:
-                        if es_menor_ti_del_dia(lic, ctx.fecha, cfg.filtro, lic.updated.astimezone(tz).date()):
+                        clave = (nombre, lic.expediente_norm, clave_organo(lic))
+                        if clave not in menores_contados and es_menor_ti_del_dia(
+                            lic, ctx.fecha, cfg.filtro, lic.updated.astimezone(tz).date()
+                        ):
+                            menores_contados.add(clave)
                             total[f"{nombre}_ti_del_dia"] += 1
                         continue
                     if lic.updated < desde:
@@ -237,6 +244,7 @@ def paso_docs(ctx: Contexto) -> dict[str, int]:
             total["sin_documentos"] += 1
         for ref in refs:
             doc = Documento(licitacion_id=lic.id, tipo=ref.tipo, nombre=ref.nombre, url=ref.url)
+            ruta = None
             try:
                 ruta, sha1 = descargador.descargar(ref, lic.expediente_norm)
                 doc = doc.model_copy(update={"ruta_local": ruta, "sha1": sha1, "mime": ruta.suffix.lstrip(".")})
@@ -248,6 +256,8 @@ def paso_docs(ctx: Contexto) -> dict[str, int]:
                 if ocr:
                     total["paginas_ocr"] += ocr
             except Exception as exc:
+                if ruta is not None and not isinstance(exc, DocumentoNoDescargable):
+                    ruta.unlink(missing_ok=True)  # descarga incompleta o corrupta: no se queda en caché
                 guardar_documento(ctx.con, doc.model_copy(update={"estado": "error", "error": str(exc)[:500]}))
                 ctx.error("docs", f"{ref.nombre}: {exc}", lic.expediente)
                 total["documentos_error"] += 1

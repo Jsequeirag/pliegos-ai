@@ -139,6 +139,13 @@ def ejecutar(plan: Plan, config: Config) -> int:
     """Ejecuta los pasos del plan en orden. Devuelve 1 si algún paso registró errores."""
     from licitaciones import orquestador  # import diferido: --solo-plan no abre la base de datos
 
+    if plan.pasos == ("informe-runs",):  # solo lectura: no registra una ejecución nueva en `runs`
+        from licitaciones.db import conectar
+        from licitaciones.report.runs import formatear_runs
+
+        print(formatear_runs(conectar(config.rutas.base_datos), plan.fecha))
+        return 0
+
     ctx = orquestador.Contexto(config, plan.fecha, sin_ia=plan.sin_ia, forzar=plan.forzar)
     try:
         for paso in plan.pasos:
@@ -151,10 +158,6 @@ def ejecutar(plan: Plan, config: Config) -> int:
                 print(f"Documentos: {orquestador.paso_docs(ctx)}")
             elif paso == "extraer":
                 print(f"Extracción: {orquestador.paso_extraer(ctx)}")
-            elif paso == "informe-runs":
-                from licitaciones.report.runs import formatear_runs
-
-                print(formatear_runs(ctx.con, plan.fecha, excluir=ctx.run.id))
             elif paso == "web":
                 from licitaciones.publish.web_data import publicar
 

@@ -138,9 +138,7 @@ class ClienteLlm:
             self._contabilizar(modelo_real, uso, coste)
             datos = _json_openrouter(cuerpo, modelo_real)
         else:
-            respuesta = self._cliente().beta.messages.create(
-                **self._peticion(modelo, system, contenido, esquema, max_tokens, effort)
-            )
+            respuesta = self._crear_anthropic(self._peticion(modelo, system, contenido, esquema, max_tokens, effort))
             modelo_real = str(getattr(respuesta, "model", None) or modelo)
             uso = _leer_uso(respuesta)
             coste = self._coste(modelo_real, modelo, uso)
@@ -171,13 +169,18 @@ class ClienteLlm:
         def enviar() -> dict[str, Any]:
             try:
                 r = requests.post(self.config.openrouter_url, json=peticion, headers=cabeceras, timeout=600)
-            except (requests.ConnectionError, requests.Timeout) as exc:
+            except requests.RequestException as exc:  # conexión, timeout, respuesta cortada…
                 raise _Reintentable(str(exc)) from exc
             if r.status_code == 429 or r.status_code >= 500:
                 raise _Reintentable(f"HTTP {r.status_code}: {r.text[:200]}")
             if r.status_code != 200:
                 raise LlmError(f"OpenRouter respondió HTTP {r.status_code}: {r.text[:300]}")
-            cuerpo: dict[str, Any] = r.json()
+            try:
+                cuerpo = r.json()
+            except ValueError as exc:
+                raise LlmSalidaInvalida(f"OpenRouter devolvió una respuesta que no es JSON: {r.text[:200]}") from exc
+            if not isinstance(cuerpo, dict):
+                raise LlmSalidaInvalida("OpenRouter devolvió un JSON que no es un objeto")
             return cuerpo
 
         try:
@@ -214,6 +217,15 @@ class ClienteLlm:
             peticion["betas"] = [BETA_FALLBACK]
             peticion["fallbacks"] = "default"
         return peticion
+
+    def _crear_anthropic(self, peticion: dict[str, Any]) -> Any:
+        """Llama al SDK; sus errores (red, 429 tras reintentos, clave inválida…) se convierten en `LlmError`."""
+        import anthropic
+
+        try:
+            return self._cliente().beta.messages.create(**peticion)
+        except anthropic.APIError as exc:
+            raise LlmError(f"API de Anthropic: {exc}") from exc
 
     def _cliente(self) -> Any:
         if self.sdk is None:

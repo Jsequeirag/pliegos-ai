@@ -150,6 +150,8 @@ def test_pdf_corrupto_no_para_el_lote(tmp_path: Path) -> None:
     assert any(e.etapa == "docs" for e in ctx.run.errores)
     estado = ctx.con.execute("SELECT estado FROM documentos WHERE tipo = 'PPT'").fetchone()["estado"]
     assert estado == "error"
+    # El PDF ilegible se borra de la caché: la próxima ejecución lo vuelve a descargar
+    assert len(list((tmp_path / "docs").rglob("*.pdf"))) == 1  # solo queda el PCAP bueno
 
 
 @responses.activate

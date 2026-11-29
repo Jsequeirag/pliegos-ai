@@ -34,6 +34,7 @@ def config(tmp_path: Path) -> Config:
             "fuentes.agregadas.activa=false",
             "fuentes.menores.activa=false",
             f"fuentes.placsp.url={URL}",
+            "llm.proveedor=anthropic",
         ],
     )
 

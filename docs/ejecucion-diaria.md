@@ -11,7 +11,7 @@ ni vuelve a pagar descargas o llamadas a la IA.
 .venv\Scripts\python.exe pipeline.py --sin-ia   # igual, sin llamar a Claude (usa la caché si existe)
 ```
 
-Requisitos: `.env` con `ANTHROPIC_API_KEY` (si no, las dudosas se incluyen y los pliegos quedan sin leer) y, para OCR de
+Requisitos: `.env` con `OPENROUTER_API_KEY` (o `ANTHROPIC_API_KEY` si `llm.proveedor: anthropic`; si no, las dudosas se incluyen y los pliegos quedan sin leer) y, para OCR de
 pliegos escaneados, Tesseract con el idioma `spa`. El código de salida es 1 si algún paso registró errores (quedan en la
 tabla `runs` y en el log), aunque el resto del lote se haya procesado.
 
@@ -51,5 +51,5 @@ El push a `main` con cambios en `public/**` lanza `.github/workflows/pages.yml` 
 `git commit && git push` de `public/data/`. Para activarlo:
 
 1. GitHub → *Settings → Actions → Runners → New self-hosted runner* y seguir las instrucciones en la máquina local.
-2. Crear el secreto `ANTHROPIC_API_KEY` en *Settings → Secrets and variables → Actions*.
+2. Crear el secreto `OPENROUTER_API_KEY` en *Settings → Secrets and variables → Actions*.
 3. Dejar el runner como servicio. El workflow también se puede lanzar a mano (*Run workflow*) con una fecha concreta.

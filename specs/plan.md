@@ -288,4 +288,10 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   muestra "Resultados pendientes de ejecución". Los tipos TS se generan desde los modelos pydantic
   (`python tasks.py tipos`, que también escribe `specs/contracts/resultado.schema.json`), sin dependencias npm extra.
   `python tasks.py web-ejemplo` compila con el fixture de ejemplo en una carpeta temporal (`PLIEGOS_DATOS_DIR`).
+- **2026-11-28 · Claude a través de OpenRouter (decisión de José).** `llm.proveedor: openrouter` en `config.yaml`
+  (`OPENROUTER_API_KEY` en `.env`); se mantiene `anthropic` como alternativa con el SDK oficial. Mismos modelos
+  (Haiku 5.5 y Sonnet 5.5, traducidos a `anthropic/claude-haiku-5.5` y `anthropic/claude-sonnet-5.5`), mismo
+  contrato como `response_format` json_schema con `provider.require_parameters: true`, caché de prompts con
+  `cache_control` en el system y coste real desde `usage.cost`. Sin dependencias nuevas (`requests`). Diferencias:
+  no hay `effort` ni el fallback ante rechazo de Anthropic; un `content_filter`/`refusal` se trata como rechazo.
 

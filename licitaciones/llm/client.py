@@ -19,6 +19,9 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
+import requests
+from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_exponential
+
 from licitaciones.config import Effort, Llm
 from licitaciones.models import Run
 
@@ -32,6 +35,10 @@ FACTOR_LECTURA_CACHE = 0.1
 
 class LlmError(Exception):
     """Error en una llamada al LLM."""
+
+
+class _Reintentable(Exception):
+    pass
 
 
 class LlmRechazo(LlmError):
@@ -88,6 +95,7 @@ class ClienteLlm:
     sin_ia: bool = False
     api_key: str | None = None
     sdk: Any = None  # anthropic.Anthropic o un doble de test; se crea al primer uso
+    espera_reintento_s: float = 2.0  # OpenRouter: espera base entre reintentos (429/5xx)
     contador: dict[str, ContadorModelo] = field(default_factory=dict)
 
     # ── API pública ──────────────────────────────────────────────────────────
@@ -115,17 +123,67 @@ class ClienteLlm:
             log.info("Modo sin IA: se omite la llamada a %s", modelo)
             return None
 
-        respuesta = self._cliente().beta.messages.create(
-            **self._peticion(modelo, system, contenido, esquema, max_tokens, effort)
-        )
-        modelo_real = str(getattr(respuesta, "model", None) or modelo)
-        uso = _leer_uso(respuesta)
-        coste = self._coste(modelo_real, modelo, uso)
-        self._contabilizar(modelo_real, uso, coste)
+        if self.config.proveedor == "openrouter":
+            cuerpo = self._post_openrouter(
+                _peticion_openrouter(self.config, modelo, system, contenido, esquema, max_tokens)
+            )
+            modelo_real = self._modelo_canonico(str(cuerpo.get("model") or modelo))
+            uso = _uso_openrouter(cuerpo)
+            coste_usd = (cuerpo.get("usage") or {}).get("cost")
+            coste = (
+                float(coste_usd) * self.config.eur_por_usd
+                if isinstance(coste_usd, int | float)
+                else self._coste(modelo_real, modelo, uso)
+            )
+            self._contabilizar(modelo_real, uso, coste)
+            datos = _json_openrouter(cuerpo, modelo_real)
+        else:
+            respuesta = self._cliente().beta.messages.create(
+                **self._peticion(modelo, system, contenido, esquema, max_tokens, effort)
+            )
+            modelo_real = str(getattr(respuesta, "model", None) or modelo)
+            uso = _leer_uso(respuesta)
+            coste = self._coste(modelo_real, modelo, uso)
+            self._contabilizar(modelo_real, uso, coste)
+            datos = _extraer_json(respuesta, modelo_real)
 
-        datos = _extraer_json(respuesta, modelo_real)
         self._guardar_cache(clave, modelo_real, datos, uso)
         return RespuestaLlm(datos, modelo_real, uso.total_entrada, uso.salida, coste, desde_cache=False)
+
+    # ── OpenRouter ───────────────────────────────────────────────────────────
+
+    def _modelo_canonico(self, modelo_openrouter: str) -> str:
+        """'anthropic/claude-sonnet-5.5' → 'claude-sonnet-5-5' (para precios y contadores)."""
+        inverso = {v: k for k, v in self.config.modelos_openrouter.items()}
+        return inverso.get(modelo_openrouter, modelo_openrouter)
+
+    def _post_openrouter(self, peticion: dict[str, Any]) -> dict[str, Any]:
+        if not self.api_key:
+            raise LlmError("Falta OPENROUTER_API_KEY en .env (o usa --sin-ia)")
+        cabeceras = {"Authorization": f"Bearer {self.api_key}", "X-Title": "pliegos-ai"}
+        reintentos = Retrying(
+            stop=stop_after_attempt(3),
+            wait=wait_exponential(multiplier=self.espera_reintento_s, max=30),
+            retry=retry_if_exception_type(_Reintentable),
+            reraise=True,
+        )
+
+        def enviar() -> dict[str, Any]:
+            try:
+                r = requests.post(self.config.openrouter_url, json=peticion, headers=cabeceras, timeout=600)
+            except (requests.ConnectionError, requests.Timeout) as exc:
+                raise _Reintentable(str(exc)) from exc
+            if r.status_code == 429 or r.status_code >= 500:
+                raise _Reintentable(f"HTTP {r.status_code}: {r.text[:200]}")
+            if r.status_code != 200:
+                raise LlmError(f"OpenRouter respondió HTTP {r.status_code}: {r.text[:300]}")
+            cuerpo: dict[str, Any] = r.json()
+            return cuerpo
+
+        try:
+            return reintentos(enviar)
+        except _Reintentable as exc:
+            raise LlmError(f"OpenRouter no disponible tras reintentos: {exc}") from exc
 
     def volcar_en_run(self, run: Run) -> Run:
         """Suma tokens y coste del contador al registro de la ejecución."""
@@ -261,6 +319,68 @@ def _extraer_json(respuesta: Any, modelo: str) -> dict[str, Any]:
     texto = next((b.text for b in respuesta.content if getattr(b, "type", None) == "text"), None)
     if texto is None:
         raise LlmSalidaInvalida(f"{modelo}: la respuesta no tiene bloque de texto")
+    try:
+        datos = json.loads(texto)
+    except json.JSONDecodeError as exc:
+        raise LlmSalidaInvalida(f"{modelo}: JSON inválido ({exc})") from exc
+    if not isinstance(datos, dict):
+        raise LlmSalidaInvalida(f"{modelo}: se esperaba un objeto JSON")
+    return datos
+
+
+# ── OpenRouter (API compatible con Chat Completions) ─────────────────────────
+
+
+def _peticion_openrouter(
+    config: Llm, modelo: str, system: str, contenido: str, esquema: dict[str, Any], max_tokens: int
+) -> dict[str, Any]:
+    return {
+        "model": config.modelos_openrouter.get(modelo, modelo),
+        "max_tokens": max_tokens,
+        "messages": [
+            {"role": "system", "content": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]},
+            {"role": "user", "content": contenido},
+        ],
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "respuesta", "strict": True, "schema": esquema},
+        },
+        # Solo proveedores que respetan el JSON Schema (si no, OpenRouter devuelve error en vez de ignorarlo)
+        "provider": {"require_parameters": True},
+    }
+
+
+def _uso_openrouter(cuerpo: dict[str, Any]) -> _Uso:
+    usage = cuerpo.get("usage") or {}
+    detalles = usage.get("prompt_tokens_details") or {}
+    lectura = int(detalles.get("cached_tokens") or 0)
+    escritura = int(detalles.get("cache_write_tokens") or 0)
+    entrada = max(int(usage.get("prompt_tokens") or 0) - lectura - escritura, 0)
+    return _Uso(
+        entrada=entrada,
+        salida=int(usage.get("completion_tokens") or 0),
+        escritura_cache=escritura,
+        lectura_cache=lectura,
+    )
+
+
+def _json_openrouter(cuerpo: dict[str, Any], modelo: str) -> dict[str, Any]:
+    """Comprueba `finish_reason` y `refusal` antes de leer el JSON de `choices[0].message.content`."""
+    opciones = cuerpo.get("choices") or []
+    if not opciones:
+        raise LlmSalidaInvalida(f"{modelo}: respuesta sin choices ({str(cuerpo)[:200]})")
+    opcion = opciones[0]
+    mensaje = opcion.get("message") or {}
+    final = opcion.get("finish_reason")
+    if opcion.get("error"):
+        raise LlmSalidaInvalida(f"{modelo}: error del proveedor {opcion['error']}")
+    if final == "content_filter" or mensaje.get("refusal"):
+        raise LlmRechazo(modelo, opcion.get("native_finish_reason") or final, mensaje.get("refusal"))
+    if final == "length":
+        raise LlmTruncada(f"{modelo}: respuesta cortada por max_tokens")
+    texto = mensaje.get("content")
+    if not isinstance(texto, str) or not texto.strip():
+        raise LlmSalidaInvalida(f"{modelo}: respuesta sin contenido (finish_reason={final})")
     try:
         datos = json.loads(texto)
     except json.JSONDecodeError as exc:

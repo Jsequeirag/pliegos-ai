@@ -63,7 +63,10 @@ class Contexto:
     @property
     def cliente(self) -> ClienteLlm:
         if self._cliente is None:
-            clave = self.config.anthropic_api_key
+            if self.config.llm.proveedor == "openrouter":
+                clave = self.config.openrouter_api_key
+            else:
+                clave = self.config.anthropic_api_key
             self._cliente = ClienteLlm(
                 self.con,
                 self.config.llm,

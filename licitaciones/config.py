@@ -80,7 +80,19 @@ def _precios_por_defecto() -> dict[str, PrecioModelo]:
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
+def _modelos_openrouter() -> dict[str, str]:
+    return {
+        "claude-haiku-5-5": "anthropic/claude-haiku-5.5",
+        "claude-sonnet-5-5": "anthropic/claude-sonnet-5.5",
+        "claude-opus-5-5": "anthropic/claude-opus-5.5",
+    }
+
+
 class Llm(_Seccion):
+    # anthropic = SDK oficial (ANTHROPIC_API_KEY); openrouter = API de OpenRouter (OPENROUTER_API_KEY)
+    proveedor: Literal["anthropic", "openrouter"] = "anthropic"
+    openrouter_url: str = "https://openrouter.ai/api/v1/chat/completions"
+    modelos_openrouter: dict[str, str] = Field(default_factory=_modelos_openrouter)
     modelo_clasificador: str = "claude-haiku-5-5"
     modelo_extractor: str = "claude-sonnet-5-5"
     modelo_revision: str = "claude-opus-5-5"
@@ -124,6 +136,7 @@ class Config(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="forbid")
 
     anthropic_api_key: SecretStr | None = None
+    openrouter_api_key: SecretStr | None = None
     zona_horaria: str = "Europe/Madrid"
     fuentes: dict[str, Fuente] = Field(default_factory=_fuentes_por_defecto)
     ingesta: Ingesta = Field(default_factory=Ingesta)

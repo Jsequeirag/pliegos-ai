@@ -19,7 +19,7 @@ from licitaciones.models import ExtraccionPliegos
 from licitaciones.normalize.codice import parsear_feed
 
 FIXTURES = Path(__file__).parent / "fixtures"
-CONFIG = cargar_config(Path(__file__).resolve().parent.parent / "config.yaml")
+CONFIG = cargar_config(Path(__file__).resolve().parent.parent / "config.yaml", ["llm.proveedor=anthropic"])
 GRABADA = json.loads((FIXTURES / "llm" / "extractor_registro_horario.json").read_text(encoding="utf-8"))
 LIC = parsear_feed((FIXTURES / "codice" / "643_ti_menor70k_con_nif.xml").read_bytes(), "643").licitaciones[0]
 

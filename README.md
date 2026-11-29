@@ -26,7 +26,7 @@ Descartes y Supuestos), [`output/informe_2026-11-24.md`](output/informe_2026-11-
 
 > **Estado de la lectura de pliegos.** Esta ejecución se hizo sin clave de la API de Claude (`--sin-ia`): la lista y
 > los datos del XML están completos, pero los 4 bloques sacados de los pliegos aparecen como «pendientes» hasta
-> ejecutar con `ANTHROPIC_API_KEY` (ver más abajo). El código de extracción, validación de citas y contraste con el
+> ejecutar con la clave de OpenRouter (`OPENROUTER_API_KEY`, ver más abajo). El código de extracción, validación de citas y contraste con el
 > XML está implementado y probado con los pliegos reales de una licitación.
 
 ## Cómo funciona
@@ -41,7 +41,8 @@ PLACSP 643 + 1044 ─▶ ingest ─▶ normalize ─▶ filtrar ─▶ docs ─�
    truncadas o un HTML de «Request Rejected» con estado 200).
 2. **Normalización** del XML CODICE a modelos tipados y SQLite con dedupe por expediente + NIF del órgano.
 3. **Filtro**: fecha del anuncio DOC_CN → anuladas → importe sin IVA (o lote TI) → temática (CPV 72/48 o palabras
-   clave en castellano, catalán, euskera y gallego). Las dudosas las decide **Claude Haiku**; ante la duda, se incluye.
+   clave en castellano, catalán, euskera y gallego). Las dudosas las decide **Claude Haiku**; ante la duda, se incluye. Claude se usa a través de
+   **OpenRouter** (o la API de Anthropic directamente; `llm.proveedor` en `config.yaml`).
 4. **Documentos**: PCAP → PPT → anexos de criterios; texto por página con pdfplumber (tablas en Markdown) y OCR
    Tesseract si una página está vacía.
 5. **Extracción** con **Claude Sonnet** y salida estructurada (`specs/contracts/extraccion.schema.json`), validación
@@ -57,7 +58,7 @@ Requisitos: Python ≥ 3.11 y Node 22. Opcional: Tesseract con idioma `spa` para
 ```bash
 python -m venv .venv && .venv\Scripts\activate      # Windows (en Linux/macOS: source .venv/bin/activate)
 pip install -e ".[dev]"
-copy .env.example .env                                # y rellenar ANTHROPIC_API_KEY
+copy .env.example .env                                # y rellenar OPENROUTER_API_KEY
 python pipeline.py --fecha 2026-11-24                 # todos los pasos: ingest → … → web
 python pipeline.py --fecha 2026-11-24 --paso filtrar --sin-ia
 python pipeline.py --fecha 2026-11-24 --paso informe-runs   # tiempos, tokens y coste
@@ -91,7 +92,8 @@ Todos son configurables en `config.yaml` y se imprimen en cada informe.
 
 ## Limitaciones conocidas
 
-- **Lectura de pliegos pendiente de clave**: sin `ANTHROPIC_API_KEY` los 4 bloques no se extraen y las dudosas se
+- **Lectura de pliegos pendiente de clave**: sin `OPENROUTER_API_KEY` (o `ANTHROPIC_API_KEY` con
+  `llm.proveedor: anthropic`) los 4 bloques no se extraen y las dudosas se
   incluyen sin clasificar. Con la clave: `python pipeline.py --fecha 2026-11-24 --paso filtrar` y después
   `--paso extraer`, `--paso informe` y `--paso web`.
 - **OCR**: requiere Tesseract instalado; sin él, las páginas escaneadas se registran sin texto.

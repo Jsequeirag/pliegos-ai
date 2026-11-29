@@ -18,7 +18,7 @@ from licitaciones.models import Decision, Licitacion
 from licitaciones.normalize.codice import parsear_feed
 
 RAIZ = Path(__file__).resolve().parent
-CONFIG = cargar_config(RAIZ.parent / "config.yaml")
+CONFIG = cargar_config(RAIZ.parent / "config.yaml", ["llm.proveedor=anthropic"])
 GRABADA = json.loads((RAIZ / "fixtures" / "llm" / "clasificador_ejemplo.json").read_text(encoding="utf-8"))
 
 

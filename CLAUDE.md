@@ -50,7 +50,7 @@ Config lives in `config.yaml` + `.env`; no magic values in code. Every assumptio
 
 ### Claude API
 
-- Official Python `anthropic` SDK, `ANTHROPIC_API_KEY` from `.env`. Every call goes through `licitaciones/llm/client.py` (cache by hash of model + prompt + pages in `llm_cache`, token/cost counter written to `runs`, `--sin-ia` mode).
+- Provider set by `llm.proveedor` in `config.yaml`: `openrouter` (default chosen by the user; `OPENROUTER_API_KEY`, Chat Completions API via `requests`, `response_format` json_schema, models mapped by `llm.modelos_openrouter`) or `anthropic` (official Python `anthropic` SDK, `ANTHROPIC_API_KEY`). Every call goes through `licitaciones/llm/client.py` (cache by hash of model + prompt + pages in `llm_cache`, token/cost counter written to `runs`, `--sin-ia` mode).
 - Classifier: `claude-haiku-5-5`, output `{relevante, confianza, motivo}`, prompt says "ante la duda, relevante=true".
 - Extractor: `claude-sonnet-5-5` with structured outputs (`output_config.format` = `contracts/extraccion.schema.json`; `tool_choice` can't be forced on this model). Pages sent as text tagged `[DOC=PCAP pág=12]`, stable cacheable system prompt first, variable pages last. Handle `stop_reason` `refusal` and `max_tokens` (≈16000).
 

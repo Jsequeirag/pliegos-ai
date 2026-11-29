@@ -59,6 +59,13 @@ filtro:
                        "aplicacion de fitosanitarios", "dominio publico", "licencia de uso", "licencia de ocupacion"]
 
 llm:
+  # openrouter (OPENROUTER_API_KEY en .env) o anthropic (ANTHROPIC_API_KEY). Los modelos se nombran igual en ambos;
+  # para OpenRouter se traducen con modelos_openrouter.
+  proveedor: openrouter
+  modelos_openrouter:
+    claude-haiku-5-5: anthropic/claude-haiku-5.5
+    claude-sonnet-5-5: anthropic/claude-sonnet-5.5
+    claude-opus-5-5: anthropic/claude-opus-5.5
   modelo_clasificador: claude-haiku-5-5
   modelo_extractor: claude-sonnet-5-5
   modelo_revision: claude-opus-5-5

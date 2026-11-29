@@ -22,7 +22,7 @@ Known gaps between the specs and the disk:
 
 1. `specs/constitution.md`: principles; they override spec, plan and tasks. Conflicts get recorded in `plan.md` → "Desviaciones".
 2. `specs/spec.md`: assumptions S1–S11, user stories, FR-xxx, success criteria SC-01..06, edge cases.
-3. `specs/plan.md`: architecture, modules, tech choices, the "Constitution Check".
+3. `specs/plan.md`: architecture, modules, tech choices, the "Constitution Check". `specs/arquitectura.md`: architecture of the implemented app (diagrams, stages, data, AI layer, web, operation).
 4. `specs/data-model.md` and `specs/contracts/extraccion.schema.json`: entities, integrity rules, and the Sonnet structured-output contract.
    `specs/enunciado.md`: the literal challenge statement; what gets graded is the 24/11 list and the 4 blocks.
    `specs/analisis-requisitos.md`: requirements review with open questions and spec gaps; check which are still open before the affected tasks.

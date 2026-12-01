@@ -125,6 +125,7 @@ class Validador(_Seccion):
 
 class Rutas(_Seccion):
     datos: Path = Path("data")
+    manual: Path = Path("data/manual")  # pliegos descargados a mano: <manual>/<identificador>/PCAP.pdf…
     salida: Path = Path("output")
     web_datos: Path = Path("public/data")
     base_datos: Path = Path("data/licitaciones.db")

@@ -16,6 +16,8 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 import pdfplumber
 import requests
@@ -49,7 +51,12 @@ class DescargadorDocumentos:
         self.sesion.headers["User-Agent"] = self.user_agent
 
     def descargar(self, ref: RefDocumento, carpeta: str) -> tuple[Path, str]:
-        """Devuelve (ruta local, sha1). Caché por URL: no se vuelve a descargar."""
+        """Devuelve (ruta local, sha1). Caché por URL: no se vuelve a descargar.
+
+        Un `file:` (pliego descargado a mano) se lee en su sitio: ni se copia ni se toca la red.
+        """
+        if ref.url.startswith("file:"):
+            return _fichero_local(ref)
         clave = hashlib.sha1(ref.url.encode("utf-8")).hexdigest()
         destino = self.dir_docs / _carpeta_segura(carpeta)
         existentes = [r for r in destino.glob(f"{clave}.*") if r.suffix != ".tmp"] if destino.exists() else []
@@ -79,6 +86,17 @@ class DescargadorDocumentos:
         temporal.write_bytes(contenido)
         temporal.replace(ruta)
         return ruta, hashlib.sha1(contenido).hexdigest()
+
+
+def _fichero_local(ref: RefDocumento) -> tuple[Path, str]:
+    ruta = Path(url2pathname(urlparse(ref.url).path))
+    try:
+        contenido = ruta.read_bytes()
+    except OSError as exc:
+        raise DocumentoNoDescargable(f"{ref.nombre}: no se puede leer el fichero local ({exc})") from exc
+    if tipo_contenido(contenido) is None:
+        raise DocumentoNoDescargable(f"{ref.nombre}: el fichero local no es PDF, DOCX ni HTML")
+    return ruta, hashlib.sha1(contenido).hexdigest()
 
 
 def _carpeta_segura(nombre: str) -> str:

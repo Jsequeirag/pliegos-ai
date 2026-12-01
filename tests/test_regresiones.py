@@ -202,3 +202,13 @@ def test_importe_en_fila_de_tabla_con_varias_cifras() -> None:
     assert _numero_en_texto(17225.32, fila)
     assert _numero_en_texto(22000.0, "B2. Pressupost base de licitació: 22.000,00 € + 21% IVA")
     assert not _numero_en_texto(4235.80, fila)  # no casa dentro de 14.235,80
+
+
+def test_importe_con_miles_en_formato_anglosajon() -> None:
+    from licitaciones.extract.validator import _numero_en_texto
+
+    # PCAP real de AMT-2027-0009 (AMTEGA): «2.3. Presupuesto base de 29,040.00 €» (IVA incluido)
+    assert _numero_en_texto(29040.0, "2.3. Presupuesto base de 29,040.00 €")
+    assert _numero_en_texto(9680.0, "2027 9,680.00 €")
+    assert not _numero_en_texto(9040.0, "2.3. Presupuesto base de 29,040.00 €")  # no casa dentro de otra cifra
+    assert not _numero_en_texto(29.04, "29,040.00")

@@ -31,7 +31,12 @@ from licitaciones.documents.extract_text import (
     guardar_documento,
     obtener_paginas,
 )
-from licitaciones.documents.locate import documentos_a_leer, documentos_en_ficha, necesita_ficha
+from licitaciones.documents.locate import (
+    documentos_a_leer,
+    documentos_en_ficha,
+    documentos_manuales,
+    necesita_ficha,
+)
 from licitaciones.extract.llm_extractor import extraer
 from licitaciones.extract.pages import Clave, seleccionar
 from licitaciones.extract.validator import contrastar, validar
@@ -220,6 +225,10 @@ def _descargador_docs(ctx: Contexto) -> DescargadorDocumentos:
 
 
 def _refs(ctx: Contexto, lic: Licitacion, descargador: DescargadorDocumentos) -> list[RefDocumento]:
+    manuales = documentos_manuales(lic, ctx.config.rutas.manual)
+    if manuales:
+        log.info("Usando %d pliegos descargados a mano para %s", len(manuales), lic.expediente)
+        return manuales
     refs = documentos_a_leer(lic)
     if refs or not necesita_ficha(lic) or not ctx.config.documentos.fallback_ficha:
         return refs
@@ -256,8 +265,10 @@ def paso_docs(ctx: Contexto) -> dict[str, int]:
                 if ocr:
                     total["paginas_ocr"] += ocr
             except Exception as exc:
-                if ruta is not None and not isinstance(exc, DocumentoNoDescargable):
-                    ruta.unlink(missing_ok=True)  # descarga incompleta o corrupta: no se queda en caché
+                en_cache = ruta is not None and ruta.resolve().is_relative_to(descargador.dir_docs.resolve())
+                if en_cache and ruta is not None and not isinstance(exc, DocumentoNoDescargable):
+                    # descarga incompleta o corrupta: no se queda en caché (nunca se borra un pliego manual)
+                    ruta.unlink(missing_ok=True)
                 guardar_documento(ctx.con, doc.model_copy(update={"estado": "error", "error": str(exc)[:500]}))
                 ctx.error("docs", f"{ref.nombre}: {exc}", lic.expediente)
                 total["documentos_error"] += 1

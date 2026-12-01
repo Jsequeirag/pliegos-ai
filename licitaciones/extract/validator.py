@@ -138,12 +138,21 @@ def _criterio_ok(criterio: CriterioBaremo, paginas: Paginas, cfg: Validador) -> 
 
 
 def _numero_en_texto(valor: float, texto: str) -> bool:
-    """¿Aparece `valor` en el texto en formato español o internacional? (7099.19 → 7.099,19 / 7099,19 / 7099.19)."""
+    """¿Aparece `valor` en el texto en formato español o internacional?
+
+    7099.19 → 7.099,19 / 7099,19 / 7099.19 / 7,099.19 (miles con coma, que usan algunos pliegos autonómicos).
+    """
     # Espacios colapsados, no eliminados: en una tabla «14.235,80 2.989,52» son dos cifras, no una
     compacto = re.sub(r"\s+", " ", texto)
     entero, decimales = f"{valor:.2f}".split(".")
-    con_miles = f"{int(entero):,}".replace(",", ".")
-    variantes = {f"{con_miles},{decimales}", f"{entero},{decimales}", f"{entero}.{decimales}"}
+    miles_coma = f"{int(entero):,}"
+    con_miles = miles_coma.replace(",", ".")
+    variantes = {
+        f"{con_miles},{decimales}",
+        f"{entero},{decimales}",
+        f"{entero}.{decimales}",
+        f"{miles_coma}.{decimales}",
+    }
     if decimales == "00":
         variantes |= {con_miles, entero}
     patron = r"(?<![\d.,])(" + "|".join(re.escape(v) for v in sorted(variantes, key=len, reverse=True)) + r")(?![\d])"

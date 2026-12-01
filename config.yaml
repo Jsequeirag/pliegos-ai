@@ -101,6 +101,7 @@ validador:
 
 rutas:
   datos: data
+  manual: data/manual     # pliegos descargados a mano de la ficha oficial: <manual>/<id>/PCAP.pdf, PPT.pdf, ANEXO*.pdf
   salida: output
   web_datos: public/data
   base_datos: data/licitaciones.db

@@ -2,11 +2,17 @@
 
 Si el XML no enlaza PCAP ni PPT, se buscan en la ficha oficial de la licitación (S10): la página de
 PLACSP o de la plataforma autonómica a la que apunta `enlace`. Solo se sigue ese enlace oficial.
+
+Si una plataforma no enlaza los pliegos en ningún sitio legible por máquina, se pueden descargar a
+mano de la ficha oficial y dejarlos en `<rutas.manual>/<identificador>/` (PCAP.pdf, PPT.pdf,
+ANEXO*.pdf). `<identificador>` es cualquier parte del expediente o del enlace oficial (p. ej. el
+número `N=829652` de Contratos de Galicia). Esos documentos tienen prioridad sobre los demás.
 """
 
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from urllib.parse import urljoin
 
 from lxml import html
@@ -34,6 +40,42 @@ def documentos_a_leer(lic: Licitacion, max_anexos: int = 3) -> list[RefDocumento
             vistos.add(doc.url)
             resultado.append(doc)
     return resultado
+
+
+_EXTENSIONES_MANUALES = {".pdf", ".docx", ".html", ".htm"}
+_MIN_IDENTIFICADOR = 5  # evita que una carpeta "26" case con cualquier expediente
+_ORDEN_TIPO = {"PCAP": 0, "PPT": 1, "ANEXO": 2, "OTRO": 3}
+
+
+def _tipo_por_nombre(stem: str) -> str:
+    nombre = normalizar(stem)
+    for tipo in ("PCAP", "PPT", "ANEXO"):
+        if nombre.startswith(tipo.lower()):
+            return tipo
+    return "OTRO"
+
+
+def documentos_manuales(lic: Licitacion, dir_manual: Path) -> list[RefDocumento]:
+    """Pliegos descargados a mano para esta licitación; el tipo sale del nombre del fichero."""
+    if not dir_manual.is_dir():
+        return []
+    referencias = " ".join([lic.expediente, lic.expediente_norm, lic.enlace]).lower()
+    docs: list[RefDocumento] = []
+    for carpeta in sorted(p for p in dir_manual.iterdir() if p.is_dir()):
+        if len(carpeta.name) < _MIN_IDENTIFICADOR or carpeta.name.lower() not in referencias:
+            continue
+        for fichero in sorted(carpeta.iterdir()):
+            if fichero.is_file() and fichero.suffix.lower() in _EXTENSIONES_MANUALES:
+                docs.append(
+                    RefDocumento.model_validate(
+                        {
+                            "tipo": _tipo_por_nombre(fichero.stem),
+                            "nombre": fichero.name,
+                            "url": fichero.resolve().as_uri(),
+                        }
+                    )
+                )
+    return sorted(docs, key=lambda d: (_ORDEN_TIPO[d.tipo], d.nombre))
 
 
 def necesita_ficha(lic: Licitacion) -> bool:

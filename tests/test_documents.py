@@ -17,7 +17,12 @@ from licitaciones.documents.extract_text import (
     tesseract_disponible,
     tipo_contenido,
 )
-from licitaciones.documents.locate import documentos_a_leer, documentos_en_ficha, necesita_ficha
+from licitaciones.documents.locate import (
+    documentos_a_leer,
+    documentos_en_ficha,
+    documentos_manuales,
+    necesita_ficha,
+)
 from licitaciones.extract.pages import componer, seleccionar
 from licitaciones.models import Documento, RefDocumento
 from licitaciones.normalize.codice import parsear_feed
@@ -67,6 +72,66 @@ def test_documentos_en_ficha_html() -> None:
         ("PPT", "https://x.es/GetDocumentByIdServlet?id=2"),
         ("ANEXO", "https://plataforma.example/docs/anexo_criterios.pdf"),
     ]
+
+
+# ── Pliegos descargados a mano (data/manual/<id>/) ───────────────────────────
+
+
+def _lic_galicia():  # type: ignore[no-untyped-def]
+    return lic().model_copy(
+        update={
+            "expediente": "PcPG/2026/829652",
+            "enlace": "https://www.contratosdegalicia.gal/licitacion?N=829652",
+        }
+    )
+
+
+def test_documentos_manuales_por_carpeta(tmp_path: Path) -> None:
+    carpeta = tmp_path / "829652"
+    carpeta.mkdir()
+    for nombre in ("ANEXO.pdf", "PPT.pdf", "PCAP.pdf", "CORRECCION.pdf"):
+        (carpeta / nombre).write_bytes(PCAP.read_bytes())
+    (carpeta / "notas.txt").write_text("no es un pliego")
+    otra = tmp_path / "111111"  # carpeta de otra licitación: se ignora
+    otra.mkdir()
+    (otra / "PCAP.pdf").write_bytes(PCAP.read_bytes())
+
+    docs = documentos_manuales(_lic_galicia(), tmp_path)
+
+    assert [(d.tipo, d.nombre) for d in docs] == [
+        ("PCAP", "PCAP.pdf"),
+        ("PPT", "PPT.pdf"),
+        ("ANEXO", "ANEXO.pdf"),
+        ("OTRO", "CORRECCION.pdf"),
+    ]
+    assert all(d.url.startswith("file:") for d in docs)
+
+
+def test_documentos_manuales_sin_carpeta(tmp_path: Path) -> None:
+    assert documentos_manuales(_lic_galicia(), tmp_path) == []
+    assert documentos_manuales(_lic_galicia(), tmp_path / "no_existe") == []
+
+
+def test_descarga_de_fichero_local_no_copia_ni_usa_red(tmp_path: Path) -> None:
+    carpeta = tmp_path / "manual" / "829652"
+    carpeta.mkdir(parents=True)
+    (carpeta / "PCAP.pdf").write_bytes(PCAP.read_bytes())
+    ref = documentos_manuales(_lic_galicia(), tmp_path / "manual")[0]
+
+    ruta, sha1 = DescargadorDocumentos(tmp_path / "docs", intervalo_s=0).descargar(ref, "X")
+
+    assert ruta == carpeta / "PCAP.pdf" and len(sha1) == 40
+    assert not (tmp_path / "docs").exists()
+
+
+def test_fichero_local_inexistente_o_no_pdf_falla(tmp_path: Path) -> None:
+    falso = tmp_path / "PCAP.pdf"
+    falso.write_bytes(b"\x01\x02")
+    d = DescargadorDocumentos(tmp_path / "docs", intervalo_s=0)
+    with pytest.raises(DocumentoNoDescargable):
+        d.descargar(RefDocumento(tipo="PCAP", nombre="PCAP.pdf", url=falso.as_uri()), "X")
+    with pytest.raises(DocumentoNoDescargable):
+        d.descargar(RefDocumento(tipo="PCAP", nombre="x", url=(tmp_path / "no.pdf").as_uri()), "X")
 
 
 # ── Descarga ─────────────────────────────────────────────────────────────────

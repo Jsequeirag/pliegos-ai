@@ -1,0 +1,95 @@
+{
+  "es_ti": {
+    "valor": true,
+    "motivo": "Suministro de suscripciones de software (Invox Medical) de dictado por voz, transcripción automática de audio a texto y generación de informes estructurados con inteligencia artificial: software e IA."
+  },
+  "que_piden": {
+    "resumen": "Renovación para 2027, 2028 y 2029 de la suscripción anual de Invox Medical (Invox Genesis, Invox Dictation e Invox Aura) para el Instituto de Medicina Legal de Galicia: dictado por voz, transcripción de audio a texto y generación de informes estructurados con IA, hasta 10 usuarios concurrentes o 3.000 informes al mes. La empresa debe ser distribuidor autorizado del fabricante y dar soporte con respuesta de 2 horas en incidencias críticas.",
+    "objeto": {
+      "valor": "Suministro de las suscripciones anuales de Invox Medical (dictado por voz, transcripción e informes con IA) para el IMELGA, hasta 10 usuarios concurrentes o 3.000 informes mensuales",
+      "cita": "El objeto de esta contratación es el suministro de las suscripciones anuales de la solución comercial “Invox Medical”",
+      "documento": "PPT",
+      "pagina": 4
+    }
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {
+      "valor": 24000.0,
+      "cita": "Presupuesto base de licitación (IVA excluido): 24.000,00 €",
+      "documento": "PCAP",
+      "pagina": 3
+    },
+    "importe_con_iva": {
+      "valor": 29040.0,
+      "cita": "2.3. Presupuesto base de 29,040.00 €",
+      "documento": "PCAP",
+      "pagina": 3
+    },
+    "valor_estimado": {
+      "valor": 24000.0,
+      "cita": "Valor estimado: 24.000,00 €",
+      "documento": "PCAP",
+      "pagina": 3
+    },
+    "duracion": {
+      "valor": "3 años desde la activación de las suscripciones (anualidades 2027, 2028 y 2029; la primera, al vencer la suscripción vigente el 01/05/2027)",
+      "cita": "16.1. Plazo de ejecución La vigencia del contrato será de 3 años a contar desde el día en",
+      "documento": "PCAP",
+      "pagina": 7
+    },
+    "prorrogas": {
+      "valor": "No",
+      "cita": "16.3. Prórroga No se establece",
+      "documento": "PCAP",
+      "pagina": 7
+    },
+    "forma_pago": {
+      "valor": "3 facturas, una por anualidad, tras confirmarse la activación anual del software (factura electrónica por el SEF de la Xunta)",
+      "cita": "21.2. Facturación El pago se hará en 3 facturas, correspondiendo a las 3 anualidades previstas, una vez se confirme la activación anual del software a suministrar.",
+      "documento": "PCAP",
+      "pagina": 9
+    }
+  },
+  "baremo": {
+    "criterios": [
+      {
+        "lote": null,
+        "criterio": "Precio (criterio único)",
+        "tipo": "automatico",
+        "puntos": 100,
+        "como_se_calcula": "Con una única oferta, 100 puntos. Con 2 a 5 ofertas admitidas y con más de 5, fórmula según la baja de cada oferta (Bi) respecto a la baja de la más económica (Be); ver la fórmula literal.",
+        "cita": "1. Precio 100",
+        "documento": "PCAP",
+        "pagina": 5
+      }
+    ],
+    "formula_precio": {
+      "valor": "En caso de que exista una única oferta sobre la que aplicar la valoración del criterio precio, esta oferta se puntuará con el valor máximo del rango de puntos posibles de este criterio. • En caso de que existan entre 2 y 5 propuestas admitidas (ambos valores incluidos) en el procedimiento de contratación ( Bi) 1 Vi=100× 8−n∀ Bi Be • En caso de que existan más de 5 propuestas admitidas en el procedimiento de contratación: ( Bi)1 Vi=100× 2∀ Bi Be Donde: Vi = Valoración de la propuesta económica presentada en escala de 0- 100 puntos Bi = Baja de la propuesta para a que se quiere determinar la puntuación Be = Baja de la propuesta más económica de todas las admitidas n = Número de propuestas admitidas",
+      "cita": "Vi=100× 8−n∀ Bi",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "baja_temeraria": {
+      "valor": "En concreto, para determinar el carácter anormal o desproporcionado de las ofertas se considerará que están incursas en presunción de temeridad las proposiciones con una Bi que exceda en 10 o mas unidades porcentuales al valor de la “Baja de referencia” (Br). En la aplicación de estas fórmulas se entenderá por “baja de la propuesta” (Bi) el porcentaje que represente la diferencia entre el presupuesto base de licitación (IVA excluido) y el presupuesto de la oferta presentada (IVA excluido) expresado en tanto por ciento sobre el presupuesto base de licitación (IVA excluido). Para la obtención de Br se requiere previamente la definición de “baja media” (Bm): 1 n Bm= ×∑Bi n i=1 • En caso de que existan 5 o menos propuestas admitidas en el procedimiento de contratación: Br=Bm • En caso de que existan más de 5 propuestas admitidas en el procedimiento de contratación: Se determinará inicialmente la “desviación típica” de las bajas ofertadas: √ 1 n σ= ×∑(Bi−Bm)2 n i=1 Para el cálculo de Br se elegirán, entre todas las ofertas, tan sólo aquellas con una baja que esté comprendida en el intervalo Bm ± σ, es decir: (Bm−σ)≤Bi≤(Bm+σ) Finalmente se establecerá el valor de la “baja de referencia” (Br) como la media aritmética de las ba- jas de las ofertas que cumplan la condición anterior.",
+      "cita": "están incursas en presunción de temeridad las proposiciones con una Bi que exceda en 10 o mas",
+      "documento": "PCAP",
+      "pagina": 8
+    },
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "donde_presentar": {
+      "valor": "Electrónicamente, en el Sistema de Licitación Electrónica de la Xunta de Galicia (SILEX): www.conselleriadefacenda.es/silex",
+      "cita": "Las ofertas se presentarán a través del Sistema de Licitación Electrónica de la Xunta de Galicia (SILEX).",
+      "documento": "PCAP",
+      "pagina": 27
+    }
+  },
+  "observaciones": "El anuncio (XML) da 29.040,00 € como presupuesto sin IVA, pero el pliego indica que esa cifra es con IVA: sin IVA son 24.000,00 € (IVA 5.040,00 €), que también es el valor estimado. La licitación sigue por debajo de 70.000 €. La fórmula del precio se copia tal como sale del PDF, que pierde la disposición de los exponentes; probablemente es Vi = 100 × (Bi/Be)^(1/(8−n)) con 2 a 5 ofertas y Vi = 100 × (Bi/Be)^(1/2) con más de 5. El pliego fija el cierre a las 14:00 del día indicado en la publicación oficial, sin dar la fecha (XML: 11/12/2026 14:00). La corrección de errores del 24/11/2026 solo cambia el recurso contra la resolución de aprobación. La plataforma de Galicia no enlaza los pliegos en el feed: se descargaron a mano de la ficha oficial."
+}

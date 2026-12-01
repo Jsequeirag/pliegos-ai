@@ -301,3 +301,12 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   extracción con `modelo = "claude-code (agente)"`. Principio II intacto: ningún dato entra sin cita verificada.
   Además, si el pliego no da el cierre o dónde presentar, se usa el dato del XML marcado «(anuncio)».
 
+- **2026-12-01 · Pliegos descargados a mano (`rutas.manual`, por defecto `data/manual/`).** Algunas plataformas
+  autonómicas que llegan por la 1044 (p. ej. Contratos Públicos de Galicia) no enlazan los pliegos en el XML y los
+  sirven en una pestaña de la ficha que no se puede leer de forma automática, así que S10 no los encuentra. Ahora se
+  pueden descargar a mano **de la ficha oficial** y dejarlos en `data/manual/<identificador>/` (`PCAP.pdf`, `PPT.pdf`,
+  `ANEXO*.pdf`; el resto, como `OTRO`). `<identificador>` es cualquier fragmento de ≥ 5 caracteres del expediente o
+  del enlace oficial (p. ej. `829652`). Si existe esa carpeta, sus documentos tienen prioridad, se leen en su sitio
+  (sin copiarlos ni usar la red) y nunca se borran aunque fallen. Pasan por la misma extracción y el mismo validador
+  de citas, así que el principio II no cambia. Como `data/` no se versiona, los PDF se quedan en local; la ficha de
+  la web enlaza a la ficha oficial, de donde se descargaron.

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { IconoDescargar } from "@/components/Iconos";
 import TablaLicitaciones, { type FilaTabla } from "@/components/TablaLicitaciones";
-import { Aviso, Tarjeta } from "@/components/Ui";
+import { Aviso, Tarjeta, boton } from "@/components/Ui";
 import { conBase, fechaLarga, hayExcel, slug } from "@/lib/data";
 import type { ResultadoDia } from "@/lib/types";
 
@@ -18,17 +19,31 @@ export default function ResultadosDia({ resultado }: { resultado: ResultadoDia }
     avisos: (f.no_verificado?.length ?? 0) + (f.discrepancias?.length ?? 0),
     porLote: f.por_lote ?? false,
   }));
-  const boton = "rounded-lg border border-slate-300 bg-white px-3 py-1.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900";
 
   return (
-    <section className="space-y-5">
-      <div className="space-y-1">
-        <h2 className="text-2xl font-bold tracking-tight">
-          {r.incluidas} licitaciones TI publicadas el <span className="capitalize">{fechaLarga(fecha)}</span>
-        </h2>
-        <p className="text-sm text-slate-500">
-          Generado el {new Date(resultado.generado).toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}
-        </p>
+    <section className="space-y-6" aria-labelledby="titulo-resultados">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h2 id="titulo-resultados" className="text-xl font-semibold tracking-tight">
+            {r.incluidas} licitaciones TI publicadas el {fechaLarga(fecha)}
+          </h2>
+          <p className="text-sm text-tenue">
+            Actualizado el {new Date(resultado.generado).toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/${fecha}/descartes/`} className={boton.fantasma}>
+            Ver {resultado.descartes.length} descartes
+          </Link>
+          <a href={conBase(`/data/${fecha}/resultado.json`)} className={boton.secundario}>
+            <IconoDescargar /> JSON
+          </a>
+          {hayExcel(fecha) && (
+            <a href={conBase(`/data/${fecha}/resultado.xlsx`)} className={boton.primario}>
+              <IconoDescargar /> Descargar Excel
+            </a>
+          )}
+        </div>
       </div>
 
       {resultado.es_ejemplo && <Aviso tipo="ambar">Datos de ejemplo: no son resultados reales.</Aviso>}
@@ -39,25 +54,11 @@ export default function ResultadosDia({ resultado }: { resultado: ResultadoDia }
         </Aviso>
       )}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Tarjeta titulo="Licitaciones TI" valor={r.incluidas} detalle="< 70.000 € sin IVA" />
-        <Tarjeta titulo="Candidatas revisadas" valor={r.candidatas.toLocaleString("es-ES")} />
-        <Tarjeta titulo="Campos no verificados" valor={r.campos_no_verificados} />
-        <Tarjeta titulo="Contratos menores TI" valor={r.menores_ti_del_dia ?? "—"} detalle="ese día (solo se cuentan, S4)" />
-      </div>
-
-      <div className="flex flex-wrap gap-3 text-sm">
-        {hayExcel(fecha) && (
-          <a href={conBase(`/data/${fecha}/resultado.xlsx`)} className={boton}>
-            Descargar Excel
-          </a>
-        )}
-        <a href={conBase(`/data/${fecha}/resultado.json`)} className={boton}>
-          Descargar JSON
-        </a>
-        <Link href={`/${fecha}/descartes/`} className={boton}>
-          Ver {resultado.descartes.length} descartes revisables
-        </Link>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Tarjeta titulo="Licitaciones TI" valor={r.incluidas} detalle="Importe < 70.000 € sin IVA" />
+        <Tarjeta titulo="Candidatas revisadas" valor={r.candidatas.toLocaleString("es-ES")} detalle="Anuncios del día" />
+        <Tarjeta titulo="Campos no verificados" valor={r.campos_no_verificados} detalle="Cita no hallada en el pliego" />
+        <Tarjeta titulo="Contratos menores TI" valor={r.menores_ti_del_dia ?? "—"} detalle="Ese día (solo se cuentan, S4)" />
       </div>
 
       <TablaLicitaciones filas={filas} fecha={fecha} />

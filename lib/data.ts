@@ -66,6 +66,12 @@ export function fechaLarga(iso: string): string {
   });
 }
 
+/** Fecha larga con solo la primera letra en mayúscula: «Martes, 24 de noviembre de 2026». */
+export function fechaTitulo(iso: string): string {
+  const texto = fechaLarga(iso);
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 export function fechaCorta(iso: string | null | undefined): string {
   if (!iso) return "—";
   const [a, m, d] = iso.slice(0, 10).split("-");

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { BotonGitHub } from "@/components/GitHub";
+import Navegacion from "@/components/Navegacion";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const texto = IBM_Plex_Sans({ variable: "--font-texto", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const codigo = IBM_Plex_Mono({ variable: "--font-codigo", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: "Licitaciones TI · PLACSP",
@@ -13,27 +14,55 @@ export const metadata: Metadata = {
     "Licitaciones públicas españolas de desarrollo web, software e IA por debajo de 70.000 € sin IVA, con los pliegos leídos y citados.",
 };
 
+function Logotipo() {
+  return (
+    <Link href="/" className="flex items-center gap-2.5">
+      <span
+        aria-hidden
+        className="flex h-8 w-8 items-center justify-center rounded-md bg-primario text-[13px] font-bold tracking-tight text-white dark:text-fondo"
+      >
+        TI
+      </span>
+      <span className="leading-tight">
+        <span className="block whitespace-nowrap text-[15px] font-semibold">Licitaciones TI</span>
+        <span className="hidden text-xs text-tenue sm:block">Pliegos leídos y verificados</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="text-base font-semibold tracking-tight">
-              Licitaciones TI <span className="text-slate-400">· PLACSP</span>
-            </Link>
-            <nav className="flex items-center gap-4 text-sm">
-              <Link href="/metodologia/" className="hover:text-sky-700">
-                Metodología
-              </Link>
-              <BotonGitHub />
-            </nav>
+    <html lang="es" className={`${texto.variable} ${codigo.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-superficie focus:px-3 focus:py-2"
+        >
+          Saltar al contenido
+        </a>
+        <header className="sticky top-0 z-40 border-b border-borde bg-superficie/90 backdrop-blur supports-[backdrop-filter]:bg-superficie/80">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+            <Logotipo />
+            <div className="flex items-center gap-2">
+              <Navegacion />
+              <span aria-hidden className="mx-1 hidden h-5 w-px bg-borde sm:block" />
+              <span className="hidden sm:block">
+                <BotonGitHub />
+              </span>
+            </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-        <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800">
-          Datos abiertos de la Plataforma de Contratación del Sector Público (sindicación 643 y 1044). Cada dato de los
-          pliegos lleva su cita literal y página.
+
+        <main id="contenido" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+          {children}
+        </main>
+
+        <footer className="border-t border-borde bg-superficie">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 text-xs text-tenue sm:flex-row sm:justify-between sm:px-6">
+            <p>Fuente: datos abiertos de la Plataforma de Contratación del Sector Público (sindicación 643 y 1044).</p>
+            <p>Cada dato de los pliegos lleva su cita literal y página.</p>
+          </div>
         </footer>
       </body>
     </html>

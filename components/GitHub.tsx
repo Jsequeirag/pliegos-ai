@@ -8,16 +8,16 @@ export function IconoGitHub({ tamano = 20 }: { tamano?: number }) {
   );
 }
 
-/** Botón destacado al repositorio: icono grande, alto contraste y foco visible. */
+/** Enlace al repositorio: botón secundario con icono; `grande` para la cabecera de la portada. */
 export function BotonGitHub({ grande = false }: { grande?: boolean }) {
-  const tam = grande ? "px-5 py-3 text-base" : "px-4 py-2 text-sm";
+  const tam = grande ? "h-10 px-4" : "h-8 px-3";
   return (
     <a
       href={REPO_URL}
-      className={`inline-flex items-center gap-2 rounded-lg bg-slate-900 font-semibold text-white shadow-md ring-1 ring-slate-900/10 transition hover:-translate-y-0.5 hover:bg-slate-700 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 ${tam}`}
+      className={`inline-flex items-center gap-2 rounded-md border border-borde-fuerte bg-superficie text-sm font-medium text-texto transition-colors hover:bg-superficie-2 ${tam}`}
     >
-      <IconoGitHub tamano={grande ? 24 : 20} />
-      Ver código en GitHub
+      <IconoGitHub tamano={16} />
+      {grande ? "Ver código en GitHub" : "GitHub"}
     </a>
   );
 }

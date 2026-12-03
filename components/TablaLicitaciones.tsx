@@ -37,10 +37,10 @@ const ESTADOS = {
 } as const;
 
 const FILTROS: { id: Filtro; texto: string }[] = [
-  { id: "todas", texto: "Todas" },
-  { id: "leidos", texto: "Leídos" },
+  { id: "leidos", texto: "Leídas" },
   { id: "pendientes", texto: "Pendientes" },
   { id: "excluida", texto: "Fuera de temática" },
+  { id: "todas", texto: "Todas" },
 ];
 
 /** Minúsculas y sin tildes, para buscar «informatica» y encontrar «informática». */

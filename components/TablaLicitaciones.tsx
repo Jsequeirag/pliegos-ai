@@ -60,7 +60,7 @@ function partesCierre(iso: string | null): { fecha: string; hora: string } | nul
 export default function TablaLicitaciones({ filas, fecha }: { filas: FilaTabla[]; fecha: string }) {
   const router = useRouter();
   const [busqueda, setBusqueda] = useState("");
-  const [filtro, setFiltro] = useState<Filtro>("todas");
+  const [filtro, setFiltro] = useState<Filtro>(() => (filas.some((f) => f.pliegos === "leidos") ? "leidos" : "todas"));
   const [orden, setOrden] = useState<SortingState>([{ id: "importe", desc: false }]);
 
   const conteos = useMemo(() => {

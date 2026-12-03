@@ -47,13 +47,13 @@ filtro:
   keywords:
     es: [software, aplicacion, aplicaciones, aplicativo, "desarrollo web", "pagina web", "portal web", "sitio web",
          plataforma, "inteligencia artificial", chatbot, "aprendizaje automatico", "sistema de informacion",
-         "app movil", programacion, "licencias de software", "mantenimiento evolutivo", "administracion electronica",
+         "app movil", programacion, web, "entorno digital", "licencias de software", "mantenimiento evolutivo", "administracion electronica",
          "sede electronica", saas, informatic]
     ca: [programari, aplicacio, "desenvolupament web", "pagina web", "portal web", "lloc web", plataforma,
-         "intel·ligencia artificial", "sistema d'informacio", llicencies]
-    eu: [software, aplikazio, "web orri", "web gune", ataria, plataforma, "adimen artifizial", lizentzia]
+         "intel·ligencia artificial", "sistema d'informacio", llicencies, "entorn digital"]
+    eu: [software, aplikazio, "web orri", "web gune", ataria, plataforma, "adimen artifizial", lizentzia, "ingurune digital"]
     gl: [software, aplicacion, "desenvolvemento web", "paxina web", "portal web", plataforma,
-         "intelixencia artificial", "sistema de informacion", licenzas]
+         "intelixencia artificial", "sistema de informacion", licenzas, "contorna dixital", "contorno dixital"]
   # Con keyword negativa y sin CPV TI → descarte con motivo (va a descartes_relevantes si hay señal TI).
   keywords_negativas: ["plataforma elevadora", "plataforma logistica", "aplicacion de pintura",
                        "aplicacion de fitosanitarios", "dominio publico", "licencia de uso", "licencia de ocupacion"]

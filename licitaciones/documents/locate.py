@@ -1,4 +1,4 @@
-"""Localiza los documentos a leer de una licitación: PCAP → PPT → anexos de criterios (plan.md §4).
+"""Localiza los documentos a leer de una licitación: PCAP → PPT → anexos (cuadro de características y criterios).
 
 Si el XML no enlaza PCAP ni PPT, se buscan en la ficha oficial de la licitación (S10): la página de
 PLACSP o de la plataforma autonómica a la que apunta `enlace`. Solo se sigue ese enlace oficial.
@@ -21,6 +21,8 @@ from licitaciones.models import Licitacion, RefDocumento
 from licitaciones.texto import normalizar
 
 _ANEXO_CRITERIOS = re.compile(r"criteri|baremo|valoraci|puntuaci|adjudicaci|proposici|oferta economica")
+# El PCAP puede ser un pliego tipo: entonces los datos del contrato están en uno de estos anexos.
+_ANEXO_DATOS = re.compile(r"(cuadro|quadre).{0,4}(de )?caracter|caratula|anex[oe]s?.{0,12}(pcap|pliego|plec)")
 _PCAP = re.compile(r"\bpcap\b|clausulas administrativas|cláusulas administrativas|pliego administrativo|\bpca\b")
 _PPT = re.compile(r"\bppt\b|prescripciones tecnicas|pliego tecnico|especificaciones tecnicas")
 _DOCUMENTO = re.compile(r"\.(pdf|docx?|odt)(\?|$)|GetDocumentByIdServlet|download|descarga", re.IGNORECASE)
@@ -30,9 +32,9 @@ def documentos_a_leer(lic: Licitacion, max_anexos: int = 3) -> list[RefDocumento
     """Documentos en orden de prioridad, sin repetir URL."""
     pcap = [d for d in lic.documentos if d.tipo == "PCAP"]
     ppt = [d for d in lic.documentos if d.tipo == "PPT"]
-    anexos = [
-        d for d in lic.documentos if d.tipo in ("ANEXO", "OTRO") and _ANEXO_CRITERIOS.search(normalizar(d.nombre))
-    ]
+    otros = [(d, normalizar(d.nombre)) for d in lic.documentos if d.tipo in ("ANEXO", "OTRO")]
+    anexos = [d for d, nombre in otros if _ANEXO_DATOS.search(nombre)]
+    anexos += [d for d, nombre in otros if d not in anexos and _ANEXO_CRITERIOS.search(nombre)]
     vistos: set[str] = set()
     resultado: list[RefDocumento] = []
     for doc in [*pcap, *ppt, *anexos[:max_anexos]]:
@@ -99,7 +101,7 @@ def documentos_en_ficha(contenido_html: bytes | str, url_ficha: str) -> list[Ref
             tipo = "PCAP"
         elif _PPT.search(texto):
             tipo = "PPT"
-        elif _ANEXO_CRITERIOS.search(texto) or "anexo" in texto:
+        elif _ANEXO_DATOS.search(texto) or _ANEXO_CRITERIOS.search(texto) or "anexo" in texto:
             tipo = "ANEXO"
         else:
             continue

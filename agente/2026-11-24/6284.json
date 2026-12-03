@@ -1,26 +1,95 @@
 {
-  "es_ti": {"valor": true, "motivo": "Suministro de licencia del software Signals ChemDraw University Edition con mantenimiento, soporte y actualizaciones (CPV 48000000)."},
+  "es_ti": {
+    "valor": true,
+    "motivo": "Suministro de licencia del software Signals ChemDraw University Edition con mantenimiento, soporte y actualizaciones (CPV 48000000)."
+  },
   "que_piden": {
     "resumen": "Renovación por un año de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) para la docencia en varios centros de la Universidad de Sevilla, con soporte técnico telefónico y actualización automática de versiones durante la vigencia del contrato. La licencia actual estuvo vigente del 11/11/2025 al 10/11/2026.",
-    "objeto": {"valor": "Suministro de licencia Signals ChemDraw University con mantenimiento y soporte de un año, para docencia", "cita": "El objeto del contrato es el suministro de licencia Signals Chemdraw University con\ncobertura de servicios de mantenimiento y soporte de un año", "documento": "PPT", "pagina": 1}
+    "objeto": {
+      "valor": "Suministro de licencia Signals ChemDraw University con mantenimiento y soporte de un año, para docencia",
+      "cita": "El objeto del contrato es el suministro de licencia Signals Chemdraw University con\ncobertura de servicios de mantenimiento y soporte de un año",
+      "documento": "PPT",
+      "pagina": 1
+    }
   },
   "cuanto_pagan": {
-    "importe_sin_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "importe_con_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "valor_estimado": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "duracion": {"valor": "1 año de mantenimiento y soporte", "cita": "CHEMDRAW UNIVERSITY EDITION MEDIUM (151 a 300\nusuarios) , CON COBERTURA DE MANTENIMIENTO Y SOPORTE\nDE UN AÑO", "documento": "PPT", "pagina": 1},
-    "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "forma_pago": {"valor": "Factura electrónica a través de FACe (destinatario y códigos DIR3 en el Anexo I)", "cita": "El punto general de entradas de facturas electrónicas se realiza a través de FACe.", "documento": "PCAP", "pagina": 1}
+    "importe_sin_iva": {
+      "valor": 21098.0,
+      "cita": "a) Importe neto: 21.098,00 €",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "importe_con_iva": {
+      "valor": 25528.58,
+      "cita": "c) Importe total: 25.528,58 €",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "valor_estimado": {
+      "valor": 21098.0,
+      "cita": "05.- VALOR ESTIMADO DEL CONTRATO (sin incluir IVA)\n- 21.098,00 €",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "duracion": {
+      "valor": "Desde el 11/11/2026 (o la formalización, si es posterior) hasta el 10/11/2027",
+      "cita": "- Entrega/puesta a disposición: 11/11/2026 o fecha de formalización si fuese posterior\n- Duración: Hasta el 10/11/2027",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "prorrogas": {
+      "valor": "No procede",
+      "cita": "13.- POSIBILIDAD DE PRÓRROGA\n- No procede",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "forma_pago": {
+      "valor": "Facturación anual anticipada a partir del 1 de enero de 2027, con factura electrónica por FACe",
+      "cita": "- Facturación anual anticipada a partir del 1 de enero de 2027",
+      "documento": "ANEXO",
+      "pagina": 1
+    }
   },
   "baremo": {
-    "criterios": [],
-    "formula_precio": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "baja_temeraria": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "total_puntos": null
+    "criterios": [
+      {
+        "lote": null,
+        "criterio": "Valoración económica del precio (criterio único)",
+        "tipo": "automatico",
+        "puntos": 100,
+        "como_se_calcula": "Puntos = Puntuación máxima x Oferta más baja / Oferta licitador",
+        "cita": "Valoración económica del precio: máximo 100 puntos",
+        "documento": "ANEXO",
+        "pagina": 5
+      }
+    ],
+    "formula_precio": {
+      "valor": "Puntos = Puntuación máxima x Oferta más baja / Oferta licitador",
+      "cita": "Fórmula de la valoración económica: Puntos = Puntuación máxima x Oferta más baja / Oferta licitador",
+      "documento": "ANEXO",
+      "pagina": 5
+    },
+    "baja_temeraria": {
+      "valor": "Se considerarán, en principio, desproporcionadas o anormales las ofertas que se encuentren en los supuestos\nestablecidos en el artículo 85 del Real Decreto 1098/2001 por el que se aprueba el Reglamento General de la Ley\nde Contratos de las Administraciones Públicas.",
+      "cita": "Se considerarán, en principio, desproporcionadas o anormales las ofertas que se encuentren en los supuestos\nestablecidos en el artículo 85 del Real Decreto 1098/2001 por el que se aprueba el Reglamento General de la Ley\nde Contratos de las Administraciones Públicas.",
+      "documento": "ANEXO",
+      "pagina": 5
+    },
+    "total_puntos": 100
   },
   "cierre": {
-    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "donde_presentar": {"valor": null, "cita": null, "documento": null, "pagina": null}
+    "fecha_hora": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "donde_presentar": {
+      "valor": "Solo de forma electrónica, con la Herramienta de Preparación y Presentación de ofertas de la Plataforma de Contratación del Sector Público",
+      "cita": "exclusivamente de forma electrónica a través de la Herramienta de\nPreparación y Presentación de ofertas que la Plataforma de Contratación del Sector Público",
+      "documento": "ANEXO",
+      "pagina": 4
+    }
   },
-  "observaciones": "El PCAP publicado es el pliego tipo de la Universidad de Sevilla y remite al Anexo I (presupuesto, valor estimado, plazos, lugar de presentación) y al Anexo III (criterios de adjudicación y su ponderación), que no forman parte del documento descargado. Datos del XML: 21.098,00 € sin IVA, 25.528,58 € con IVA, cierre 10/12/2026 18:00. Comunicaciones a través de la Plataforma de Contratación del Sector Público."
+  "observaciones": "El PCAP es el pliego tipo de la Universidad de Sevilla; los datos del contrato están en el documento «04 ANEXOS PCAP» (Anexos I y III). El plazo de presentación se remite al anuncio (XML: 10/12/2026 18:00). Anualidad 2027: 25.129,83 € con el IVA no deducible."
 }

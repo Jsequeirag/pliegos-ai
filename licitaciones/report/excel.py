@@ -11,6 +11,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
 from licitaciones.models import Campo, FichaResultado, ResultadoDia
+from licitaciones.report import bloques
 
 PENDIENTE = "Pendiente de lectura de pliegos"
 COLUMNAS_RESUMEN = [
@@ -59,19 +60,16 @@ def fila_resumen(f: FichaResultado) -> list[object]:
         f.organo,
         f.titulo,
         f.enlace,
-        f.importe_sin_iva,
-        f.importe_con_iva,
-        f.valor_estimado,
+        bloques.importe(f, "importe_sin_iva"),
+        bloques.importe(f, "importe_con_iva"),
+        bloques.importe(f, "valor_estimado"),
         bloque(cuanto.duracion if cuanto else None, f.duracion_xml),
         bloque(cuanto.prorrogas if cuanto else None, f.prorroga_xml),
         bloque(cuanto.forma_pago if cuanto else None),
         ext.que_piden.resumen if ext else PENDIENTE,
-        bloque(ext.baremo.formula_precio if ext else None),
+        bloques.formula_precio(f) if pliego else PENDIENTE,
         bloque(ext.baremo.baja_temeraria if ext else None),
-        bloque(
-            ext.cierre.fecha_hora if ext else None,
-            f.fin_plazo_xml.strftime("%d/%m/%Y %H:%M") if f.fin_plazo_xml else None,
-        ),
+        bloques.cierre(f) or (None if pliego else PENDIENTE),
         bloque(ext.cierre.donde_presentar if ext else None, f.donde_presentar_xml),
         ", ".join(f.cpv),
         ", ".join(f.fuentes),

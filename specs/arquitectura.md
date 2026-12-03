@@ -136,7 +136,7 @@ flowchart LR
 
 ### 2.4 Documentos (`documents/`)
 
-- **Localización**: PCAP → PPT → anexos de criterios desde el XML; si no hay pliegos enlazados, la ficha oficial (S10).
+- **Localización**: PCAP → PPT → cuadro de características → anexos de criterios desde el XML; si no hay pliegos enlazados, la ficha oficial (S10).
 - **Descarga**: caché `data/docs/<expediente_norm>/<sha1(url)>.<ext>`, tipo detectado por contenido (PDF, DOCX, HTML).
 - **Texto por página**: pdfplumber + tablas serializadas en Markdown; OCR Tesseract `spa` si una página tiene menos de
   50 caracteres (opcional: si Tesseract no está instalado, se avisa y se sigue). DOCX y HTML se trocean en «páginas».

@@ -194,6 +194,21 @@ def test_keyword_ti_sin_cpv_ti_es_dudoso(titulo: str, idioma: str) -> None:
     assert any("palabra clave" in m for m in d.motivos)
 
 
+@pytest.mark.parametrize(
+    "titulo",
+    [
+        # Título real del 24/11/2026 (exp. 2026-02): su pliego pide desarrollar y mantener la web corporativa
+        "Contratación del servicio integral de comunicación, difusión y gestión del entorno digital de Mobility Lab",
+        "Servei de comunicació i gestió de l'entorn digital del museu",
+        "Servizo de xestión da contorna dixital do concello",
+        "Fundazioaren ingurune digitala kudeatzeko zerbitzua",
+        "Mantenimiento de la web municipal",
+    ],
+)
+def test_entorno_digital_o_web_en_el_titulo_es_dudoso(titulo: str) -> None:
+    assert _sin_cpv_ti(titulo).estado == "dudoso"
+
+
 def test_keyword_admite_plural_y_mayusculas_sin_tildes() -> None:
     assert _sin_cpv_ti("MANTENIMIENTO DE APLICACIONES INFORMÁTICAS").estado == "dudoso"
 

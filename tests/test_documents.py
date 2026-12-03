@@ -53,6 +53,34 @@ def test_anexo_de_criterios_se_incluye() -> None:
     assert "ANEXO II Proposicion economica.doc" in [d.nombre for d in docs]
 
 
+@pytest.mark.parametrize(
+    "nombre",
+    [
+        # Nombres reales del 24/11/2026: el PCAP es un pliego tipo y los datos del contrato están en este anexo
+        "Cuadro de caracteristicas.pdf",
+        "04 ANEXOS PCAP.pdf",
+        "Cuadro_Características_Comunicación.pdf",
+        "Carátula del contrato.pdf",
+        "Quadre de característiques.pdf",
+    ],
+)
+def test_cuadro_de_caracteristicas_y_anexos_del_pcap_se_leen(nombre: str) -> None:
+    base = lic()
+    anexo = RefDocumento(tipo="ANEXO", nombre=nombre, url="https://x.es/cuadro.pdf")
+    docs = documentos_a_leer(base.model_copy(update={"documentos": [*base.documentos, anexo]}))
+    assert nombre in [d.nombre for d in docs]
+
+
+def test_cuadro_de_caracteristicas_va_antes_que_otros_anexos() -> None:
+    base = lic()
+    nombres = ["Modelo de proposicion.pdf", "Oferta economica.pdf", "Anexos.pdf", "Cuadro de caracteristicas.pdf"]
+    anexos = [RefDocumento(tipo="ANEXO", nombre=n, url=f"https://x.es/{i}.pdf") for i, n in enumerate(nombres)]
+    docs = documentos_a_leer(base.model_copy(update={"documentos": [*base.documentos, *anexos]}))
+    leidos = [d.nombre for d in docs if d.tipo == "ANEXO"]
+    assert leidos[0] == "Cuadro de caracteristicas.pdf"
+    assert len(leidos) == 3  # max_anexos
+
+
 def test_sin_pcap_ni_ppt_necesita_ficha() -> None:
     assert necesita_ficha(lic("1044_anulada.xml"))
     assert not necesita_ficha(lic())

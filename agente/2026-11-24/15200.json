@@ -1,0 +1,125 @@
+{
+  "es_ti": {
+    "valor": true,
+    "motivo": "Contrato mixto de comunicación y entorno digital: incluye el desarrollo, mantenimiento y evolución de la web corporativa (PPT 3.7), y el cuadro de características suma los CPV 72413000 (diseño de sitios web) y 72421000 (desarrollo de aplicaciones de internet). Ante la duda, se incluye."
+  },
+  "que_piden": {
+    "resumen": "Servicio integral de comunicación, difusión y gestión del entorno digital de Mobility Lab Vitoria-Gasteiz durante un año: estrategia, prensa, redes sociales, diseño y audiovisual. La parte web comprende el mantenimiento del CMS, nuevas páginas y funcionalidades, SEO, analítica, accesibilidad, seguridad y copias, y la puesta en marcha de un CRM.",
+    "objeto": {
+      "valor": "Comunicación, difusión y gestión del entorno digital, con desarrollo, mantenimiento y evolución de la web corporativa",
+      "cita": "Gestión, desarrollo, mantenimiento y evolución de la web corporativa y del entorno\ndigital asociado.",
+      "documento": "PPT",
+      "pagina": 4
+    }
+  },
+  "cuanto_pagan": {
+    "importe_sin_iva": {
+      "valor": 42000.0,
+      "cita": "Presupuesto de licitación (IVA excluido) 42.000,00 euros",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "importe_con_iva": {
+      "valor": 50820.0,
+      "cita": "PRESUPUESTO BASE DE LICITACIÓN: 50.820 euros (IVA incluido)",
+      "documento": "ANEXO",
+      "pagina": 2
+    },
+    "valor_estimado": {
+      "valor": 84000.0,
+      "cita": "VALOR ESTIMADO TOTAL (IVA excluido) 84.000,00 euros",
+      "documento": "ANEXO",
+      "pagina": 1
+    },
+    "duracion": {
+      "valor": "12 meses desde el día siguiente a la formalización",
+      "cita": "El contrato tendrá una duración de 12 meses",
+      "documento": "ANEXO",
+      "pagina": 9
+    },
+    "prorrogas": {
+      "valor": "Posibilidad de 1 año (42.000 € más, sin IVA)",
+      "cita": "Prórrogas: Posibilidad de 1 año",
+      "documento": "ANEXO",
+      "pagina": 9
+    },
+    "forma_pago": {
+      "valor": "Factura mensual por 1/12 del importe de adjudicación, por transferencia con vencimiento máximo de 30 días naturales",
+      "cita": "días naturales. Se facturará mensualmente y el importe de cada factura será el importe de\nadjudicación, más el IVA correspondiente, dividido entre doce.",
+      "documento": "PPT",
+      "pagina": 11
+    }
+  },
+  "baremo": {
+    "criterios": [
+      {
+        "lote": null,
+        "criterio": "Oferta económica",
+        "tipo": "automatico",
+        "puntos": 50,
+        "como_se_calcula": "P = 50 · B₀ / B_Máx; B₀ baja de la oferta en %, B_Máx baja máxima de las ofertas no excluidas por anormales.",
+        "cita": "Criterio 1. Oferta económica. Máximo 50 puntos",
+        "documento": "ANEXO",
+        "pagina": 6
+      },
+      {
+        "lote": null,
+        "criterio": "Experiencia acreditada del licitador",
+        "tipo": "automatico",
+        "puntos": 15,
+        "como_se_calcula": "Certificados de buena ejecución: espacios de experimentación hasta 5 puntos, espacios de datos hasta 5, movilidad y logística hasta 5.",
+        "cita": "Criterio 2. Experiencia acreditada del licitador Máximo 15 puntos",
+        "documento": "ANEXO",
+        "pagina": 6
+      },
+      {
+        "lote": null,
+        "criterio": "Metodología y planes para la organización del servicio",
+        "tipo": "juicio_valor",
+        "puntos": 30,
+        "como_se_calcula": "Enfoque y planificación hasta 7; estrategia de comunicación 8; capacidad operativa 6; gestión del entorno web, digital y CRM 6; seguimiento e indicadores 3.",
+        "cita": "Criterio 3. Metodología y planes para la organización del servicio Máximo 30 puntos",
+        "documento": "ANEXO",
+        "pagina": 6
+      },
+      {
+        "lote": null,
+        "criterio": "Propuesta de mejoras",
+        "tipo": "juicio_valor",
+        "puntos": 5,
+        "como_se_calcula": "Captación y dinamización de agentes hasta 1,5; presencia en eventos y proyectos europeos hasta 2,5; formación o acompañamiento hasta 1.",
+        "cita": "Criterio 4. Propuesta de mejoras. Máximo 5 puntos",
+        "documento": "ANEXO",
+        "pagina": 6
+      }
+    ],
+    "formula_precio": {
+      "valor": "𝑩𝟎\nSiendo:\n𝑷=𝟓𝟎·\nP: la puntuación de la empresa candidata.\n𝑩𝑴á𝒙",
+      "cita": "𝑩𝟎\nSiendo:\n𝑷=𝟓𝟎·\nP: la puntuación de la empresa candidata.\n𝑩𝑴á𝒙",
+      "documento": "ANEXO",
+      "pagina": 6
+    },
+    "baja_temeraria": {
+      "valor": "Serán consideradas ofertas anormalmente bajas:\n Cuando, concurriendo un solo licitador, la oferta sea inferior al presupuesto base de licitación\ndel contrato (IVA no incluido) en más de 25 unidades porcentuales.\n Cuando concurran dos licitadores, la que sea inferior en más de 20 unidades porcentuales a la\notra oferta.\n Cuando concurran tres licitadores, las que sean inferiores en más de 10 unidades porcentuales\na la media aritmética de las ofertas presentadas. Sin embargo, se excluirán del cómputo de la\nmedia, la oferta de cuantía más elevada en más de 10 unidades porcentuales en dicha media\ny se considerará anormal, la baja superior a las 25 unidades porcentuales.\n Cuando concurran cuatro o más licitadores, serán consideradas anormalmente bajas las\nofertas que resulten inferiores en más de diez unidades porcentuales a la media aritmética de\nlas ofertas presentadas. No obstante, cuando existan ofertas superiores a dicha media en más\nde diez unidades porcentuales, se calculará una nueva media excluyendo dichas ofertas. En\ntodo caso, si el número de las restantes ofertas es inferior a tres, la nueva media se calculará\nsobre las tres ofertas de menor cuantía.",
+      "cita": "Serán consideradas ofertas anormalmente bajas:",
+      "documento": "ANEXO",
+      "pagina": 8
+    },
+    "total_puntos": 100
+  },
+  "cierre": {
+    "fecha_hora": {
+      "valor": "15 días naturales desde el día siguiente a la publicación del anuncio",
+      "cita": "Plazo límite: 15 días naturales desde el día siguiente a la publicación del anuncio. No se admitirán\nofertas en papel.",
+      "documento": "ANEXO",
+      "pagina": 4
+    },
+    "donde_presentar": {
+      "valor": "Solo por medios electrónicos, en www.contratacion.euskadi.eus",
+      "cita": "Sistema de licitación y contratación electrónica: www.contratacion.euskadi.eus",
+      "documento": "ANEXO",
+      "pagina": 2
+    }
+  },
+  "observaciones": "El anuncio da 42.000 € como valor estimado, pero el cuadro de características da 84.000 € al sumar la prórroga. La fórmula del precio está maquetada como fórmula matemática y el texto extraído la parte en varias líneas (se copia literal). El cuadro de características se descargó de la ficha oficial de Euskadi. La hora límite está en el anuncio (XML: 09/12/2026 23:59)."
+}

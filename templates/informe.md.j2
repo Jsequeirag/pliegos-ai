@@ -36,7 +36,7 @@
 {% if f.extraccion %}{% set e = f.extraccion %}
 **Qué piden.** {{ e.que_piden.resumen }}
 
-**Cuánto pagan.** Sin IVA: {{ euros(e.cuanto_pagan.importe_sin_iva.valor) }} · Con IVA: {{ euros(e.cuanto_pagan.importe_con_iva.valor) }} · Valor estimado: {{ euros(e.cuanto_pagan.valor_estimado.valor) }} · Duración: {{ e.cuanto_pagan.duracion.valor or "—" }} · Prórrogas: {{ e.cuanto_pagan.prorrogas.valor or "—" }} · Pago: {{ e.cuanto_pagan.forma_pago.valor or "—" }}
+**Cuánto pagan.** Sin IVA: {{ euros(bloques.importe(f, 'importe_sin_iva')) }} · Con IVA: {{ euros(bloques.importe(f, 'importe_con_iva')) }} · Valor estimado: {{ euros(bloques.importe(f, 'valor_estimado')) }} · Duración: {{ e.cuanto_pagan.duracion.valor or "—" }} · Prórrogas: {{ e.cuanto_pagan.prorrogas.valor or "—" }} · Pago: {{ e.cuanto_pagan.forma_pago.valor or "—" }}
 
 **Baremo** ({{ e.baremo.total_puntos or "—" }} puntos):
 
@@ -44,10 +44,10 @@
 |---|---|---|---|---|
 {% for c in e.baremo.criterios %}| {{ c.criterio }}{% if c.lote %} (lote {{ c.lote }}){% endif %} | {{ c.tipo }} | {{ c.puntos if c.puntos is not none else "—" }} | {{ c.como_se_calcula }} | {{ c.documento or "" }} p. {{ c.pagina or "—" }} |
 {% endfor %}
-- **Fórmula de precio** (literal): {{ e.baremo.formula_precio.valor or "—" }}{% if e.baremo.formula_precio.pagina %} — {{ e.baremo.formula_precio.documento }} p. {{ e.baremo.formula_precio.pagina }}{% endif %}
+- **Fórmula de precio** (literal): {{ bloques.formula_precio(f) or "—" }}{% if e.baremo.formula_precio.pagina %} — {{ e.baremo.formula_precio.documento }} p. {{ e.baremo.formula_precio.pagina }}{% endif %}
 - **Baja temeraria** (literal): {{ e.baremo.baja_temeraria.valor or "—" }}{% if e.baremo.baja_temeraria.pagina %} — {{ e.baremo.baja_temeraria.documento }} p. {{ e.baremo.baja_temeraria.pagina }}{% endif %}
 
-**Cierre.** {{ e.cierre.fecha_hora.valor or (cierre(f) ~ " (anuncio)") }} · Dónde: {{ e.cierre.donde_presentar.valor or ((f.donde_presentar_xml ~ " (anuncio)") if f.donde_presentar_xml else "—") }}
+**Cierre.** {{ bloques.cierre(f) or "—" }} · Dónde: {{ e.cierre.donde_presentar.valor or ((f.donde_presentar_xml ~ " (anuncio)") if f.donde_presentar_xml else "—") }}
 {% if f.no_verificado %}
 > ⚠ No verificado: {{ f.no_verificado | join(", ") }}
 {% endif %}{% for d in f.discrepancias %}

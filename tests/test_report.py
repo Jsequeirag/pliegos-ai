@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from openpyxl import load_workbook
 
-from licitaciones.models import ResultadoDia
-from licitaciones.report import excel, markdown
-from licitaciones.report.resultado import guardar_json, leer_json
+from licitaciones.models import Campo, FichaResultado, Importe, ResultadoDia
+from licitaciones.report import bloques, excel, markdown
+from licitaciones.report.resultado import contar_leidas, guardar_json, leer_json
 
 FIXTURES = Path(__file__).parent / "fixtures"
 EJEMPLO = FIXTURES / "resultado_ejemplo.json"
@@ -80,3 +80,74 @@ def test_markdown_contenido_clave(resultado: ResultadoDia) -> None:
     assert "No verificado: cuanto_pagan.forma_pago" in texto
     assert "_Pliegos pendientes de lectura._" in texto
     assert "- **S11**:" in texto
+
+
+# ── Datos del pliego y del anuncio combinados ────────────────────────────────
+
+
+def _con(resultado: ResultadoDia, **cambios: object) -> FichaResultado:
+    """Primera ficha del ejemplo con campos de la extracción cambiados («bloque__campo»)."""
+    ficha = resultado.licitaciones[0].model_copy(deep=True)
+    assert ficha.extraccion is not None
+    for ruta, valor in cambios.items():
+        bloque, campo = ruta.split("__")
+        setattr(getattr(ficha.extraccion, bloque), campo, valor)
+    return ficha
+
+
+def _fila(ficha: FichaResultado) -> dict[str, object]:
+    return dict(zip(excel.COLUMNAS_RESUMEN, excel.fila_resumen(ficha), strict=True))
+
+
+def test_importe_del_pliego_y_si_falta_el_del_anuncio(resultado: ResultadoDia) -> None:
+    con_iva = Importe(valor=34099.93, cita="34.099,93", documento="PCAP", pagina=2)
+    ficha = _con(resultado, cuanto_pagan__importe_con_iva=con_iva).model_copy(update={"importe_con_iva": None})
+    fila = _fila(ficha)
+    assert fila["importe_con_iva"] == 34099.93  # solo está en el pliego
+    assert fila["importe_sin_iva"] == 4889.25  # el pliego no lo da: anuncio
+
+
+def test_si_pliego_y_anuncio_difieren_manda_el_pliego(resultado: ResultadoDia) -> None:
+    # Caso real PcPG/2026/829652: el anuncio da como «sin IVA» la cifra con IVA
+    sin_iva = Importe(valor=24000.0, cita="24.000,00 €", documento="PCAP", pagina=3)
+    ficha = _con(resultado, cuanto_pagan__importe_sin_iva=sin_iva).model_copy(update={"importe_sin_iva": 29040.0})
+    assert _fila(ficha)["importe_sin_iva"] == 24000.0
+
+
+def test_importe_no_verificado_no_se_sustituye_en_silencio(resultado: ResultadoDia) -> None:
+    ficha = resultado.licitaciones[0].model_copy(deep=True)
+    ficha = ficha.model_copy(update={"no_verificado": ["cuanto_pagan.importe_sin_iva"], "importe_sin_iva": 4889.25})
+    assert _fila(ficha)["importe_sin_iva"] == 4889.25  # dato oficial del anuncio, listado en no_verificado
+    assert "cuanto_pagan.importe_sin_iva" in str(_fila(ficha)["no_verificado"])
+
+
+def test_cierre_relativo_muestra_la_fecha_exacta_del_anuncio(resultado: ResultadoDia) -> None:
+    relativo = Campo(valor="15 días naturales desde la publicación", cita="15 días", documento="PCAP", pagina=5)
+    ficha = _con(resultado, cierre__fecha_hora=relativo)
+    esperado = "21/12/2026 18:00 (anuncio) · pliego: 15 días naturales desde la publicación"
+    assert _fila(ficha)["cierre_fecha_hora"] == esperado
+    dia = resultado.model_copy(update={"licitaciones": [ficha]})
+    assert esperado in markdown.renderizar(dia)
+
+
+def test_cierre_exacto_del_pliego_se_deja_igual(resultado: ResultadoDia) -> None:
+    exacto = Campo(valor="21/12/2026 18:00", cita="21/12/2026 18:00", documento="PCAP", pagina=5)
+    assert _fila(_con(resultado, cierre__fecha_hora=exacto))["cierre_fecha_hora"] == "21/12/2026 18:00"
+
+
+def test_formula_que_no_es_texto_remite_al_baremo(resultado: ResultadoDia) -> None:
+    vacio = Campo(valor=None, cita=None, documento=None, pagina=None)
+    fila = _fila(_con(resultado, baremo__formula_precio=vacio))
+    assert fila["formula_precio"] == bloques.FORMULA_EN_BAREMO
+
+
+def test_sin_baremo_no_se_remite_a_nada(resultado: ResultadoDia) -> None:
+    vacio = Campo(valor=None, cita=None, documento=None, pagina=None)
+    fila = _fila(_con(resultado, baremo__formula_precio=vacio, baremo__criterios=[]))
+    assert fila["formula_precio"] is None
+
+
+def test_pliegos_leidos_no_cuenta_las_excluidas(resultado: ResultadoDia) -> None:
+    leida = resultado.licitaciones[0]
+    excluida = leida.model_copy(update={"excluida_por_pliego": True})
+    assert contar_leidas([leida, excluida, resultado.licitaciones[1]]) == 1

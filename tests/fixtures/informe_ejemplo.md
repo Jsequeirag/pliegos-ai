@@ -47,7 +47,7 @@ Generado el 28/11/2026 12:00 con datos abiertos de PLACSP (sindicación 643 + 10
 
 **Qué piden.** Servicio de control horario y registro de jornada del personal de Emfesa mediante una solución tecnológica que permita registrar, gestionar, consultar y obtener información de la jornada laboral.
 
-**Cuánto pagan.** Sin IVA: — · Con IVA: 7.099,19 € · Valor estimado: 11.411,10 € · Duración: — · Prórrogas: — · Pago: No verificado
+**Cuánto pagan.** Sin IVA: 4.889,25 € · Con IVA: 7.099,19 € · Valor estimado: 11.411,10 € · Duración: — · Prórrogas: — · Pago: No verificado
 
 **Baremo** (100.0 puntos):
 

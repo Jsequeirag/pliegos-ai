@@ -51,7 +51,7 @@ def construir(con: sqlite3.Connection, config: Config, fecha: date) -> Resultado
     resumen = ResumenResultado(
         candidatas=contadores.get("filtrar", {}).get("candidatas", len(fichas) + len(descartes)),
         incluidas=sum(1 for f in fichas if not f.excluida_por_pliego),
-        con_pliegos_leidos=sum(1 for f in fichas if f.extraccion is not None),
+        con_pliegos_leidos=contar_leidas(fichas),
         descartes_relevantes=len(descartes),
         menores_ti_del_dia=sum(menores) if menores else None,
         campos_no_verificados=sum(len(f.no_verificado) for f in fichas),
@@ -67,6 +67,11 @@ def construir(con: sqlite3.Connection, config: Config, fecha: date) -> Resultado
         licitaciones=fichas,
         descartes=descartes,
     )
+
+
+def contar_leidas(fichas: list[FichaResultado]) -> int:
+    """Licitaciones de la lista con los pliegos leídos (sin contar las excluidas tras leerlos)."""
+    return sum(1 for f in fichas if f.extraccion is not None and not f.excluida_por_pliego)
 
 
 def _ficha(con: sqlite3.Connection, lic: Licitacion, decision: Decision) -> FichaResultado:

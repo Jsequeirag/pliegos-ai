@@ -1,26 +1,105 @@
 {
-  "es_ti": {"valor": true, "motivo": "Suministro de licencias, suscripciones y actualizaciones de la plataforma de gestión documental DocuWare, con bolsa de horas de consultoría técnica (CPV 48218000)."},
+  "es_ti": {
+    "valor": true,
+    "motivo": "Suministro de licencias, suscripciones y actualizaciones de la plataforma de gestión documental DocuWare, con bolsa de horas de consultoría técnica (CPV 48218000)."
+  },
   "que_piden": {
     "resumen": "Suministro de licencias DocuWare (renovación, actualización, derechos de uso, mantenimiento de fabricante y soporte) para mantener operativa en modo on-premise la plataforma de gestión documental del Ayuntamiento de Santander, con sus integraciones actuales, más una bolsa estimada de 50 horas de consultoría técnica para actualizaciones, adaptaciones o migraciones puntuales. Periodo: 2027-2029.",
-    "objeto": {"valor": "Suministro de licencias DocuWare, con su renovación, actualización y derechos de uso, y bolsa de horas de consultoría técnica", "cita": "contratación del suministro de licencias DocuWare, incluyendo su renovación,\nactualización y derechos de uso asociados", "documento": "PPT", "pagina": 1}
+    "objeto": {
+      "valor": "Suministro de licencias DocuWare, con su renovación, actualización y derechos de uso, y bolsa de horas de consultoría técnica",
+      "cita": "contratación del suministro de licencias DocuWare, incluyendo su renovación,\nactualización y derechos de uso asociados",
+      "documento": "PPT",
+      "pagina": 1
+    }
   },
   "cuanto_pagan": {
-    "importe_sin_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "importe_con_iva": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "valor_estimado": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "duracion": {"valor": "Del 1 de enero de 2027 al 31 de diciembre de 2029", "cita": "Periodo de ejecución: 1 de enero de 2027-31 de diciembre de 2029.", "documento": "PPT", "pagina": 1},
-    "prorrogas": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "forma_pago": {"valor": null, "cita": null, "documento": null, "pagina": null}
+    "importe_sin_iva": {
+      "valor": 23170.0,
+      "cita": "Presupuesto de Licitación: 23.170€ más IVA en total: 28.035,70€",
+      "documento": "ANEXO",
+      "pagina": 4
+    },
+    "importe_con_iva": {
+      "valor": 28035.7,
+      "cita": "Presupuesto de Licitación: 23.170€ más IVA en total: 28.035,70€",
+      "documento": "ANEXO",
+      "pagina": 4
+    },
+    "valor_estimado": {
+      "valor": 23170.0,
+      "cita": "el valor estimado del contrato asciende a 23.170€",
+      "documento": "ANEXO",
+      "pagina": 4
+    },
+    "duracion": {
+      "valor": "36 meses desde la aceptación de la adjudicación (el PPT indica del 1 de enero de 2027 al 31 de diciembre de 2029)",
+      "cita": "El plazo de duración será de 36 meses, a contar desde la fecha de aceptación de la resolución de adjudicación por el adjudicatario",
+      "documento": "ANEXO",
+      "pagina": 5
+    },
+    "prorrogas": {
+      "valor": "No procede",
+      "cita": "Ampliación de plazo: no procede",
+      "documento": "ANEXO",
+      "pagina": 5
+    },
+    "forma_pago": {
+      "valor": "Una única factura por cada año de licencia, más las horas técnicas utilizadas; factura electrónica por FACe o la sede del Ayuntamiento",
+      "cita": "Periodicidad: una única factura por cada año de licencia, así como las horas técnicas que en su caso sean utilizadas, deberán de quedar justificadas.",
+      "documento": "ANEXO",
+      "pagina": 14
+    }
   },
   "baremo": {
-    "criterios": [],
-    "formula_precio": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "baja_temeraria": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "total_puntos": null
+    "criterios": [
+      {
+        "lote": null,
+        "criterio": "Precio",
+        "tipo": "automatico",
+        "puntos": 75,
+        "como_se_calcula": "P = 75 × (PL − Pov) / (PL − Pob); PL precio de licitación, Pov precio de la oferta a valorar, Pob precio de la oferta más baja.",
+        "cita": "hasta 75 puntos.\nSe aplicará la siguiente fórmula:",
+        "documento": "ANEXO",
+        "pagina": 8
+      },
+      {
+        "lote": null,
+        "criterio": "Experiencia de años en DocuWare",
+        "tipo": "automatico",
+        "puntos": 25,
+        "como_se_calcula": "Antigüedad como Partner acreditado: más de 5 años 2 puntos, más de 10 5, más de 15 8, más de 20 10. Entornos on premise equivalentes: 1-2 entornos 2 puntos, 3-4 4, 6-7 8, 8 o más 10. Técnicos certificados: uno 1 punto, dos 3, tres 4, cuatro o más 5.",
+        "cita": "Se valorará con un máximo de 25 puntos la experiencia específica acreditada del licitador",
+        "documento": "ANEXO",
+        "pagina": 9
+      }
+    ],
+    "formula_precio": {
+      "valor": "P = 75 * (PL-P ) / (PL-P )\nov ob",
+      "cita": "P = 75 * (PL-P ) / (PL-P )\nov ob",
+      "documento": "ANEXO",
+      "pagina": 8
+    },
+    "baja_temeraria": {
+      "valor": "Se considerará que una oferta puede ser anormalmente baja o desproporcionada cuando su cuantía sea inferior en más de diez unidades porcentuales a la\nmedia aritmética de las ofertas admitidas.",
+      "cita": "Se considerará que una oferta puede ser anormalmente baja o desproporcionada cuando su cuantía sea inferior en más de diez unidades porcentuales a la\nmedia aritmética de las ofertas admitidas.",
+      "documento": "ANEXO",
+      "pagina": 11
+    },
+    "total_puntos": 100
   },
   "cierre": {
-    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "donde_presentar": {"valor": null, "cita": null, "documento": null, "pagina": null}
+    "fecha_hora": {
+      "valor": "A las 23:59 del 10.º día hábil desde la publicación",
+      "cita": "10 días hábiles desde publicación.\nEl plazo finaliza a las 23:59 horas.",
+      "documento": "ANEXO",
+      "pagina": 6
+    },
+    "donde_presentar": {
+      "valor": "Electrónicamente, en la Plataforma de Contratación del Sector Público",
+      "cita": "En formato electrónico: Plataforma de Contratación del Sector Público",
+      "documento": "ANEXO",
+      "pagina": 7
+    }
   },
-  "observaciones": "El PCAP publicado es el pliego tipo del Ayuntamiento de Santander y remite al «Cuadro de características» (presupuesto, duración, prórrogas, criterios, ofertas anormales, pago), que no está en el documento descargado. Datos del XML: 23.170,00 € sin IVA, 28.035,70 € con IVA, cierre 10/12/2026 23:59. El PPT exige mantener el modelo on-premise, sin migración a cloud o SaaS."
+  "observaciones": "El PCAP es el pliego tipo del Ayuntamiento de Santander; los datos del contrato están en el «Cuadro de características». Los subíndices de la fórmula (Pov, Pob) quedan en la línea siguiente al extraer el texto. El cuadro no asigna puntos a 5 entornos on premise. El PPT exige mantener el modelo on-premise, sin migración a cloud o SaaS."
 }

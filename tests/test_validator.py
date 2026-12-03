@@ -230,6 +230,15 @@ def test_contraste_de_fecha_de_cierre() -> None:
     assert contrastar(ext(cierre__fecha_hora=igual), lic, CFG) == []
 
 
+def test_contraste_de_cierre_ignora_los_segundos() -> None:
+    # Caso real 2611MS04: el XML dice 13:00:59 y el pliego 13:00
+    lic = _licitacion().model_copy(
+        update={"fin_plazo_xml": datetime(2026, 12, 9, 13, 0, 59, tzinfo=ZoneInfo("Europe/Madrid"))}
+    )
+    igual = campo("09/12/2026 13:00", "09/12/2026 13:00", pagina=5)
+    assert contrastar(ext(cierre__fecha_hora=igual), lic, CFG) == []
+
+
 def test_contraste_ignora_valores_no_verificados() -> None:
     lic = _licitacion()
     no_verificado = {"valor": None, "cita": "x", "documento": "PCAP", "pagina": 4}

@@ -57,7 +57,7 @@
         "criterio": "Precio (criterio único)",
         "tipo": "automatico",
         "puntos": 100,
-        "como_se_calcula": "Con una única oferta, 100 puntos. Con 2 a 5 ofertas admitidas y con más de 5, fórmula según la baja de cada oferta (Bi) respecto a la baja de la más económica (Be); ver la fórmula literal.",
+        "como_se_calcula": "Con 2 a 5 ofertas admitidas, Vi = 100 × (Bi/Be)^(1/(8−n)); con más de 5, Vi = 100 × (Bi/Be)^(1/2) (exponentes leídos de la pág. 6 del PCAP); Bi baja de la propuesta, Be baja de la más económica, n número de propuestas admitidas. Con una única oferta, 100 puntos.",
         "cita": "1. Precio 100",
         "documento": "PCAP",
         "pagina": 5
@@ -91,5 +91,5 @@
       "pagina": 27
     }
   },
-  "observaciones": "El anuncio (XML) da 29.040,00 € como presupuesto sin IVA, pero el pliego indica que esa cifra es con IVA: sin IVA son 24.000,00 € (IVA 5.040,00 €), que también es el valor estimado. La licitación sigue por debajo de 70.000 €. La fórmula del precio se copia tal como sale del PDF, que pierde la disposición de los exponentes; probablemente es Vi = 100 × (Bi/Be)^(1/(8−n)) con 2 a 5 ofertas y Vi = 100 × (Bi/Be)^(1/2) con más de 5. El pliego fija el cierre a las 14:00 del día indicado en la publicación oficial, sin dar la fecha (XML: 11/12/2026 14:00). La corrección de errores del 24/11/2026 solo cambia el recurso contra la resolución de aprobación. La plataforma de Galicia no enlaza los pliegos en el feed: se descargaron a mano de la ficha oficial."
+  "observaciones": "El anuncio (XML) da 29.040,00 € como presupuesto sin IVA, pero el pliego indica que esa cifra es con IVA: sin IVA son 24.000,00 € (IVA 5.040,00 €), que también es el valor estimado. La licitación sigue por debajo de 70.000 €. La fórmula del precio se copia tal como sale del PDF, que pierde la disposición de los exponentes; en la página se lee Vi = 100 × (Bi/Be)^(1/(8−n)) con 2 a 5 ofertas y Vi = 100 × (Bi/Be)^(1/2) con más de 5. El pliego fija el cierre a las 14:00 del día indicado en la publicación oficial, sin dar la fecha (XML: 11/12/2026 14:00). La corrección de errores del 24/11/2026 solo cambia el recurso contra la resolución de aprobación. La plataforma de Galicia no enlaza los pliegos en el feed: se descargaron a mano de la ficha oficial."
 }

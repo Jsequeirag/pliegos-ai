@@ -169,24 +169,33 @@ export function Dato({
   campo,
   literal = false,
   respaldo,
+  anuncio,
+  vacio = "No consta en los pliegos leídos",
 }: {
   etiqueta: string;
   campo: Campo;
   literal?: boolean;
   respaldo?: string | null; // dato del anuncio (XML) si el pliego no lo da
+  anuncio?: string | null; // dato exacto del anuncio que se muestra antes que el del pliego
+  vacio?: string; // texto si no hay dato
 }) {
   const noVerificado = campo.valor === NO_VERIFICADO;
   return (
     <div>
       <Etiqueta>{etiqueta}</Etiqueta>
       <dd>
+        {anuncio && (
+          <span className="mb-1 block text-texto">
+            {anuncio} <span className="text-xs text-tenue">(según el anuncio oficial)</span>
+          </span>
+        )}
         {campo.valor === null && respaldo ? (
           <span>
             {respaldo}{" "}
             <span className="text-xs text-tenue">(según el anuncio oficial; el pliego no lo indica)</span>
           </span>
         ) : campo.valor === null ? (
-          <span className="text-tenue">No consta en los pliegos leídos</span>
+          <span className="text-tenue">{vacio}</span>
         ) : noVerificado ? (
           <SelloNoVerificado />
         ) : literal ? (

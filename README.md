@@ -14,11 +14,11 @@ Primer objetivo: el reto de Impulsax para las licitaciones **publicadas el 24/11
 | | |
 |---|---|
 | Candidatas revisadas (alguna publicación ese día) | 3.857 |
-| **Licitaciones de web, software e IA < 70.000 € incluidas** | **16** |
-| …con los 4 bloques sacados del pliego | 15 (la de AMTEGA tiene los pliegos tras un reCAPTCHA) |
-| Excluidas tras leer el pliego (no son web, software ni IA) | 2 (S-04790-2026 línea de fibra; 962/2026 mantenimiento de equipos) |
+| **Licitaciones de web, software e IA < 70.000 € incluidas** | **18** |
+| …con los 4 bloques sacados del pliego | 18 (en 2 de ellas algún pliego se descargó a mano de la ficha oficial) |
+| Excluidas tras leer el pliego (no son web, software ni IA) | 1 (S-04790-2026, línea de fibra) |
 | Citas del pliego sin verificar | **0** |
-| Descartes revisables con señal de web, software o IA | 86 |
+| Descartes revisables con señal de web, software o IA | 87 |
 | Contratos menores de web, software e IA publicados ese día (solo se cuentan, S4) | 79 |
 
 Entregables: [`output/resultado_2026-11-24.xlsx`](output/resultado_2026-11-24.xlsx) (hojas Resumen, Baremos,
@@ -39,7 +39,7 @@ Descartes y Supuestos), [`output/informe_2026-11-24.md`](output/informe_2026-11-
 | Datos básicos y enlace directo | Del XML oficial: expediente, órgano, título y enlace a la ficha de PLACSP. |
 | Qué piden (3-4 líneas) | Resumen del objeto del PPT/PCAP con cita y página. |
 | Cuánto pagan | Sin IVA y con IVA, duración, prórrogas y forma de pago, con cita; se contrasta con el XML. |
-| Baremo | Tabla criterio · puntos · cómo se calcula; **fórmula del precio y baja temeraria copiadas literalmente**. |
+| Baremo | Tabla criterio · puntos · cómo se calcula; **fórmula del precio y baja temeraria copiadas literalmente**. Si la fórmula es una imagen o el PDF la parte, se transcribe en «cómo se calcula» con su página. |
 | Cierre | Fecha y hora exactas y dónde se presenta; si el pliego remite al anuncio, se usa el del XML marcado «(anuncio)». |
 
 **Cómo se leyeron los pliegos.** No había clave de API para esta ejecución, así que los 4 bloques los sacó
@@ -89,7 +89,7 @@ Pasos: `ingest`, `filtrar`, `docs`, `extraer`, `informe`, `web`, `informe-runs`.
 `--modo feed|zip|auto`, `--set clave=valor` (cualquier valor de `config.yaml`). Sin `--fecha` se procesa ayer en hora
 de Madrid. Ejecución diaria desatendida: [`docs/ejecucion-diaria.md`](docs/ejecucion-diaria.md).
 
-Desarrollo: `python tasks.py test` (232 tests, sin red: fixtures reales y respuestas de la IA grabadas),
+Desarrollo: `python tasks.py test` (288 tests, sin red: fixtures reales y respuestas de la IA grabadas),
 `python tasks.py lint` (ruff + mypy --strict), `npm run build && npm run check` (web + enlaces).
 
 ## Supuestos

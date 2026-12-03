@@ -1,28 +1,95 @@
 {
-  "es_ti": {"valor": true, "motivo": "Suministro de suscripciones de licencias del software BIMcollab durante tres años."},
+  "es_ti": {
+    "valor": true,
+    "motivo": "Suministro de suscripciones de licencias del software BIMcollab durante tres años."
+  },
   "que_piden": {
     "resumen": "Suministro de la suscripción de licencias del programa BIMcollab para el Àrea Metropolitana de Barcelona durante tres años (2027-2029), con una factura por anualidad. Procedimiento abierto simplificado abreviado con criterio único de precio.",
-    "objeto": {"valor": "Suministro de la suscripción de licencias de software BIMcollab", "cita": "SIMPLIFICAT ABREUJAT PER A LA CONTRACTACIÓ DEL SUBMINISTRAMENT DE LA\nSUBSCRIPCIÓ DE LLICÈNCIES DE PROGRAMARI BIMCOLLAB", "documento": "PCAP", "pagina": 9}
+    "objeto": {
+      "valor": "Suministro de la suscripción de licencias de software BIMcollab",
+      "cita": "SIMPLIFICAT ABREUJAT PER A LA CONTRACTACIÓ DEL SUBMINISTRAMENT DE LA\nSUBSCRIPCIÓ DE LLICÈNCIES DE PROGRAMARI BIMCOLLAB",
+      "documento": "PCAP",
+      "pagina": 9
+    }
   },
   "cuanto_pagan": {
-    "importe_sin_iva": {"valor": 32793.00, "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.", "documento": "PCAP", "pagina": 6},
-    "importe_con_iva": {"valor": 39679.53, "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.", "documento": "PCAP", "pagina": 6},
-    "valor_estimado": {"valor": 32793.00, "cita": "la LCSP, és de 32.793,00 euros, IVA exclòs.", "documento": "PCAP", "pagina": 6},
-    "duracion": {"valor": "3 años", "cita": "La durada del contracte serà de tres anys", "documento": "PCAP", "pagina": 7},
-    "prorrogas": {"valor": "No se prevén prórrogas", "cita": "El contracte no preveu cap pròrroga.", "documento": "PCAP", "pagina": 7},
-    "forma_pago": {"valor": "Una factura electrónica por cada una de las tres anualidades, tras verificar el suministro de las licencias; pago en los plazos del art. 216 LCSP", "cita": "El pagament es realitzarà mitjançant la presentació d’una factura per a cadascuna de les\ntres anualitats contractades.", "documento": "PCAP", "pagina": 17}
+    "importe_sin_iva": {
+      "valor": 32793.0,
+      "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "importe_con_iva": {
+      "valor": 39679.53,
+      "cita": "32.793,00 euros + 6.886,53 euros (21 % de l’IVA) = 39.679,53 euros.",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "valor_estimado": {
+      "valor": 32793.0,
+      "cita": "la LCSP, és de 32.793,00 euros, IVA exclòs.",
+      "documento": "PCAP",
+      "pagina": 6
+    },
+    "duracion": {
+      "valor": "3 años",
+      "cita": "La durada del contracte serà de tres anys",
+      "documento": "PCAP",
+      "pagina": 7
+    },
+    "prorrogas": {
+      "valor": "No se prevén prórrogas",
+      "cita": "El contracte no preveu cap pròrroga.",
+      "documento": "PCAP",
+      "pagina": 7
+    },
+    "forma_pago": {
+      "valor": "Una factura electrónica por cada una de las tres anualidades, tras verificar el suministro de las licencias; pago en los plazos del art. 216 LCSP",
+      "cita": "El pagament es realitzarà mitjançant la presentació d’una factura per a cadascuna de les\ntres anualitats contractades.",
+      "documento": "PCAP",
+      "pagina": 17
+    }
   },
   "baremo": {
     "criterios": [
-      {"lote": null, "criterio": "Importe total (IVA excluido) del suministro de las suscripciones BIMcollab", "tipo": "automatico", "puntos": 100, "como_se_calcula": "Proporcionalidad: oferta con el importe total mínimo 100 puntos; oferta igual al importe de referencia 0 puntos; oferta que lo exceda, excluida.", "cita": "BimCollab especificats al 2n punt d’aquest document. Fins a 100 punts.", "documento": "PCAP", "pagina": 7}
+      {
+        "lote": null,
+        "criterio": "Importe total (IVA excluido) del suministro de las suscripciones BIMcollab",
+        "tipo": "automatico",
+        "puntos": 100,
+        "como_se_calcula": "Pot = (Pr − Of) / (Pr − Oe) × 100 (transcrita a mano de la imagen del PCAP, pág. 8); Pr precio de referencia, Oe oferta más económica, Of oferta analizada. Importe mínimo 100 puntos; igual al de referencia 0 puntos; si lo excede, excluida.",
+        "cita": "BimCollab especificats al 2n punt d’aquest document. Fins a 100 punts.",
+        "documento": "PCAP",
+        "pagina": 7
+      }
     ],
-    "formula_precio": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "baja_temeraria": {"valor": "es considerarà i es calcularà les possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del RGLCAP", "cita": "possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del\nRGLCAP.", "documento": "PCAP", "pagina": 8},
+    "formula_precio": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "baja_temeraria": {
+      "valor": "es considerarà i es calcularà les possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del RGLCAP",
+      "cita": "possibles ofertes anormalment baixes d’acord amb els paràmetres establerts a l’art. 85 del\nRGLCAP.",
+      "documento": "PCAP",
+      "pagina": 8
+    },
     "total_puntos": 100
   },
   "cierre": {
-    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "donde_presentar": {"valor": "Electrónicamente, en un único archivo digital, a través de la Plataforma de Serveis de Contractació Pública (perfil de l’AMB)", "cita": "11.6. Els licitadors han de presentar-se electrònicament a través de l’eina integrada en la\nPlataforma de Serveis de Contractació Pública", "documento": "PCAP", "pagina": 9}
+    "fecha_hora": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "donde_presentar": {
+      "valor": "Electrónicamente, en un único archivo digital, a través de la Plataforma de Serveis de Contractació Pública (perfil de l’AMB)",
+      "cita": "11.6. Els licitadors han de presentar-se electrònicament a través de l’eina integrada en la\nPlataforma de Serveis de Contractació Pública",
+      "documento": "PCAP",
+      "pagina": 9
+    }
   },
-  "observaciones": "Pliego en catalán. El PCAP anuncia «la següent fórmula» de proporcionalidad, pero la fórmula no está en el texto extraído (probablemente es una imagen); solo constan sus condiciones (100 puntos al importe mínimo, 0 al importe de referencia). La fecha y el lugar de presentación se remiten al anuncio (XML: 09/12/2026 14:00). Adjudicación sujeta a la aprobación del presupuesto de 2027."
+  "observaciones": "Pliego en catalán. La fórmula del precio es una imagen en el PCAP (pág. 8): se transcribe a mano en el baremo y no se puede comprobar como texto. La fecha y el lugar de presentación se remiten al anuncio (XML: 09/12/2026 14:00). Adjudicación sujeta a la aprobación del presupuesto de 2027."
 }

@@ -40,11 +40,16 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: ReactNode })
   );
 }
 
+/** El pliego da un plazo («15 días desde la publicación») en lugar de una fecha. */
+function plazoRelativo(valor: string | null): boolean {
+  return valor !== null && valor !== "No verificado" && !/\d{1,2}[/.-]\d{1,2}[/.-]\d{4}/.test(valor);
+}
+
 const CAMPOS_DISCREPANCIA: Record<string, string> = {
   importe_sin_iva: "el importe sin IVA",
   importe_con_iva: "el importe con IVA",
   valor_estimado: "el valor estimado",
-  fin_plazo: "la fecha de cierre",
+  cierre: "la fecha de cierre",
 };
 
 const INDICE = [
@@ -236,7 +241,16 @@ export default async function Ficha(props: PageProps<"/[fecha]/[expediente]">) {
                   </table>
                 </div>
                 <dl className="space-y-5">
-                  <Dato etiqueta="Fórmula del precio (literal)" campo={e.baremo.formula_precio} literal />
+                  <Dato
+                    etiqueta="Fórmula del precio (literal)"
+                    campo={e.baremo.formula_precio}
+                    literal
+                    vacio={
+                      e.baremo.criterios.some((c) => c.tipo === "automatico")
+                        ? "La fórmula no es texto en el PDF: ver «Cómo se calcula» en la tabla."
+                        : undefined
+                    }
+                  />
                   <Dato etiqueta="Baja anormal o temeraria (literal)" campo={e.baremo.baja_temeraria} literal />
                 </dl>
               </Seccion>
@@ -247,6 +261,7 @@ export default async function Ficha(props: PageProps<"/[fecha]/[expediente]">) {
                     etiqueta="Fecha y hora"
                     campo={e.cierre.fecha_hora}
                     respaldo={f.fin_plazo_xml ? fechaHora(f.fin_plazo_xml) : null}
+                    anuncio={plazoRelativo(e.cierre.fecha_hora.valor) ? fechaHora(f.fin_plazo_xml) : null}
                   />
                   <Dato etiqueta="Dónde presentar" campo={e.cierre.donde_presentar} respaldo={f.donde_presentar_xml} />
                 </dl>

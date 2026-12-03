@@ -178,7 +178,7 @@ def contrastar(ext: ExtraccionPliegos, lic: Licitacion, cfg: Validador) -> list[
     if lic.fin_plazo_xml is not None and cierre and cierre != NO_VERIFICADO:
         fecha_pliego = _fecha_hora(cierre)
         if fecha_pliego is not None:
-            xml_local = lic.fin_plazo_xml.replace(tzinfo=None)
+            xml_local = lic.fin_plazo_xml.replace(tzinfo=None, second=0, microsecond=0)
             mismo = fecha_pliego.date() == xml_local.date() and (
                 fecha_pliego.time() == datetime.min.time() or fecha_pliego.time() == xml_local.time()
             )

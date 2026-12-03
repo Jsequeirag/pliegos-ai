@@ -2,5 +2,6 @@
   "5106": {"relevante": false, "confianza": 0.85, "motivo": "Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software."},
   "6428": {"relevante": false, "confianza": 0.85, "motivo": "Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA."},
   "6760": {"relevante": true, "confianza": 0.85, "motivo": "Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software."},
-  "14915": {"relevante": true, "confianza": 0.75, "motivo": "Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software."}
+  "14915": {"relevante": true, "confianza": 0.75, "motivo": "Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software."},
+  "15200": {"relevante": true, "confianza": 0.8, "motivo": "Gestión del entorno digital: el PPT pide desarrollar, mantener y evolucionar la web corporativa y el cuadro de características incluye los CPV 72413000 y 72421000."}
 }

@@ -1,7 +1,7 @@
 {
   "es_ti": {
-    "valor": false,
-    "motivo": "Leído el pliego, es mantenimiento de equipamiento (Huawei, librerías de cintas, telefonía Mitel e infraestructura hiperconvergente HPE SimpliVity) y de su software asociado: mantenimiento de hardware y telecomunicaciones, no desarrollo web, software ni IA."
+    "valor": true,
+    "motivo": "Mantenimiento de equipos y aplicaciones informáticas: el PPT se titula «mantenimiento hardware y servicios software» y el PCAP incluye el CPV 72267100 (mantenimiento de software). Pesa más el hardware, pero ante la duda se incluye (principio V)."
   },
   "que_piden": {
     "resumen": "Mantenimiento durante 2027 de equipos y aplicaciones informáticas del Parlamento Vasco en cuatro lotes: lote 1 Huawei (3.700 €), lote 2 librerías de cintas (12.000 €), lote 3 telefonía Mitel (17.000 €) y lote 4 HPE SimpliVity (13.000 €), importes sin IVA. Sin prórroga y con pago semestral.",
@@ -101,5 +101,5 @@
       "pagina": null
     }
   },
-  "observaciones": "Clasificada como dudosa por el título («aplicaciones informáticas»); el pliego muestra que el objeto es mantenimiento de equipamiento y telecomunicaciones (CPV 50323000, 50324000 y 72267100). Tramitación anticipada. La fecha de cierre consta en el anuncio (XML: 10/12/2026 14:00). Para la anormalidad en cuanto al precio el pliego indica «no procede»; solo aplica a la oferta en su conjunto."
+  "observaciones": "El anuncio solo da el CPV 50323000; el PCAP añade 50324000 y 72267100 (mantenimiento de software de tecnología de la información). Los cuatro lotes son de equipos con su software asociado (Huawei, librerías de cintas, Mitel y HPE SimpliVity). Tramitación anticipada. La fecha de cierre consta en el anuncio (XML: 10/12/2026 14:00). Para la anormalidad en cuanto al precio el pliego indica «no procede»; solo aplica a la oferta en su conjunto."
 }

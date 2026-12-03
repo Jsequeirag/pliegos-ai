@@ -1,31 +1,125 @@
 {
-  "es_ti": {"valor": true, "motivo": "Suministro de una plataforma software para gestionar clubs de lectura virtuales con licencias de libros electrónicos, alojamiento audiovisual, videoconferencia y foros."},
+  "es_ti": {
+    "valor": true,
+    "motivo": "Suministro de una plataforma software para gestionar clubs de lectura virtuales con licencias de libros electrónicos, alojamiento audiovisual, videoconferencia y foros."
+  },
   "que_piden": {
     "resumen": "Suministro, durante 24 meses (inicio previsto el 1/12/2026, prorrogable otros 24), de una plataforma para la gestión de clubs de lectura virtuales de las bibliotecas municipales de Madrid y de las licencias de libros electrónicos necesarias, con servicio de asistencia técnica para incidencias y puesta a disposición de las licencias en un máximo de 24 horas.",
-    "objeto": {"valor": "Suministro de una plataforma para la gestión de clubs de lectura virtuales y licencias de ebooks", "cita": "El apartado 3 del PPT establece entre las obligaciones del contratista poner a\ndisposición de los usuarios las licencias de los libros electrónicos", "documento": "PCAP", "pagina": 42}
+    "objeto": {
+      "valor": "Suministro de una plataforma para la gestión de clubs de lectura virtuales y licencias de ebooks",
+      "cita": "El apartado 3 del PPT establece entre las obligaciones del contratista poner a\ndisposición de los usuarios las licencias de los libros electrónicos",
+      "documento": "PCAP",
+      "pagina": 42
+    }
   },
   "cuanto_pagan": {
-    "importe_sin_iva": {"valor": 28820.96, "cita": "Presupuesto (IVA excluido): 28.820,96 euros", "documento": "PCAP", "pagina": 37},
-    "importe_con_iva": {"valor": 34873.36, "cita": "Presupuesto base de licitación: 34.873,36 euros, IVA incluido.", "documento": "PCAP", "pagina": 37},
-    "valor_estimado": {"valor": 57641.92, "cita": "Valor estimado: 57.641,92 euros, IVA excluido.", "documento": "PCAP", "pagina": 37},
-    "duracion": {"valor": "24 meses, con inicio previsto el 1 de diciembre de 2026", "cita": "Plazo Total: 24 meses, computables desde la fecha establecida en la notificación\nde la adjudicación, estando previsto su inicio el 1 de diciembre de 2026.", "documento": "PCAP", "pagina": 39},
-    "prorrogas": {"valor": "Hasta 24 meses; duración máxima con prórroga 4 años", "cita": "Prórroga: Podrá prorrogarse hasta 24 meses. La duración máxima del contrato,\nincluida la prórroga será 4 años", "documento": "PCAP", "pagina": 39},
-    "forma_pago": {"valor": "Factura trimestral por 1/8 del importe adjudicado (factura electrónica vía FACe si supera 5.000 €)", "cita": "Se formalizará una factura con periodicidad trimestral. El importe de la factura será el\nresultado de dividir el importe adjudicado entre 8.", "documento": "PCAP", "pagina": 38}
+    "importe_sin_iva": {
+      "valor": 28820.96,
+      "cita": "Presupuesto (IVA excluido): 28.820,96 euros",
+      "documento": "PCAP",
+      "pagina": 37
+    },
+    "importe_con_iva": {
+      "valor": 34873.36,
+      "cita": "Presupuesto base de licitación: 34.873,36 euros, IVA incluido.",
+      "documento": "PCAP",
+      "pagina": 37
+    },
+    "valor_estimado": {
+      "valor": 57641.92,
+      "cita": "Valor estimado: 57.641,92 euros, IVA excluido.",
+      "documento": "PCAP",
+      "pagina": 37
+    },
+    "duracion": {
+      "valor": "24 meses, con inicio previsto el 1 de diciembre de 2026",
+      "cita": "Plazo Total: 24 meses, computables desde la fecha establecida en la notificación\nde la adjudicación, estando previsto su inicio el 1 de diciembre de 2026.",
+      "documento": "PCAP",
+      "pagina": 39
+    },
+    "prorrogas": {
+      "valor": "Hasta 24 meses; duración máxima con prórroga 4 años",
+      "cita": "Prórroga: Podrá prorrogarse hasta 24 meses. La duración máxima del contrato,\nincluida la prórroga será 4 años",
+      "documento": "PCAP",
+      "pagina": 39
+    },
+    "forma_pago": {
+      "valor": "Factura trimestral por 1/8 del importe adjudicado (factura electrónica vía FACe si supera 5.000 €)",
+      "cita": "Se formalizará una factura con periodicidad trimestral. El importe de la factura será el\nresultado de dividir el importe adjudicado entre 8.",
+      "documento": "PCAP",
+      "pagina": 38
+    }
   },
   "baremo": {
     "criterios": [
-      {"lote": null, "criterio": "Oferta económica (porcentaje de descuento sobre el PBL sin IVA)", "tipo": "automatico", "puntos": 35, "como_se_calcula": "35 puntos al mayor descuento y 0 a la oferta sin descuento; el resto proporcionalmente con una fórmula donde Y es la puntuación, M = 35 puntos, X el descuento ofertado y K el mayor descuento admitido.", "cita": "Se asignarán 35 puntos a la proposición que oferte el mayor porcentaje de descuento\ny cero puntos a la oferta que no realice ningún porcentaje de descuento.", "documento": "PCAP", "pagina": 40},
-      {"lote": null, "criterio": "Plazo de resolución de incidencias", "tipo": "automatico", "puntos": 20, "como_se_calcula": "Suma por gravedad: alta (<1 h 12 puntos; 1-2 h 10; 2-3 h 8), media (<8 h 6; 8-12 h 4; 12-24 h 3) y baja (<24 h 2; 24-72 h 1). Sin reducción de los plazos del PPT, 0 puntos.", "cita": "2.1 Plazo de resolución de incidencias: Hasta 20 puntos", "documento": "PCAP", "pagina": 41},
-      {"lote": null, "criterio": "Plazo de disponibilidad de libros electrónicos", "tipo": "automatico", "puntos": 15, "como_se_calcula": "<8 h 15 puntos; 8-12 h 10; 12-16 h 5; 16-20 h 3; 20-24 h 1; 24 h 0.", "cita": "2.2 Plazo de disponibilidad de libros electrónicos: Hasta 15 puntos", "documento": "PCAP", "pagina": 42},
-      {"lote": null, "criterio": "Contenidos adicionales de la plataforma", "tipo": "automatico", "puntos": 30, "como_se_calcula": "7,5 puntos por cada uno: alojamiento de audio y vídeo (mp3, mp4, AVI, MOV), sala de videoconferencia, programación de lecturas, actividades, chat y foros en las salas, y foro permanente general.", "cita": "2.3 Contenidos adicionales de la plataforma: Hasta 30 puntos", "documento": "PCAP", "pagina": 42}
+      {
+        "lote": null,
+        "criterio": "Oferta económica (porcentaje de descuento sobre el PBL sin IVA)",
+        "tipo": "automatico",
+        "puntos": 35,
+        "como_se_calcula": "Y = M × X / K (transcrita a mano de la imagen del PCAP, pág. 41); Y puntuación, M = 35 puntos, X descuento ofertado sobre el PBL sin IVA, K mayor descuento de las ofertas admitidas. 35 puntos al mayor descuento y 0 a la oferta sin descuento.",
+        "cita": "Se asignarán 35 puntos a la proposición que oferte el mayor porcentaje de descuento\ny cero puntos a la oferta que no realice ningún porcentaje de descuento.",
+        "documento": "PCAP",
+        "pagina": 40
+      },
+      {
+        "lote": null,
+        "criterio": "Plazo de resolución de incidencias",
+        "tipo": "automatico",
+        "puntos": 20,
+        "como_se_calcula": "Suma por gravedad: alta (<1 h 12 puntos; 1-2 h 10; 2-3 h 8), media (<8 h 6; 8-12 h 4; 12-24 h 3) y baja (<24 h 2; 24-72 h 1). Sin reducción de los plazos del PPT, 0 puntos.",
+        "cita": "2.1 Plazo de resolución de incidencias: Hasta 20 puntos",
+        "documento": "PCAP",
+        "pagina": 41
+      },
+      {
+        "lote": null,
+        "criterio": "Plazo de disponibilidad de libros electrónicos",
+        "tipo": "automatico",
+        "puntos": 15,
+        "como_se_calcula": "<8 h 15 puntos; 8-12 h 10; 12-16 h 5; 16-20 h 3; 20-24 h 1; 24 h 0.",
+        "cita": "2.2 Plazo de disponibilidad de libros electrónicos: Hasta 15 puntos",
+        "documento": "PCAP",
+        "pagina": 42
+      },
+      {
+        "lote": null,
+        "criterio": "Contenidos adicionales de la plataforma",
+        "tipo": "automatico",
+        "puntos": 30,
+        "como_se_calcula": "7,5 puntos por cada uno: alojamiento de audio y vídeo (mp3, mp4, AVI, MOV), sala de videoconferencia, programación de lecturas, actividades, chat y foros en las salas, y foro permanente general.",
+        "cita": "2.3 Contenidos adicionales de la plataforma: Hasta 30 puntos",
+        "documento": "PCAP",
+        "pagina": 42
+      }
     ],
-    "formula_precio": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "baja_temeraria": {"valor": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias las ofertas cuyas bajas se encuentren en los siguientes supuestos: - Cuando, concurriendo un solo licitador, la baja total de su oferta sea superior a 25 unidades porcentuales. - Cuando concurran dos licitadores, la oferta cuya baja total supere en 20 unidades porcentuales a la baja total de la otra oferta. - Cuando concurran tres o más licitadores, las ofertas cuya baja total exceda al menos en 10 unidades porcentuales a la media aritmética de las bajas totales de todas las ofertas admitidas.", "cita": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias\nlas ofertas cuyas bajas se encuentren en los siguientes supuestos:", "documento": "PCAP", "pagina": 44},
+    "formula_precio": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "baja_temeraria": {
+      "valor": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias las ofertas cuyas bajas se encuentren en los siguientes supuestos: - Cuando, concurriendo un solo licitador, la baja total de su oferta sea superior a 25 unidades porcentuales. - Cuando concurran dos licitadores, la oferta cuya baja total supere en 20 unidades porcentuales a la baja total de la otra oferta. - Cuando concurran tres o más licitadores, las ofertas cuya baja total exceda al menos en 10 unidades porcentuales a la media aritmética de las bajas totales de todas las ofertas admitidas.",
+      "cita": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias\nlas ofertas cuyas bajas se encuentren en los siguientes supuestos:",
+      "documento": "PCAP",
+      "pagina": 44
+    },
     "total_puntos": 100
   },
   "cierre": {
-    "fecha_hora": {"valor": null, "cita": null, "documento": null, "pagina": null},
-    "donde_presentar": {"valor": "Electrónicamente en la Plataforma de Contratación del Sector Público (PLACSP), en un único sobre o archivo electrónico", "cita": "Si durante la presentación de la oferta en PLACSP, efectuada al pulsar el botón “envío\ndocumentación”", "documento": "PCAP", "pagina": 11}
+    "fecha_hora": {
+      "valor": null,
+      "cita": null,
+      "documento": null,
+      "pagina": null
+    },
+    "donde_presentar": {
+      "valor": "Electrónicamente en la Plataforma de Contratación del Sector Público (PLACSP), en un único sobre o archivo electrónico",
+      "cita": "Si durante la presentación de la oferta en PLACSP, efectuada al pulsar el botón “envío\ndocumentación”",
+      "documento": "PCAP",
+      "pagina": 11
+    }
   },
-  "observaciones": "La fórmula proporcional del precio no aparece en el texto extraído (es una imagen); solo constan sus variables (Y, M = 35, X, K). La baja total para detectar ofertas anormales suma a la baja de precio bajas adicionales por los criterios de plazos. El PCAP remite la fecha de presentación al anuncio (XML: 11/12/2026 23:59)."
+  "observaciones": "La fórmula proporcional del precio es una imagen en el PCAP (pág. 41): se transcribe a mano en el baremo y no se puede comprobar como texto. La baja total para detectar ofertas anormales suma a la baja de precio bajas adicionales por los criterios de plazos. El PCAP remite la fecha de presentación al anuncio (XML: 11/12/2026 23:59)."
 }

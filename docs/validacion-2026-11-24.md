@@ -61,6 +61,26 @@ Sin clave de API, Claude Code hizo el papel de Haiku (dudosas) y Sonnet (pliegos
 - Dos PCAP (6284, 6369) son plantillas genéricas que remiten a anexos no publicados: los campos que no constan quedan
   vacíos y el cierre sale del anuncio, marcado «(anuncio)».
 
+## Revisión final (03/12/2026)
+Se repasó la lista contra el enunciado con un recuento aparte (sin usar el código del proyecto) y una descarga nueva de
+PLACSP. Las cifras de esta sección sustituyen a las anteriores.
+- **Recuento**: 575 licitaciones con primer anuncio (DOC_CN) del 24/11, todas en la base de datos. La descarga nueva no
+  trae licitaciones nuevas ni cambios en las incluidas. Se leyeron los títulos de los 269 descartes < 70.000 € y se
+  buscaron señales en los pliegos de los dudosos.
+- **Añadida 2026-02** (Mobility Lab, 42.000 €): faltaba porque el título solo dice «entorno digital». El PPT pide
+  desarrollar y mantener la web y el cuadro de características lleva los CPV 72413000 y 72421000. Nuevas palabras
+  clave: «web» y «entorno digital» (es/ca/eu/gl).
+- **Vuelve 962/2026** (Parlamento Vasco, 45.700 €): se había excluido por ser sobre todo hardware, pero el PPT se titula
+  «mantenimiento hardware y servicios software» y el PCAP lleva el CPV 72267100. Ante la duda se incluye (principio V).
+- **Sigue fuera S-04790-2026** (línea de fibra: telecomunicaciones).
+- **Fichas completadas** con el cuadro de características o la carátula, que iban en un anexo: 26/ANT/59252 y 310/26.
+- **Fórmulas** que en el PDF son una imagen o salen partidas: transcritas mirando la página y señaladas en «cómo se
+  calcula» u observaciones (300/2026/00590, 914787/26, 006_26001719, 8004330008, 0098-26, PcPG/2026/829652, 2026-02).
+- **PcPG/2026/829652 (AMTEGA)**: los pliegos se descargaron a mano de la ficha oficial; ya tiene los 4 bloques.
+- **Cierre**: si el pliego solo da un plazo («15 días desde…»), se muestra delante la fecha exacta del anuncio.
+- **Resultado**: 18 incluidas, las 18 con los pliegos leídos, 1 excluida, 87 descartes, 0 datos sin verificar. Las 228
+  citas se comprobaron también con un programa aparte: 228 coinciden con la página citada (±1).
+
 ## Pendiente
 - **Contraste manual contra el buscador de PLACSP** (fecha de publicación 24/11/2026, CPV 72/48, cualquier tipo de
   contrato): lo hace una persona; anotar aquí las diferencias.

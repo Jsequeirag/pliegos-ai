@@ -7,6 +7,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from licitaciones.models import FichaResultado, ResultadoDia
+from licitaciones.report import bloques
 from licitaciones.texto import euros
 
 PLANTILLAS = Path(__file__).resolve().parents[2] / "templates"
@@ -35,6 +36,7 @@ def renderizar(resultado: ResultadoDia) -> str:
         generado=resultado.generado.strftime("%d/%m/%Y %H:%M"),
         euros=_euros,
         cierre=_cierre,
+        bloques=bloques,
     )
 
 

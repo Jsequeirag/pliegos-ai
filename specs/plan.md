@@ -140,7 +140,7 @@ pliegos-ai/
   `{relevante, confianza, motivo}`. Instrucción explícita: "Ante la duda, relevante=true".
 
 ### 4. Documentos (`documents/`)
-- Prioridad: PCAP → PPT → anexos con "criterio", "baremo", "valoración" en el nombre.
+- Prioridad: PCAP → PPT → cuadro de características/carátula → anexos con "criterio", "baremo", "valoración" en el nombre.
 - Descarga con caché `data/docs/<expediente_norm>/<sha1>.<ext>`; tabla `documentos`.
 - `extract_text.py`: por página `pdfplumber.extract_text()`; tablas con `extract_tables()` serializadas en Markdown
   (los baremos suelen ser tablas). Si `len(texto.strip()) < 50` → OCR de esa página (`pdf2image` a 300 dpi +
@@ -310,6 +310,19 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   (sin copiarlos ni usar la red) y nunca se borran aunque fallen. Pasan por la misma extracción y el mismo validador
   de citas, así que el principio II no cambia. Como `data/` no se versiona, los PDF se quedan en local; la ficha de
   la web enlaza a la ficha oficial, de donde se descargaron.
+
+- **2026-12-03 · Revisión final del 24/11** (detalle en `docs/validacion-2026-11-24.md`):
+  - *Palabras clave*: se añaden «web» y «entorno digital» (y sus formas ca/eu/gl) por un caso real que faltaba (2026-02).
+  - *Anexos*: el cuadro de características, la carátula y los «anexos al PCAP» se buscan antes que los de criterios
+    (§4 decía solo criterios): ahí suelen estar importe, plazo y baremo.
+  - *Importes del Excel y del Markdown*: se muestra el valor del pliego (con cita) y, si falta, el del anuncio. El
+    principio I prefiere el XML; aquí el XML sigue en el JSON y toda diferencia sale en `discrepancias`.
+  - *Cierre*: si el pliego da un plazo relativo, delante va la fecha del XML marcada «(anuncio)». El contraste no tiene
+    en cuenta los segundos.
+  - *Fórmulas en imagen o partidas en el PDF*: `formula_precio` queda vacío o literal (aunque salga partido) y la
+    transcripción va en `como_se_calcula`, señalada con su página. No pasa por el validador de citas.
+  - *Clasificación*: 962/2026 pasa a incluida por el principio V.
+  - *Contador*: `con_pliegos_leidos` no cuenta las excluidas tras leer el pliego.
 
 - **2026-12-03 · Los textos visibles ya no dicen «TI»** (decisión del usuario): usan los términos del enunciado,
   «web, software e IA». Cambian web, Excel, informe y motivos; las reglas del filtro y los nombres internos

@@ -138,6 +138,9 @@ class Config(BaseSettings):
 
     anthropic_api_key: SecretStr | None = None
     openrouter_api_key: SecretStr | None = None
+    # Solo los usa la web (Next.js); se declaran porque comparten `.env` y extra="forbid" los rechazaría.
+    next_public_base_path: str | None = None
+    next_public_repo_url: str | None = None
     zona_horaria: str = "Europe/Madrid"
     fuentes: dict[str, Fuente] = Field(default_factory=_fuentes_por_defecto)
     ingesta: Ingesta = Field(default_factory=Ingesta)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "licitaciones"
 version = "0.1.0"
-description = "Pipeline diario de licitaciones TI de PLACSP: filtra, lee pliegos y genera Excel, Markdown, JSON y web."
+description = "Pipeline diario de licitaciones de web, software e IA de PLACSP: filtra, lee pliegos y genera Excel, Markdown, JSON y web."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

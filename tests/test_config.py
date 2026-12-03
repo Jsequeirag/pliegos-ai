@@ -74,3 +74,10 @@ def test_api_key_desde_entorno(monkeypatch: pytest.MonkeyPatch) -> None:
     config = cargar_config(None)
     assert config.anthropic_api_key is not None
     assert config.anthropic_api_key.get_secret_value() == "sk-prueba"
+
+
+def test_env_con_variables_de_la_web(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lineas = ["NEXT_PUBLIC_BASE_PATH=/pliegos-ai", "NEXT_PUBLIC_REPO_URL=https://example.com/repo"]
+    (tmp_path / ".env").write_text(chr(10).join(lineas), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert cargar_config(RAIZ / "config.yaml").filtro.importe_max > 0

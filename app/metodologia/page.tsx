@@ -43,12 +43,12 @@ export default function Metodologia() {
             </Paso>
             <Paso numero={2} titulo="Filtro por reglas">
               Orden fijo: fecha del anuncio de licitación (DOC_CN, hora de Madrid) → anuladas → importe sin IVA &lt;
-              70.000 € (o algún lote TI que cumpla) → temática (CPV 72/48 o palabras clave en castellano, catalán, euskera
+              70.000 € (o algún lote de la temática que cumpla) → temática (CPV 72/48 o palabras clave en castellano, catalán, euskera
               y gallego). Las rectificaciones y los anuncios previos del día no cuentan como publicación.
             </Paso>
             <Paso numero={3} titulo="Casos dudosos">
-              Si hay palabra clave TI sin CPV TI (o CPV de hardware), Claude Haiku decide con un motivo. Ante la duda se
-              incluye. Los descartes con señal TI quedan publicados para revisión.
+              Si hay palabra clave de la temática sin CPV 72/48 (o CPV de hardware), Claude Haiku decide con un motivo. Ante la duda se
+              incluye. Los descartes con alguna señal de la temática quedan publicados para revisión.
             </Paso>
             <Paso numero={4} titulo="Lectura de pliegos">
               Se descargan PCAP, PPT y anexos de criterios; se extrae el texto por página (OCR si hace falta) y Claude

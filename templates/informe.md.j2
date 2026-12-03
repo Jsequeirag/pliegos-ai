@@ -1,4 +1,4 @@
-# Licitaciones TI publicadas el {{ fecha }}
+# Licitaciones de web, software e IA publicadas el {{ fecha }}
 
 {% if resultado.es_ejemplo %}> **Datos de ejemplo** (solo para tests): no son resultados reales.
 
@@ -11,8 +11,8 @@
 | Candidatas revisadas | {{ r.candidatas }} |
 | **Licitaciones incluidas** | **{{ r.incluidas }}** |
 | Con pliegos leídos | {{ r.con_pliegos_leidos }} |
-| Descartes con señal TI | {{ r.descartes_relevantes }} |
-| Contratos menores TI del día (S4, solo conteo) | {{ r.menores_ti_del_dia if r.menores_ti_del_dia is not none else "—" }} |
+| Descartes con señal de web, software o IA | {{ r.descartes_relevantes }} |
+| Contratos menores de web, software e IA del día (S4, solo conteo) | {{ r.menores_ti_del_dia if r.menores_ti_del_dia is not none else "—" }} |
 | Campos "No verificado" | {{ r.campos_no_verificados }} |
 | Coste IA | {{ "%.4f"|format(r.coste_eur) }} € |
 
@@ -57,7 +57,7 @@ _Observaciones_: {{ e.observaciones }}
 {% endif %}{% else %}
 _Pliegos pendientes de lectura._ Datos del XML: presupuesto sin IVA {{ euros(f.importe_sin_iva) }}, duración {{ f.duracion_xml or "—" }}, cierre {{ cierre(f) }}.
 {% endif %}{% endfor %}
-## Descartes con señal TI
+## Descartes con señal de web, software o IA
 
 | Expediente | Título | Motivo |
 |---|---|---|

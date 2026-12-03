@@ -74,7 +74,7 @@ def test_markdown_snapshot(resultado: ResultadoDia) -> None:
 
 def test_markdown_contenido_clave(resultado: ResultadoDia) -> None:
     texto = markdown.renderizar(resultado)
-    assert texto.startswith("# Licitaciones TI publicadas el 19/11/2026")
+    assert texto.startswith("# Licitaciones de web, software e IA publicadas el 19/11/2026")
     assert "**Datos de ejemplo**" in texto
     assert "Porcentaje de baja: Presupuesto de licitación" in texto
     assert "No verificado: cuanto_pagan.forma_pago" in texto

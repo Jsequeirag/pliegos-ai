@@ -9,7 +9,7 @@ const texto = IBM_Plex_Sans({ variable: "--font-texto", subsets: ["latin"], weig
 const codigo = IBM_Plex_Mono({ variable: "--font-codigo", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: "Licitaciones TI · PLACSP",
+  title: "Pliegos AI · Licitaciones de desarrollo web, software e inteligencia artificial",
   description:
     "Licitaciones públicas españolas de desarrollo web, software e IA por debajo de 70.000 € sin IVA, con los pliegos leídos y citados.",
 };
@@ -21,11 +21,11 @@ function Logotipo() {
         aria-hidden
         className="flex h-8 w-8 items-center justify-center rounded-md bg-primario text-[13px] font-bold tracking-tight text-white dark:text-fondo"
       >
-        TI
+        P
       </span>
       <span className="leading-tight">
-        <span className="block whitespace-nowrap text-[15px] font-semibold">Licitaciones TI</span>
-        <span className="hidden text-xs text-tenue sm:block">Pliegos leídos y verificados</span>
+        <span className="block whitespace-nowrap text-[15px] font-semibold">Pliegos AI</span>
+        <span className="hidden text-xs text-tenue sm:block">Desarrollo web, software e inteligencia artificial</span>
       </span>
     </Link>
   );

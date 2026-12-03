@@ -1,1 +1,1 @@
-"""Pipeline de licitaciones TI de PLACSP."""
+"""Pipeline de licitaciones de web, software e IA de PLACSP."""

@@ -1,4 +1,4 @@
-# pliegos-ai · Licitaciones TI de PLACSP
+# pliegos-ai · Licitaciones de desarrollo web, software e inteligencia artificial
 
 **Resultados en la web: https://jsequeirag.github.io/pliegos-ai/**
 
@@ -14,12 +14,12 @@ Primer objetivo: el reto de Impulsax para las licitaciones **publicadas el 24/11
 | | |
 |---|---|
 | Candidatas revisadas (alguna publicación ese día) | 3.857 |
-| **Licitaciones TI < 70.000 € incluidas** | **16** |
+| **Licitaciones de web, software e IA < 70.000 € incluidas** | **16** |
 | …con los 4 bloques sacados del pliego | 15 (la de AMTEGA tiene los pliegos tras un reCAPTCHA) |
-| Excluidas tras leer el pliego (no son TI) | 2 (S-04790-2026 línea de fibra; 962/2026 mantenimiento de equipos) |
+| Excluidas tras leer el pliego (no son web, software ni IA) | 2 (S-04790-2026 línea de fibra; 962/2026 mantenimiento de equipos) |
 | Citas del pliego sin verificar | **0** |
-| Descartes revisables con señal TI | 86 |
-| Contratos menores TI publicados ese día (solo se cuentan, S4) | 79 |
+| Descartes revisables con señal de web, software o IA | 86 |
+| Contratos menores de web, software e IA publicados ese día (solo se cuentan, S4) | 79 |
 
 Entregables: [`output/resultado_2026-11-24.xlsx`](output/resultado_2026-11-24.xlsx) (hojas Resumen, Baremos,
 Descartes y Supuestos), [`output/informe_2026-11-24.md`](output/informe_2026-11-24.md) y
@@ -60,7 +60,7 @@ PLACSP 643 + 1044 ─▶ ingest ─▶ normalize ─▶ filtrar ─▶ docs ─�
    ZIP mensual + feed vivo, caché en disco, 1 petición/s, reintentos y validación (PLACSP devuelve a veces páginas
    truncadas o un HTML de «Request Rejected» con estado 200).
 2. **Normalización** del XML CODICE a modelos tipados y SQLite con dedupe por expediente + NIF del órgano.
-3. **Filtro**: fecha del anuncio DOC_CN → anuladas → importe sin IVA (o lote TI) → temática (CPV 72/48 o palabras
+3. **Filtro**: fecha del anuncio DOC_CN → anuladas → importe sin IVA (o lote de la temática) → temática (CPV 72/48 o palabras
    clave en castellano, catalán, euskera y gallego). Las dudosas las decide **Claude Haiku**; ante la duda, se incluye. Claude se usa a través de
    **OpenRouter** (o la API de Anthropic directamente; `llm.proveedor` en `config.yaml`).
 4. **Documentos**: PCAP → PPT → anexos de criterios; texto por página con pdfplumber (tablas en Markdown) y OCR
@@ -100,9 +100,9 @@ Todos son configurables en `config.yaml` y se imprimen en cada informe.
 |---|----------|-------------------|--------------|
 | S1 | "Publicada el día X" = fecha de publicación del **anuncio de licitación** (documento `DOC_CN` / `ValidNoticeInfo` con `NoticeTypeCode=DOC_CN`) en zona horaria Europe/Madrid. No cuenta la fecha `updated` del feed ni anuncios previos (DOC_PIN) ni rectificaciones posteriores. **Si no hay DOC_CN** (pasa en agregadas): se usa la primera publicación de `ValidNoticeInfo` que no sea DOC_PIN ni rectificación; si tampoco la hay, el `updated` de la primera versión vista de la entrada. Se marca `fecha_fuente=aproximada` y, si cae el día X, **entra** (principio V) con ese aviso en `motivo_inclusion`. Las del día X que solo son rectificación o anuncio previo van a Descartes con su motivo. | `DOC_CN` + fallback marcado | `filtro.fecha_tipo` |
 | S2 | "Importe inferior a 70.000 €" = **presupuesto base de licitación sin IVA** (`TaxExclusiveAmount`) < 70.000. Si falta, se usa el valor estimado (`EstimatedOverallContractAmount`) y se marca `importe_fuente=valor_estimado`. | `presupuesto_sin_iva` | `filtro.campo_importe`, `filtro.importe_max` |
-| S3 | Con lotes: entra si el **total** < 70k; si el total ≥ 70k pero algún lote TI < 70k, entra marcado `por_lote=true` con los lotes que cumplen. | total o lote | `filtro.permitir_lotes` |
-| S4 | "España" = PLACSP (sindicación 643) **+ plataformas autonómicas agregadas** (sindicación 1044). **Contratos menores (1143) excluidos**: el enunciado pide "licitaciones publicadas" con bloques sacados de los pliegos (PCAP/PPT) y plazo de cierre, y un contrato menor no tiene licitación abierta, ni pliegos, ni cierre (se publica ya adjudicado). Para que el evaluador vea la decisión, el informe y el README indican cuántos contratos menores TI < 70k se publicaron el día X (conteo con el feed 1143, sin leer pliegos). | 643 + 1044 (+ conteo de 1143) | `fuentes` |
-| S5 | "Relacionadas con desarrollo web, software e IA" = CPV 72\* (servicios TI) o 48\* (software) **o** palabras clave TI en título/objeto/lotes (es, ca, eu, gl). Casos dudosos (palabra clave sin CPV TI, o CPV TI de puro hardware/telecom) los decide Claude Haiku con motivo. | reglas + Haiku | `filtro.cpv_prefijos`, `filtro.keywords` |
+| S3 | Con lotes: entra si el **total** < 70k; si el total ≥ 70k pero algún lote de la temática < 70k, entra marcado `por_lote=true` con los lotes que cumplen. | total o lote | `filtro.permitir_lotes` |
+| S4 | "España" = PLACSP (sindicación 643) **+ plataformas autonómicas agregadas** (sindicación 1044). **Contratos menores (1143) excluidos**: el enunciado pide "licitaciones publicadas" con bloques sacados de los pliegos (PCAP/PPT) y plazo de cierre, y un contrato menor no tiene licitación abierta, ni pliegos, ni cierre (se publica ya adjudicado). Para que el evaluador vea la decisión, el informe y el README indican cuántos contratos menores de web, software e IA < 70k se publicaron el día X (conteo con el feed 1143, sin leer pliegos). | 643 + 1044 (+ conteo de 1143) | `fuentes` |
+| S5 | "Relacionadas con desarrollo web, software e IA" = CPV 72\* (servicios informáticos) o 48\* (software) **o** palabras clave de web, software o IA en título/objeto/lotes (es, ca, eu, gl). Casos dudosos (palabra clave sin CPV de software o informática, o CPV de software o informática de puro hardware/telecom) los decide Claude Haiku con motivo. | reglas + Haiku | `filtro.cpv_prefijos`, `filtro.keywords` |
 | S6 | Se excluyen anuncios anulados/desistidos (`estado` ANUL) a la fecha de ejecución. | sí | `filtro.excluir_anuladas` |
 | S7 | Dedupe: misma licitación en dos feeds = mismo (`expediente` normalizado + NIF órgano). Se conserva la versión con más documentos y se anota `fuentes=[...]`. | sí | — |
 | S8 | Hora de cierre: la del XML (`TenderSubmissionDeadlinePeriod`). Si el pliego da otra, se muestran ambas y se marca `discrepancia_cierre=true`. | XML + pliego | — |

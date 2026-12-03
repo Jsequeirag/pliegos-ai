@@ -33,14 +33,14 @@ const columna = createColumnHelper<FilaTabla>();
 const ESTADOS = {
   leidos: { texto: "Pliegos leídos", clase: "bg-exito-suave text-exito ring-exito/20" },
   pendientes: { texto: "Pendiente", clase: "bg-superficie-2 text-tenue ring-borde-fuerte" },
-  excluida: { texto: "No es TI", clase: "bg-peligro-suave text-peligro ring-peligro/20" },
+  excluida: { texto: "Fuera de temática", clase: "bg-peligro-suave text-peligro ring-peligro/20" },
 } as const;
 
 const FILTROS: { id: Filtro; texto: string }[] = [
   { id: "todas", texto: "Todas" },
   { id: "leidos", texto: "Leídos" },
   { id: "pendientes", texto: "Pendientes" },
-  { id: "excluida", texto: "No es TI" },
+  { id: "excluida", texto: "Fuera de temática" },
 ];
 
 /** Minúsculas y sin tildes, para buscar «informatica» y encontrar «informática». */

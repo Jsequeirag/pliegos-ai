@@ -183,9 +183,9 @@ def paso_filtrar(ctx: Contexto) -> ResultadoFiltro:
 def formatear_filtro(resultado: ResultadoFiltro, fecha: date) -> str:
     c = resultado.contadores
     lineas = [
-        f"Licitaciones TI publicadas el {fecha_es(fecha)}: {c['incluidas']} incluidas "
+        f"Licitaciones de web, software e IA publicadas el {fecha_es(fecha)}: {c['incluidas']} incluidas "
         f"({c['candidatas']} candidatas; reglas: {c['reglas_incluir']} incluir, {c['reglas_dudoso']} dudosas, "
-        f"{c['reglas_descartar']} descartar; {c['descartes_relevantes']} descartes con señal TI)",
+        f"{c['reglas_descartar']} descartar; {c['descartes_relevantes']} descartes con señal de web, software o IA)",
     ]
     for lic, d in sorted(resultado.incluidas, key=lambda par: par[0].importe_sin_iva or 0):
         importe = euros(lic.importe_sin_iva) if lic.importe_sin_iva is not None else "sin importe"
@@ -194,9 +194,9 @@ def formatear_filtro(resultado: ResultadoFiltro, fecha: date) -> str:
         lineas.append(f"      {lic.titulo[:110]}")
         lineas.append(f"      motivo: {d.motivos[-1][:150]}")
     if resultado.descartes_relevantes:
-        lineas.append("Descartes con señal TI (revisar):")
+        lineas.append("Descartes con señal de web, software o IA (revisar):")
         for lic, d in resultado.descartes_relevantes:
-            motivo = next((m for m in d.motivos if not m.startswith("señal TI")), d.motivos[-1])
+            motivo = next((m for m in d.motivos if not m.startswith("señal de web, software o IA")), d.motivos[-1])
             lineas.append(f"  - {lic.expediente} · {lic.titulo[:70]} → {motivo[:110]}")
     return "\n".join(lineas)
 

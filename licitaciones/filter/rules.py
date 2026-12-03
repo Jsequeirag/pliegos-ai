@@ -1,7 +1,7 @@
 """Filtro por reglas: fecha → anulada → tipo → importe → temática (constitución III).
 
 Devuelve una `Decision` con estado `incluir | descartar | dudoso` y los motivos en español.
-`senal_ti` marca cualquier indicio TI (CPV TI o de hardware, o palabra clave no anulada por una
+`senal_ti` marca cualquier indicio de la temática (CPV 72/48 o de hardware, o palabra clave no anulada por una
 negativa): si la licitación se descarta, va a "Descartes relevantes" (principio V).
 """
 
@@ -66,7 +66,7 @@ def evaluar(lic: Licitacion, fecha: date, filtro: Filtro) -> Decision:
     except _Descarte as descarte:
         motivos.append(descarte.motivo)
         if tematica.senal_ti and descarte.relevante:
-            motivos.append(f"señal TI: {tematica.resumen()}")
+            motivos.append(f"señal de web, software o IA: {tematica.resumen()}")
         senal = tematica.senal_ti and descarte.relevante
         return _decision(lic, fecha, "descartar", motivos, tematica, senal_ti=senal)
 
@@ -200,22 +200,25 @@ def _analizar_tematica(lic: Licitacion, filtro: Filtro) -> _Tematica:
     )
 
 
+PALABRA_CLAVE = "palabra clave de web, software o IA"
+
+
 def _decidir_tematica(t: _Tematica) -> tuple[str, str]:
     if t.cpv_ti:
-        return "incluir", f"CPV TI: {', '.join(t.cpv_ti)}"
+        return "incluir", f"CPV de software o informática: {', '.join(t.cpv_ti)}"
+    claves = f"({', '.join(t.keywords)})"
+    hardware = f"CPV de hardware ({', '.join(t.cpv_hardware)})"
     if t.keywords and t.negativas:
-        return "descartar", (
-            f"palabra clave negativa ({', '.join(t.negativas)}) junto a palabra clave TI ({', '.join(t.keywords)})"
-        )
+        return "descartar", f"palabra clave negativa ({', '.join(t.negativas)}) junto a {PALABRA_CLAVE} {claves}"
     if t.keywords and t.cpv_hardware:
-        return "dudoso", f"CPV de hardware ({', '.join(t.cpv_hardware)}) con palabra clave TI ({', '.join(t.keywords)})"
+        return "dudoso", f"{hardware} con {PALABRA_CLAVE} {claves}"
     if t.keywords and t.cpv_ambiguos:
-        return "dudoso", f"CPV ambiguo ({', '.join(t.cpv_ambiguos)}) con palabra clave TI ({', '.join(t.keywords)})"
+        return "dudoso", f"CPV ambiguo ({', '.join(t.cpv_ambiguos)}) con {PALABRA_CLAVE} {claves}"
     if t.keywords:
-        return "dudoso", f"palabra clave TI sin CPV TI ({', '.join(t.keywords)})"
+        return "dudoso", f"{PALABRA_CLAVE} sin CPV de software o informática {claves}"
     if t.cpv_hardware:
-        return "descartar", f"CPV de hardware ({', '.join(t.cpv_hardware)}) sin palabra clave TI"
-    return "descartar", "sin CPV TI ni palabra clave TI"
+        return "descartar", f"{hardware} sin {PALABRA_CLAVE}"
+    return "descartar", "sin CPV ni palabra clave de web, software o IA"
 
 
 def _keywords(filtro: Filtro) -> tuple[tuple[str, str], ...]:
@@ -248,7 +251,7 @@ def _buscar(texto: str, patrones: list[tuple[str, re.Pattern[str]]]) -> list[str
 
 
 def es_menor_ti_del_dia(lic: Licitacion, fecha: date, filtro: Filtro, dia_updated: date | None = None) -> bool:
-    """Contrato menor con alguna publicación el día `fecha`, importe < máximo y señal TI (CPV o palabra clave)."""
+    """Contrato menor con alguna publicación el día `fecha`, importe < máximo y señal de la temática."""
     del_dia = any(p.fecha == fecha for p in lic.publicaciones) or (not lic.publicaciones and dia_updated == fecha)
     if not del_dia:
         return False

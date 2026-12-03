@@ -1,6 +1,6 @@
 {
   "fecha": "2026-11-24",
-  "generado": "2026-12-01T23:37:33.984452+01:00",
+  "generado": "2026-12-03T20:00:50.530704+01:00",
   "es_ejemplo": false,
   "supuestos": {
     "S1": "Fecha de publicación: doc_cn_con_fallback (Europe/Madrid)",
@@ -57,7 +57,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 2.434,30 € < 70.000,00 €",
-        "CPV TI: 48732000"
+        "CPV de software o informática: 48732000"
       ],
       "criterios_xml": [
         {
@@ -215,7 +215,7 @@
       "motivo_inclusion": [
         "fecha aproximada 24/11/2026 (sin anuncio DOC_CN): revisar",
         "presupuesto base sin IVA 8.420,50 € < 70.000,00 €",
-        "CPV TI: 48000000"
+        "CPV de software o informática: 48000000"
       ],
       "criterios_xml": [
         {
@@ -376,7 +376,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 14.235,80 € < 70.000,00 €",
-        "CPV TI: 72512000"
+        "CPV de software o informática: 72512000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -548,7 +548,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 15.185,56 € < 70.000,00 €",
-        "CPV TI: 72268000, 48000000"
+        "CPV de software o informática: 72268000, 48000000"
       ],
       "criterios_xml": [
         {
@@ -755,7 +755,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 21.098,00 € < 70.000,00 €",
-        "CPV TI: 48000000"
+        "CPV de software o informática: 48000000"
       ],
       "criterios_xml": [
         {
@@ -935,7 +935,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 22.000,00 € < 70.000,00 €",
-        "CPV TI: 48700000"
+        "CPV de software o informática: 48700000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -1085,7 +1085,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 23.170,00 € < 70.000,00 €",
-        "CPV TI: 48218000"
+        "CPV de software o informática: 48218000"
       ],
       "criterios_xml": [
         {
@@ -1243,7 +1243,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 25.200,00 € < 70.000,00 €",
-        "CPV TI: 72500000, 72267000, 72200000"
+        "CPV de software o informática: 72500000, 72267000, 72200000"
       ],
       "criterios_xml": [
         {
@@ -1427,7 +1427,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 28.181,76 € < 70.000,00 €",
-        "CPV TI: 72212220, 48983000, 72420000, 72200000"
+        "CPV de software o informática: 72212220, 48983000, 72420000, 72200000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -1591,22 +1591,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 28.820,96 € < 70.000,00 €",
-        "CPV de hardware (30211300) con palabra clave TI (ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma)",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
-        "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software.",
+        "CPV de hardware (30211300) con palabra clave de web, software o IA (ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma)",
         "claude-code (agente): relevante (0.85) — Suministro de una plataforma para la gestión de clubs de lectura virtuales con licencias: plataforma software."
       ],
       "criterios_xml": [
@@ -1843,7 +1828,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 29.040,00 € < 70.000,00 €",
-        "CPV TI: 48000000"
+        "CPV de software o informática: 48000000"
       ],
       "criterios_xml": [],
       "documentos": [],
@@ -1982,7 +1967,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 32.793,00 € < 70.000,00 €",
-        "CPV TI: 48000000"
+        "CPV de software o informática: 48000000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -2126,7 +2111,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 33.600,00 € < 70.000,00 €",
-        "CPV TI: 48321000"
+        "CPV de software o informática: 48321000"
       ],
       "criterios_xml": [
         {
@@ -2292,7 +2277,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 44.628,09 € < 70.000,00 €",
-        "CPV TI: 48218000"
+        "CPV de software o informática: 48218000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -2456,22 +2441,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 45.700,00 € < 70.000,00 €",
-        "palabra clave TI sin CPV TI (ca: aplicacio, es: aplicacion, es: aplicaciones, es: informatic, gl: aplicacion)",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
-        "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software.",
+        "palabra clave de web, software o IA sin CPV de software o informática (ca: aplicacio, es: aplicacion, es: aplicaciones, es: informatic, gl: aplicacion)",
         "claude-code (agente): relevante (0.75) — Servicios de mantenimiento de equipos y aplicaciones informáticas: incluye mantenimiento de software."
       ],
       "criterios_xml": [],
@@ -2626,7 +2596,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 57.600,00 € < 70.000,00 €",
-        "CPV TI: 48331000"
+        "CPV de software o informática: 48331000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -2820,7 +2790,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 57.953,80 € < 70.000,00 €",
-        "CPV TI: 72220000"
+        "CPV de software o informática: 72220000"
       ],
       "criterios_xml": [],
       "documentos": [
@@ -3026,7 +2996,7 @@
       "motivo_inclusion": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 60.450,00 € < 70.000,00 €",
-        "CPV TI: 48450000, 48900000, 48000000"
+        "CPV de software o informática: 48450000, 48900000, 48000000"
       ],
       "criterios_xml": [
         {
@@ -3223,7 +3193,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 118,30 € < 70.000,00 €",
-        "CPV de hardware (30190000) sin palabra clave TI"
+        "CPV de hardware (30190000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3238,7 +3208,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 27/10/2026",
-        "señal TI: CPV 72400000"
+        "señal de web, software o IA: CPV 72400000"
       ]
     },
     {
@@ -3253,7 +3223,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 26/10/2026",
-        "señal TI: CPV 48825000"
+        "señal de web, software o IA: CPV 48825000"
       ]
     },
     {
@@ -3268,7 +3238,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 23/11/2026",
-        "señal TI: CPV 48218000"
+        "señal de web, software o IA: CPV 48218000"
       ]
     },
     {
@@ -3283,7 +3253,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 10/11/2026",
-        "señal TI: CPV de hardware 30200000"
+        "señal de web, software o IA: CPV de hardware 30200000"
       ]
     },
     {
@@ -3304,7 +3274,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 18/10/2026",
-        "señal TI: CPV 72210000, 72240000, 72262000, 72263000, 72220000, 72265000, 48000000"
+        "señal de web, software o IA: CPV 72210000, 72240000, 72262000, 72263000, 72220000, 72265000, 48000000"
       ]
     },
     {
@@ -3320,7 +3290,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 29/10/2026",
-        "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -3336,7 +3306,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 34.054,89 € < 70.000,00 €",
-        "CPV de hardware (32321200) sin palabra clave TI"
+        "CPV de hardware (32321200) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3352,7 +3322,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 4.322,46 € < 70.000,00 €",
-        "CPV de hardware (30197000) sin palabra clave TI"
+        "CPV de hardware (30197000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3367,7 +3337,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 19/11/2026",
-        "señal TI: CPV 72000000"
+        "señal de web, software o IA: CPV 72000000"
       ]
     },
     {
@@ -3383,7 +3353,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 24.875,00 € < 70.000,00 €",
-        "CPV de hardware (32234000) sin palabra clave TI"
+        "CPV de hardware (32234000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3399,7 +3369,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 235.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72611000; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV 72611000; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -3415,7 +3385,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 336.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72600000"
+        "señal de web, software o IA: CPV 72600000"
       ]
     },
     {
@@ -3432,7 +3402,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 59.497,89 € < 70.000,00 €",
-        "CPV de hardware (32000000, 32321200) sin palabra clave TI"
+        "CPV de hardware (32000000, 32321200) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3451,22 +3421,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 31.405,69 € < 70.000,00 €",
-        "CPV de hardware (30000000, 32300000) con palabra clave TI (es: informatic)",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
-        "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software.",
+        "CPV de hardware (30000000, 32300000) con palabra clave de web, software o IA (es: informatic)",
         "claude-code (agente): no relevante (0.85) — Suministro de material informático, equipamiento electrónico y electrodomésticos: es hardware y electrodomésticos, sin desarrollo ni software."
       ]
     },
@@ -3486,7 +3441,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 09/11/2026",
-        "señal TI: CPV 72320000, 72230000, 72267000, 72261000; CPV de hardware 50324200"
+        "señal de web, software o IA: CPV 72320000, 72230000, 72267000, 72261000; CPV de hardware 50324200"
       ]
     },
     {
@@ -3502,7 +3457,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 116.582,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 48000000; palabras clave es: software, eu: software, gl: software"
+        "señal de web, software o IA: CPV 48000000; palabras clave es: software, eu: software, gl: software"
       ]
     },
     {
@@ -3519,7 +3474,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 23.820,00 € < 70.000,00 €",
-        "CPV de hardware (30200000) sin palabra clave TI"
+        "CPV de hardware (30200000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3535,7 +3490,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 433.145,25 € ≥ 70.000,00 €",
-        "señal TI: palabras clave ca: aplicacio, es: aplicacion, gl: aplicacion"
+        "señal de web, software o IA: palabras clave ca: aplicacio, es: aplicacion, gl: aplicacion"
       ]
     },
     {
@@ -3551,7 +3506,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 1.302.336,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72320000; palabras clave es: informatic"
+        "señal de web, software o IA: CPV 72320000; palabras clave es: informatic"
       ]
     },
     {
@@ -3569,7 +3524,7 @@
       "motivo_descarte": [
         "fecha aproximada 24/11/2026 (sin anuncio DOC_CN): revisar",
         "importe: presupuesto base sin IVA 110.700,00 € ≥ 70.000,00 €",
-        "señal TI: palabras clave es: programacion"
+        "señal de web, software o IA: palabras clave es: programacion"
       ]
     },
     {
@@ -3585,7 +3540,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 147.105,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 48810000"
+        "señal de web, software o IA: CPV 48810000"
       ]
     },
     {
@@ -3605,7 +3560,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 215.356,85 € ≥ 70.000,00 €",
-        "señal TI: CPV 72413000"
+        "señal de web, software o IA: CPV 72413000"
       ]
     },
     {
@@ -3622,7 +3577,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 447.091,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 48000000, 72000000; palabras clave ca: aplicacio, es: informatic"
+        "señal de web, software o IA: CPV 48000000, 72000000; palabras clave ca: aplicacio, es: informatic"
       ]
     },
     {
@@ -3639,7 +3594,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 87.920,64 € ≥ 70.000,00 €",
-        "señal TI: CPV 48730000; CPV de hardware 32420000"
+        "señal de web, software o IA: CPV 48730000; CPV de hardware 32420000"
       ]
     },
     {
@@ -3655,7 +3610,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 30.000,00 € < 70.000,00 €",
-        "CPV de hardware (32321200) sin palabra clave TI"
+        "CPV de hardware (32321200) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3686,7 +3641,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 675.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 48000000, 72263000; CPV de hardware 32420000, 32342400; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV 48000000, 72263000; CPV de hardware 32420000, 32342400; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -3703,7 +3658,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 40.437,06 € < 70.000,00 €",
-        "CPV de hardware (32421000) sin palabra clave TI"
+        "CPV de hardware (32421000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3718,7 +3673,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 13/11/2026",
-        "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -3734,7 +3689,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 03/11/2026",
-        "señal TI: CPV de hardware 30163000"
+        "señal de web, software o IA: CPV de hardware 30163000"
       ]
     },
     {
@@ -3751,7 +3706,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 117.237,45 € ≥ 70.000,00 €",
-        "señal TI: CPV 72221000"
+        "señal de web, software o IA: CPV 72221000"
       ]
     },
     {
@@ -3769,7 +3724,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 5.000.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV de hardware 30211100, 30233000, 32413100; palabras clave es: inteligencia artificial"
+        "señal de web, software o IA: CPV de hardware 30211100, 30233000, 32413100; palabras clave es: inteligencia artificial"
       ]
     },
     {
@@ -3784,7 +3739,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 16/11/2026",
-        "señal TI: CPV 48000000"
+        "señal de web, software o IA: CPV 48000000"
       ]
     },
     {
@@ -3803,7 +3758,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 256.724,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72263000, 72611000, 72265000, 72267000"
+        "señal de web, software o IA: CPV 72263000, 72611000, 72265000, 72267000"
       ]
     },
     {
@@ -3819,7 +3774,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 25.938,99 € < 70.000,00 €",
-        "CPV de hardware (48952000) sin palabra clave TI"
+        "CPV de hardware (48952000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3837,7 +3792,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 22.155,14 € < 70.000,00 €",
-        "CPV de hardware (32342410) sin palabra clave TI"
+        "CPV de hardware (32342410) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3853,7 +3808,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 605.801,22 € ≥ 70.000,00 €",
-        "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -3869,22 +3824,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 16.800,00 € < 70.000,00 €",
-        "palabra clave TI sin CPV TI (es: informatic)",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
-        "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA.",
+        "palabra clave de web, software o IA sin CPV de software o informática (es: informatic)",
         "claude-code (agente): no relevante (0.85) — Asistencia técnica de apoyo logístico y distribución de material informático: es logística, no desarrollo web, software ni IA."
       ]
     },
@@ -3903,7 +3843,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "licitación anulada o desistida",
-        "señal TI: CPV de hardware 30213100, 30213000, 30230000; palabras clave es: informatic"
+        "señal de web, software o IA: CPV de hardware 30213100, 30213000, 30230000; palabras clave es: informatic"
       ]
     },
     {
@@ -3918,7 +3858,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 13/11/2026",
-        "señal TI: CPV 48000000"
+        "señal de web, software o IA: CPV 48000000"
       ]
     },
     {
@@ -3937,7 +3877,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 213.850,00 € ≥ 70.000,00 €",
-        "señal TI: CPV de hardware 32342410"
+        "señal de web, software o IA: CPV de hardware 32342410"
       ]
     },
     {
@@ -3957,7 +3897,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 18.923,52 € < 70.000,00 €",
-        "CPV de hardware (32420000, 32422000, 32546000, 32546100) sin palabra clave TI"
+        "CPV de hardware (32420000, 32422000, 32546000, 32546100) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -3972,7 +3912,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 13/11/2026",
-        "señal TI: CPV 48180000; palabras clave es: software, es: sistema de informacion, eu: software, gl: software, gl: sistema de informacion"
+        "señal de web, software o IA: CPV 48180000; palabras clave es: software, es: sistema de informacion, eu: software, gl: software, gl: sistema de informacion"
       ]
     },
     {
@@ -3988,7 +3928,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 78.387,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72000000"
+        "señal de web, software o IA: CPV 72000000"
       ]
     },
     {
@@ -4003,7 +3943,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay anuncio previo (DOC_PIN)",
-        "señal TI: CPV 72400000"
+        "señal de web, software o IA: CPV 72400000"
       ]
     },
     {
@@ -4019,7 +3959,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 800,00 € < 70.000,00 €",
-        "CPV de hardware (50312000) sin palabra clave TI"
+        "CPV de hardware (50312000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -4035,7 +3975,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 20/11/2026",
-        "señal TI: CPV de hardware 50312600, 50324100"
+        "señal de web, software o IA: CPV de hardware 50312600, 50324100"
       ]
     },
     {
@@ -4055,7 +3995,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 1.937.180,53 € ≥ 70.000,00 €",
-        "señal TI: CPV 72512000, 72310000, 72317000"
+        "señal de web, software o IA: CPV 72512000, 72310000, 72317000"
       ]
     },
     {
@@ -4073,7 +4013,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 82.276,03 € ≥ 70.000,00 €",
-        "señal TI: CPV de hardware 32323500"
+        "señal de web, software o IA: CPV de hardware 32323500"
       ]
     },
     {
@@ -4094,7 +4034,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay anuncio previo (DOC_PIN)",
-        "señal TI: CPV 72263000, 72220000, 72253000, 48000000, 72227000, 72311100"
+        "señal de web, software o IA: CPV 72263000, 72220000, 72253000, 48000000, 72227000, 72311100"
       ]
     },
     {
@@ -4109,7 +4049,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 30/10/2026",
-        "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -4125,7 +4065,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 739.656,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72212451"
+        "señal de web, software o IA: CPV 72212451"
       ]
     },
     {
@@ -4140,7 +4080,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 22/10/2026",
-        "señal TI: CPV 72312000"
+        "señal de web, software o IA: CPV 72312000"
       ]
     },
     {
@@ -4155,7 +4095,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 02/11/2026",
-        "señal TI: CPV 72000000"
+        "señal de web, software o IA: CPV 72000000"
       ]
     },
     {
@@ -4170,7 +4110,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 10/11/2026",
-        "señal TI: CPV 48218000; palabras clave es: software, eu: software, gl: software"
+        "señal de web, software o IA: CPV 48218000; palabras clave es: software, eu: software, gl: software"
       ]
     },
     {
@@ -4188,7 +4128,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 166.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV de hardware 30125100, 30190000"
+        "señal de web, software o IA: CPV de hardware 30125100, 30190000"
       ]
     },
     {
@@ -4203,7 +4143,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 03/11/2026",
-        "señal TI: CPV 72212610"
+        "señal de web, software o IA: CPV 72212610"
       ]
     },
     {
@@ -4218,7 +4158,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 01/10/2026",
-        "señal TI: palabras clave es: programacion"
+        "señal de web, software o IA: palabras clave es: programacion"
       ]
     },
     {
@@ -4234,7 +4174,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 76.296,00 € ≥ 70.000,00 €",
-        "señal TI: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -4249,7 +4189,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 09/11/2026",
-        "señal TI: CPV de hardware 30213100"
+        "señal de web, software o IA: CPV de hardware 30213100"
       ]
     },
     {
@@ -4265,7 +4205,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 657.856,79 € ≥ 70.000,00 €; el valor estimado (0,00 €) sí es menor: revisar",
-        "señal TI: CPV de hardware 32500000"
+        "señal de web, software o IA: CPV de hardware 32500000"
       ]
     },
     {
@@ -4281,7 +4221,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 205.811,14 € ≥ 70.000,00 €",
-        "señal TI: CPV 72212481; palabras clave es: mantenimiento evolutivo"
+        "señal de web, software o IA: CPV 72212481; palabras clave es: mantenimiento evolutivo"
       ]
     },
     {
@@ -4297,7 +4237,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 11.050,00 € < 70.000,00 €",
-        "CPV de hardware (30232100) sin palabra clave TI"
+        "CPV de hardware (30232100) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -4314,7 +4254,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 59.504,00 € < 70.000,00 €",
-        "CPV de hardware (30233130, 30233100) sin palabra clave TI"
+        "CPV de hardware (30233130, 30233100) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -4331,7 +4271,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 17/11/2026",
-        "señal TI: CPV de hardware 30200000, 32321300"
+        "señal de web, software o IA: CPV de hardware 30200000, 32321300"
       ]
     },
     {
@@ -4347,7 +4287,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 133.391,40 € ≥ 70.000,00 €",
-        "señal TI: CPV 48920000"
+        "señal de web, software o IA: CPV 48920000"
       ]
     },
     {
@@ -4362,7 +4302,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 05/11/2026",
-        "señal TI: CPV de hardware 30120000"
+        "señal de web, software o IA: CPV de hardware 30120000"
       ]
     },
     {
@@ -4377,7 +4317,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 20/11/2026",
-        "señal TI: CPV 72590000; palabras clave es: informatic"
+        "señal de web, software o IA: CPV 72590000; palabras clave es: informatic"
       ]
     },
     {
@@ -4392,7 +4332,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 25/10/2026",
-        "señal TI: CPV 48000000; palabras clave ca: plataforma, es: plataforma, es: administracion electronica, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV 48000000; palabras clave ca: plataforma, es: plataforma, es: administracion electronica, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -4407,7 +4347,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 09/10/2026",
-        "señal TI: CPV 72500000"
+        "señal de web, software o IA: CPV 72500000"
       ]
     },
     {
@@ -4423,7 +4363,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 809.011,33 € ≥ 70.000,00 €",
-        "señal TI: CPV 72000000"
+        "señal de web, software o IA: CPV 72000000"
       ]
     },
     {
@@ -4439,7 +4379,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 59.860,00 € < 70.000,00 €",
-        "CPV de hardware (30213000) sin palabra clave TI"
+        "CPV de hardware (30213000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -4454,7 +4394,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 02/11/2026",
-        "señal TI: CPV 48000000; palabras clave es: software, eu: software, gl: software"
+        "señal de web, software o IA: CPV 48000000; palabras clave es: software, eu: software, gl: software"
       ]
     },
     {
@@ -4469,7 +4409,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 30/10/2026",
-        "señal TI: CPV de hardware 32342410; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV de hardware 32342410; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -4484,7 +4424,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 05/11/2026",
-        "señal TI: CPV de hardware 50312300"
+        "señal de web, software o IA: CPV de hardware 50312300"
       ]
     },
     {
@@ -4499,7 +4439,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 11/11/2026",
-        "señal TI: CPV 72500000; palabras clave es: software, eu: software, gl: software"
+        "señal de web, software o IA: CPV 72500000; palabras clave es: software, eu: software, gl: software"
       ]
     },
     {
@@ -4514,7 +4454,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 28/10/2026",
-        "señal TI: CPV 48000000"
+        "señal de web, software o IA: CPV 48000000"
       ]
     },
     {
@@ -4530,7 +4470,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 4.212.936,81 € ≥ 70.000,00 €",
-        "señal TI: CPV 72267100; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV 72267100; palabras clave ca: plataforma, es: plataforma, eu: plataforma, gl: plataforma"
       ]
     },
     {
@@ -4546,7 +4486,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 94.070,00 € ≥ 70.000,00 €",
-        "señal TI: CPV de hardware 30120000"
+        "señal de web, software o IA: CPV de hardware 30120000"
       ]
     },
     {
@@ -4561,7 +4501,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 17/10/2026",
-        "señal TI: CPV 72232000"
+        "señal de web, software o IA: CPV 72232000"
       ]
     },
     {
@@ -4577,7 +4517,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "presupuesto base sin IVA 34.710,75 € < 70.000,00 €",
-        "CPV de hardware (32235000) sin palabra clave TI"
+        "CPV de hardware (32235000) sin palabra clave de web, software o IA"
       ]
     },
     {
@@ -4592,7 +4532,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 23/11/2026",
-        "señal TI: CPV 72263000; palabras clave es: informatic"
+        "señal de web, software o IA: CPV 72263000; palabras clave es: informatic"
       ]
     },
     {
@@ -4607,7 +4547,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 23/10/2026",
-        "señal TI: CPV 48783000"
+        "señal de web, software o IA: CPV 48783000"
       ]
     },
     {
@@ -4622,7 +4562,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 23/11/2026",
-        "señal TI: CPV 72000000"
+        "señal de web, software o IA: CPV 72000000"
       ]
     },
     {
@@ -4637,7 +4577,7 @@
       ],
       "motivo_descarte": [
         "el 24/11/2026 solo hay una rectificación; el anuncio de licitación es del 23/11/2026",
-        "señal TI: CPV 72416000; palabras clave ca: aplicacio, es: aplicacion, es: aplicaciones, es: informatic, gl: aplicacion"
+        "señal de web, software o IA: CPV 72416000; palabras clave ca: aplicacio, es: aplicacion, es: aplicaciones, es: informatic, gl: aplicacion"
       ]
     },
     {
@@ -4654,7 +4594,7 @@
       "motivo_descarte": [
         "anuncio de licitación (DOC_CN) del 24/11/2026",
         "importe: presupuesto base sin IVA 125.000,00 € ≥ 70.000,00 €",
-        "señal TI: CPV 72267000; palabras clave ca: plataforma, es: plataforma, es: informatic, eu: plataforma, gl: plataforma"
+        "señal de web, software o IA: CPV 72267000; palabras clave ca: plataforma, es: plataforma, es: informatic, eu: plataforma, gl: plataforma"
       ]
     }
   ]

@@ -141,7 +141,7 @@ def escribir(resultado: ResultadoDia, ruta: Path) -> Path:
         ["Incluidas", r.incluidas],
         ["Con pliegos leídos", r.con_pliegos_leidos],
         ["Descartes relevantes", r.descartes_relevantes],
-        ["Contratos menores TI del día (S4)", r.menores_ti_del_dia],
+        ["Contratos menores de web, software e IA del día (S4)", r.menores_ti_del_dia],
         ["Campos no verificados", r.campos_no_verificados],
         ["Coste IA (€)", round(r.coste_eur, 4)],
     ]

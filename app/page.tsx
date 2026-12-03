@@ -20,7 +20,7 @@ export default function Inicio() {
           </h1>
           <p className="text-base leading-relaxed text-texto-2">
             Anuncios de licitación de la Plataforma de Contratación del Sector Público y de las plataformas autonómicas,
-            de TI y por debajo de 70.000 € sin IVA, con sus pliegos leídos: qué piden, cuánto pagan, cómo se puntúa y
+            por debajo de 70.000 € sin IVA, con sus pliegos leídos: qué piden, cuánto pagan, cómo se puntúa y
             cuándo cierra.
           </p>
         </div>

@@ -26,7 +26,7 @@ export default async function Descartes(props: PageProps<"/[fecha]/descartes">) 
         titulo={`${resultado.descartes.length} descartes revisables del ${fechaLarga(fecha)}`}
         descripcion={
           <p>
-            Licitaciones con alguna señal de TI (CPV o palabra clave) que no entraron en la lista, con el motivo. Ante la
+            Licitaciones con alguna señal de desarrollo web, software o IA (CPV o palabra clave) que no entraron en la lista, con el motivo. Ante la
             duda el sistema incluye; aquí quedan las que no cumplen el importe, son rectificaciones o anuncios previos de
             ese día, o el clasificador descartó con alta confianza.
           </p>

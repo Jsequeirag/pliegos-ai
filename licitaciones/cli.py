@@ -64,7 +64,7 @@ def _fecha(valor: str) -> date:
 def crear_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pipeline.py",
-        description="Licitaciones TI de PLACSP: filtra, lee pliegos y genera Excel, Markdown, JSON y web.",
+        description="Licitaciones de web, software e IA de PLACSP: lee pliegos y genera Excel, Markdown, JSON y web.",
     )
     parser.add_argument("--fecha", type=_fecha, help="día de publicación AAAA-MM-DD (por defecto, ayer en Madrid)")
     parser.add_argument(

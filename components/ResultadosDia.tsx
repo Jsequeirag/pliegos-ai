@@ -25,7 +25,7 @@ export default function ResultadosDia({ resultado }: { resultado: ResultadoDia }
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <h2 id="titulo-resultados" className="text-xl font-semibold tracking-tight">
-            {r.incluidas} licitaciones TI publicadas el {fechaLarga(fecha)}
+            {r.incluidas} licitaciones publicadas el {fechaLarga(fecha)}
           </h2>
           <p className="text-sm text-tenue">
             Actualizado el {new Date(resultado.generado).toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}
@@ -55,10 +55,10 @@ export default function ResultadosDia({ resultado }: { resultado: ResultadoDia }
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tarjeta titulo="Licitaciones TI" valor={r.incluidas} detalle="Importe < 70.000 € sin IVA" />
+        <Tarjeta titulo="Web, software e IA" valor={r.incluidas} detalle="Importe < 70.000 € sin IVA" />
         <Tarjeta titulo="Candidatas revisadas" valor={r.candidatas.toLocaleString("es-ES")} detalle="Anuncios del día" />
         <Tarjeta titulo="Campos no verificados" valor={r.campos_no_verificados} detalle="Cita no hallada en el pliego" />
-        <Tarjeta titulo="Contratos menores TI" valor={r.menores_ti_del_dia ?? "—"} detalle="Ese día (solo se cuentan, S4)" />
+        <Tarjeta titulo="Contratos menores" valor={r.menores_ti_del_dia ?? "—"} detalle="Ese día (solo se cuentan, S4)" />
       </div>
 
       <TablaLicitaciones filas={filas} fecha={fecha} />

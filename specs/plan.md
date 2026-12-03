@@ -310,3 +310,7 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
   (sin copiarlos ni usar la red) y nunca se borran aunque fallen. Pasan por la misma extracción y el mismo validador
   de citas, así que el principio II no cambia. Como `data/` no se versiona, los PDF se quedan en local; la ficha de
   la web enlaza a la ficha oficial, de donde se descargaron.
+
+- **2026-12-03 · Los textos visibles ya no dicen «TI»** (decisión del usuario): usan los términos del enunciado,
+  «web, software e IA». Cambian web, Excel, informe y motivos; las reglas del filtro y los nombres internos
+  (`senal_ti`, `es_ti`) no cambian.

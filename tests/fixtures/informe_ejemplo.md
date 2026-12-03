@@ -1,4 +1,4 @@
-# Licitaciones TI publicadas el 19/11/2026
+# Licitaciones de web, software e IA publicadas el 19/11/2026
 
 > **Datos de ejemplo** (solo para tests): no son resultados reales.
 
@@ -11,8 +11,8 @@ Generado el 28/11/2026 12:00 con datos abiertos de PLACSP (sindicación 643 + 10
 | Candidatas revisadas | 3 |
 | **Licitaciones incluidas** | **2** |
 | Con pliegos leídos | 1 |
-| Descartes con señal TI | 1 |
-| Contratos menores TI del día (S4, solo conteo) | 0 |
+| Descartes con señal de web, software o IA | 1 |
+| Contratos menores de web, software e IA del día (S4, solo conteo) | 0 |
 | Campos "No verificado" | 1 |
 | Coste IA | 0.0000 € |
 
@@ -74,7 +74,7 @@ _Observaciones_: El presupuesto del pliego (7.099,19 € IVA incluido) no cuadra
 
 _Pliegos pendientes de lectura._ Datos del XML: presupuesto sin IVA 32.432,70 €, duración 36 MON, cierre 27/11/2026 23:59.
 
-## Descartes con señal TI
+## Descartes con señal de web, software o IA
 
 | Expediente | Título | Motivo |
 |---|---|---|

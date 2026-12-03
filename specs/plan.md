@@ -327,3 +327,6 @@ Notas técnicas: usar el SDK `anthropic` (nunca HTTP a mano), `ANTHROPIC_API_KEY
 - **2026-12-03 · Los textos visibles ya no dicen «TI»** (decisión del usuario): usan los términos del enunciado,
   «web, software e IA». Cambian web, Excel, informe y motivos; las reglas del filtro y los nombres internos
   (`senal_ti`, `es_ti`) no cambian.
+
+- **2026-12-03 · La web ya no enlaza a GitHub** (decisión del usuario): se quitan el botón de la cabecera y la portada, el
+  enlace de Metodología y `NEXT_PUBLIC_REPO_URL`. Cambia lo previsto en `spec.md` (botón al repo) y T047/T049c.

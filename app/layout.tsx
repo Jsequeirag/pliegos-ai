@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { BotonGitHub } from "@/components/GitHub";
 import Navegacion from "@/components/Navegacion";
 import "./globals.css";
 
@@ -46,10 +45,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Logotipo />
             <div className="flex items-center gap-2">
               <Navegacion />
-              <span aria-hidden className="mx-1 hidden h-5 w-px bg-borde sm:block" />
-              <span className="hidden sm:block">
-                <BotonGitHub />
-              </span>
             </div>
           </div>
         </header>

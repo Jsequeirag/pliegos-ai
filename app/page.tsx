@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BotonGitHub } from "@/components/GitHub";
 import { IconoChevron } from "@/components/Iconos";
 import ResultadosDia from "@/components/ResultadosDia";
 import { Aviso, Panel, boton } from "@/components/Ui";
@@ -28,7 +27,6 @@ export default function Inicio() {
           <Link href="/metodologia/" className={boton.fantasma}>
             Cómo funciona
           </Link>
-          <BotonGitHub grande />
         </div>
       </section>
 

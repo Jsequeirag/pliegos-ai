@@ -8,7 +8,6 @@ const DATOS_PRUEBA = process.env.PLIEGOS_DATOS_DIR;
 const DATOS = DATOS_PRUEBA ? path.resolve(DATOS_PRUEBA) : path.join(process.cwd(), "public", "data");
 export const PENDIENTE = "pendiente";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Jsequeirag/pliegos-ai";
 
 export function leerIndice(): EntradaIndice[] {
   const ruta = path.join(DATOS, "index.json");

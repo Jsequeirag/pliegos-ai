@@ -28,7 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_BASE_PATH: /pliegos-ai
-      NEXT_PUBLIC_REPO_URL: https://github.com/${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

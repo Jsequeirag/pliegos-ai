@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CabeceraPagina, Panel } from "@/components/Ui";
-import { leerIndice, leerResultado, REPO_URL } from "@/lib/data";
+import { leerIndice, leerResultado } from "@/lib/data";
 
 function Paso({ numero, titulo, ultimo = false, children }: { numero: number; titulo: string; ultimo?: boolean; children: ReactNode }) {
   return (
@@ -62,11 +62,7 @@ export default function Metodologia() {
             </Paso>
             <Paso numero={6} titulo="Reproducible" ultimo>
               Un solo comando por fecha; caché en cada etapa, de modo que repetir no duplica filas ni vuelve a pagar
-              descargas o llamadas a la IA. Código y resultados en{" "}
-              <a href={REPO_URL} className="font-medium text-primario-texto hover:underline">
-                GitHub
-              </a>
-              .
+              descargas o llamadas a la IA.
             </Paso>
           </ol>
         </Panel>
